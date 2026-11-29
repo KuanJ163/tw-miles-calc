@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣航空哩程兌換試算｜長榮・華航・星宇</title>
+  <meta
+    name="description"
+    content="一鍵比較長榮、華航（含動態三級制）與星宇航空 2026 標準哩程兌換門檻，支援每哩價值、購買哩程成本與現金買票升等回饋試算。"
+  />
+
+  <!-- 社群分享預覽標籤（LINE / Facebook / Threads） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="台灣航空哩程兌換試算｜長榮・華航・星宇" />
+  <meta
+    property="og:description"
+    content="比較長榮、華航、星宇 7 大航線區域兌換哩程，即時試算每哩價值、買哩換票總成本與現金買票升等淨消耗。"
+  />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- 瀏覽器分頁飛機小圖示（SVG Favicon） -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cg transform='translate(5 5) scale(0.92)' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/%3E%3C/g%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            eva: '#006633',
+            calBlue: '#1B365D',
+            calRose: '#D71920',
+            jxGold: '#8C6D46',
+            jxSlate: '#1E293B',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-slate-200 selection:text-slate-900">
+  <!-- 背景飛機與航線浮水印（固定於底層，不影響點擊與閱讀） -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
+    <!-- 右上方大型飛機與虛線航跡 -->
+    <svg
+      class="absolute -top-12 -right-16 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] text-slate-900/[0.045] rotate-[-12deg]"
+      viewBox="0 0 400 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- 弧形虛線航跡 -->
+      <path
+        d="M20 350 C 110 310, 185 245, 245 165"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-dasharray="8 10"
+        stroke-linecap="round"
+      />
+      <!-- 飛機剪影 -->
+      <path
+        d="M322 78 C331 69 343 66 348 71 C353 76 350 88 341 97 L292 146 L318 258 L296 280 L254 184 L204 234 L212 276 L195 293 L174 248 L129 227 L146 210 L188 218 L238 168 L142 126 L164 104 L276 130 L322 78 Z"
+        fill="currentColor"
+      />
+    </svg>
+
+    <!-- 左下方中型飛機與爬升航跡 -->
+    <svg
+      class="absolute -bottom-16 -left-16 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] text-slate-900/[0.04] rotate-[8deg]"
+      viewBox="0 0 400 400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- 弧形虛線航跡 -->
+      <path
+        d="M30 340 C 95 285, 145 230, 195 180"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-dasharray="7 9"
+        stroke-linecap="round"
+      />
+      <!-- 飛機剪影 -->
+      <path
+        d="M276 98 C284 90 294 87 299 92 C304 97 301 107 293 115 L251 157 L273 253 L254 272 L218 190 L175 233 L182 269 L167 284 L149 245 L110 227 L125 212 L161 219 L204 176 L122 140 L141 121 L237 143 L276 98 Z"
+        fill="currentColor"
+      />
+    </svg>
+
+    <!-- 中央左側遠景小飛機點綴（僅寬螢幕顯示） -->
+    <svg
+      class="hidden lg:block absolute top-1/3 left-10 w-36 h-36 text-slate-900/[0.035] rotate-[-24deg]"
+      viewBox="0 0 200 200"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M161 39 C165.5 34.5 171.5 33 174 35.5 C176.5 38 175 44 170.5 48.5 L146 73 L159 129 L148 140 L127 92 L102 117 L106 138 L97.5 146.5 L87 124 L64.5 113.5 L73 105 L94 109 L119 84 L71 63 L82 52 L138 65 L161 39 Z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+
+  <!-- 頁面主容器 -->
+  <div class="min-h-screen flex flex-col relative z-10">
+    <!-- 頂部導覽列 -->
+    <header class="bg-white/90 backdrop-blur border-b border-[#E2E8F0] sticky top-0 z-20">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- 飛機圖示 SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+              台灣航空哩程兌換試算
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              長榮・華航・星宇 2026 標準兌換門檻與每哩價值比較
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium text-slate-600">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            出發地：台灣（TPE / TSA / RMQ / KHH）
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-8">
+      <!-- 區塊 1：條件控制面板 -->
+      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- 目的地選擇 -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <label class="text-sm font-semibold text-slate-800">1. 選擇目的地航線區域</label>
+            <span id="regionCitiesBadge" class="text-xs text-slate-500 bg-slate-50 px-3 py-1 rounded-lg border border-slate-200/80">
+              代表航點：東京、大阪、北海道、首爾
+            </span>
+          </div>
+          <div id="regionPills" class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="目的地航線區域">
+            <!-- 由 JS 動態渲染 7 個區域膠囊按鈕 -->
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- 艙等與行程切換 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+          <!-- 艙等選擇 -->
+          <div class="md:col-span-7 space-y-2.5">
+            <label class="block text-sm font-semibold text-slate-800">2. 選擇兌換艙等</label>
+            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="艙等選擇">
+              <button
+                type="button"
+                data-cabin="eco"
+                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                經濟艙
+              </button>
+              <button
+                type="button"
+                data-cabin="pe"
+                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                豪華經濟艙
+              </button>
+              <button
+                type="button"
+                data-cabin="biz"
+                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                商務艙
+              </button>
+            </div>
+          </div>
+
+          <!-- 行程類型選擇 -->
+          <div class="md:col-span-5 space-y-2.5">
+            <label class="block text-sm font-semibold text-slate-800">3. 選擇行程類型</label>
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="行程類型">
+              <button
+                type="button"
+                data-trip="roundtrip"
+                class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                來回機票
+              </button>
+              <button
+                type="button"
+                data-trip="oneway"
+                class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                單程機票（50%）
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊 2：每哩價值與購買哩程成本試算面板（三欄式） -->
+      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
+              價值與「購買哩程成本」試算
+              <span class="text-xs font-normal text-slate-500">（選填：輸入現金票價或賣家報價即可自動比價）</span>
+            </h2>
+          </div>
+          <div class="text-xs text-slate-500 bg-slate-50 px-3.5 py-1.5 rounded-lg border border-slate-200/80 font-mono">
+            買哩總成本 = (所需哩程 × 買哩單價) + 預估稅金
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+          <!-- 欄位 A：目前現金票價 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <label for="cashPriceInput" class="text-xs font-medium text-slate-600">
+                目前現金票價 (NT$)
+              </label>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="fillSamplePriceBtn"
+                  class="text-xs font-medium text-[#1B365D] hover:text-blue-800 hover:bg-blue-50 px-2 py-0.5 rounded-md transition-colors"
+                >
+                  帶入參考票價
+                </button>
+                <button
+                  type="button"
+                  id="clearCashPriceBtn"
+                  class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                >
+                  清除
+                </button>
+              </div>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+              <input
+                id="cashPriceInput"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="500"
+                placeholder="例如：42000"
+                class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400">
+              用來計算每哩價值，並與買哩總成本對比省錢幅度
+            </p>
+          </div>
+
+          <!-- 欄位 B：預估稅金與燃油費 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <label for="taxInput" class="text-xs font-medium text-slate-600">
+                預估稅金與燃油費 (NT$)
+              </label>
+              <button
+                type="button"
+                id="resetTaxBtn"
+                class="text-xs font-medium text-slate-500 hover:text-slate-800 px-2 py-0.5 rounded-md hover:bg-slate-100 transition-colors hidden"
+              >
+                恢復預設稅金
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+              <input
+                id="taxInput"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="100"
+                class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400">
+              依所選區域與單程／來回自動帶入，可手動微調
+            </p>
+          </div>
+
+          <!-- 欄位 C：購買哩程單價 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <label for="globalBuyPriceInput" class="text-xs font-medium text-slate-600">
+                購買哩程單價 (NT$/哩)
+                <span class="text-slate-400 font-normal">（可填可不填）</span>
+              </label>
+              <span class="text-[11px] text-slate-400">卡片內可個別微調</span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+              <input
+                id="globalBuyPriceInput"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="5"
+                step="0.01"
+                placeholder="可留空，例如：0.45"
+                class="w-full pl-12 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
+              />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">/哩</span>
+            </div>
+            <!-- 常用市場收購價快捷標籤 -->
+            <div id="buyPricePresets" class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <button type="button" data-preset="0.40" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.40</button>
+              <button type="button" data-preset="0.45" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.45</button>
+              <button type="button" data-preset="0.50" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.50</button>
+              <button type="button" data-preset="0.55" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.55</button>
+              <button type="button" data-preset="clear" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 欄位 D：現金買票＋哩程升等試算（含搭機可獲得回饋哩程） -->
+        <div class="mt-7 pt-7 border-t border-slate-100 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-semibold">
+                進階玩法
+              </span>
+              現金買票＋哩程升等試算
+              <span class="font-normal text-slate-400">（選填：輸入可升等現金票價，自動計算淨消耗哩程與回饋）</span>
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- 原購可升等機票價格 -->
+            <div class="lg:col-span-4 space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <label for="upgradeCashInput" class="text-xs font-medium text-slate-600">
+                  現金買票價格（含稅）
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="fillUpgradeSampleBtn"
+                    class="text-xs font-medium text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 px-2 py-0.5 rounded-md transition-colors"
+                  >
+                    帶入參考票價
+                  </button>
+                  <button
+                    type="button"
+                    id="clearUpgradeCashBtn"
+                    class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                  >
+                    清除
+                  </button>
+                </div>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+                <input
+                  id="upgradeCashInput"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="500"
+                  placeholder="例如：22000"
+                  class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- 升等路徑 -->
+            <div class="lg:col-span-3 space-y-2">
+              <label for="upgradePathSelect" class="block text-xs font-medium text-slate-600">
+                升等路徑
+              </label>
+              <select
+                id="upgradePathSelect"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+              >
+                <option value="eco_to_biz">經濟艙 → 商務艙</option>
+                <option value="pe_to_biz">豪華經濟艙 → 商務艙</option>
+                <option value="eco_to_pe">經濟艙 → 豪華經濟艙</option>
+              </select>
+            </div>
+
+            <!-- 原票艙等累積率 ＋ 旁邊即時顯示可獲得回饋哩程 -->
+            <div class="lg:col-span-5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <label for="earnRateSelect" class="text-xs font-medium text-slate-600">
+                  購票艙等回饋率與搭機可獲得哩程
+                </label>
+                <!-- 各家航空官網各艙等哩程累積率查詢連結 -->
+                <div class="flex items-center gap-1 text-[11px]">
+                  <span class="text-slate-400">查艙等回饋：</span>
+                  <a
+                    href="https://www.evaair.com/zh-tw/infinity-mileagelands/mileage-award-program/earning-mileage/eva-air-and-uni-air/mileage-accrual-ratio-rule/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-50 text-[#006633] hover:bg-emerald-100 font-medium transition-colors"
+                    title="開啟長榮航空官網查詢各艙等哩程累積比例"
+                  >
+                    長榮<span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="https://www.china-airlines.com/tw/zh/member/miles/earning/flight"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-blue-50 text-[#1B365D] hover:bg-blue-100 font-medium transition-colors"
+                    title="開啟中華航空官網查詢各艙等哩程累積比例"
+                  >
+                    華航<span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="https://www.starlux-airlines.com/zh-TW/cosmile/my-cosmile/mileage-accrual"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-[#8C6D46] hover:bg-amber-100 font-medium transition-colors"
+                    title="開啟星宇航空官網查詢各艙等哩程累積比例"
+                  >
+                    星宇<span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <select
+                  id="earnRateSelect"
+                  class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-800 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                >
+                  <option value="0">0%</option>
+                  <option value="0.25">25%</option>
+                  <option value="0.5">50%</option>
+                  <option value="0.6">60%</option>
+                  <option value="0.75">75%</option>
+                  <option value="0.8">80%</option>
+                  <option value="1.0" selected>100%</option>
+                  <option value="1.05">105%</option>
+                  <option value="1.1">110%</option>
+                  <option value="1.15">115%</option>
+                  <option value="1.25">125%</option>
+                  <option value="1.3">130%</option>
+                  <option value="1.5">150%</option>
+                  <option value="1.75">175%</option>
+                  <option value="2.0">200%</option>
+                </select>
+                <!-- 可獲得回饋哩程即時顯示膠囊 -->
+                <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200/90 flex items-center justify-between sm:justify-center gap-2 shrink-0">
+                  <span class="text-[11px] font-medium text-emerald-700">可獲回饋</span>
+                  <span id="earnedMilesBadge" class="text-sm font-bold text-emerald-800 tabular-nums">+2,700 哩</span>
+                </div>
+              </div>
+              <p id="earnedMilesHint" class="text-[11px] text-slate-400">
+                依「日本／韓國」來回標準飛行距離約 2,700 哩估算（現金票升等仍依原購艙等累積哩程）
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊 3：三家航空比較卡片 -->
+      <section aria-label="三家航空兌換比較結果" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
+          <h2 id="comparisonHeading" class="text-base font-bold text-slate-900">
+            日本／韓國・商務艙・來回比較
+          </h2>
+          <p class="text-xs text-slate-500">
+            自動標記「最省哩程」與「買哩最省錢」；各家卡片可獨立輸入不同賣家報價
+          </p>
+        </div>
+
+        <div id="airlineCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- 由 JS 動態渲染三張航空卡片 -->
+        </div>
+      </section>
+
+      <!-- 區塊 4：可收合的三家航空標準兌換表總覽 -->
+      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+        <button
+          type="button"
+          id="toggleTableBtn"
+          aria-expanded="false"
+          aria-controls="overviewTableWrapper"
+          class="w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors"
+        >
+          <div class="space-y-0.5">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">
+              三家航空標準兌換表總覽
+            </h2>
+            <p id="tableSubtitle" class="text-xs text-slate-500">
+              顯示全部 7 個區域的商務艙・來回標準哩程（點擊列可快速切換區域）
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg shrink-0 ml-3">
+            <span id="toggleTableLabel">展開總覽</span>
+            <svg id="toggleTableChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </button>
+
+        <div id="overviewTableWrapper" class="hidden border-t border-slate-100">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-xs font-semibold text-slate-500 border-b border-slate-200/80">
+                  <th class="py-3 px-4 sm:px-6 whitespace-nowrap">目的地航線區域</th>
+                  <th class="py-3 px-4 text-right whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-[#006633]"></span>
+                      長榮航空
+                    </span>
+                  </th>
+                  <th class="py-3 px-4 text-right whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-[#1B365D]"></span>
+                      中華航空（充足～稀少）
+                    </span>
+                  </th>
+                  <th class="py-3 px-4 sm:pr-6 text-right whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-[#8C6D46]"></span>
+                      星宇航空
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="overviewTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- 由 JS 動態渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 頁尾免責說明 -->
+    <footer class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 text-xs text-slate-500 space-y-2">
+      <p class="leading-relaxed">
+        ※ 說明：本工具哩程門檻係依據長榮航空無限萬哩遊（Infinity MileageLands）、中華航空華夏哩程酬賓計畫（Dynasty Flyer，含 2026/9 新制三級動態表）與星宇航空 COSMILE 2026 年官方標準兌換表整理。
+      </p>
+      <p class="leading-relaxed">
+        ※ 預估稅金與燃油附加費會隨匯率、機場稅及油價波動，實際所需哩程、訂位費、機位供應狀況與稅費金額，請以各航空公司官網最終開票頁面為準。
+      </p>
+    </footer>
+  </div>
+
+  <!-- 核心試算與互動邏輯 -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. 2026 年三家國籍航空標準兌換資料（皆以來回哩程為基準，單程為 50%）
+      // ============================================================
+      const REGIONS = [
+        {
+          id: 'hkmo',
+          name: '港澳',
+          cities: '香港、澳門',
+          defaultRoundTripTax: 2600,
+          rtDistance: 1000,
+          sampleCash: { eco: 6500, pe: 11000, biz: 18000 },
+          sampleUpgradeCash: { eco: 9500, pe: 13500 },
+          miles: {
+            eva: { eco: 20000, pe: null, biz: 50000 },
+            cal: { eco: [18000, 19000, 20000], pe: null, biz: [50000, 50000, 60000] },
+            jx: { eco: 20000, pe: 25000, biz: 40000 },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 30000, pe_to_biz: null, eco_to_pe: null },
+            cal: { eco_to_biz: 30000, pe_to_biz: null, eco_to_pe: null },
+            jx: { eco_to_biz: 26000, pe_to_biz: 16000, eco_to_pe: 12000 },
+          },
+        },
+        {
+          id: 'jpkr',
+          name: '日本／韓國',
+          cities: '東京、大阪、北海道、首爾',
+          defaultRoundTripTax: 3800,
+          rtDistance: 2700,
+          sampleCash: { eco: 14500, pe: 24000, biz: 42000 },
+          sampleUpgradeCash: { eco: 21000, pe: 28000 },
+          miles: {
+            eva: { eco: 35000, pe: 40000, biz: 50000 },
+            cal: { eco: [35000, 38000, 45000], pe: [40000, 45000, 50000], biz: [60000, 75000, 90000] },
+            jx: { eco: 35000, pe: 40000, biz: 60000 },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            cal: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            jx: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+          },
+        },
+        {
+          id: 'sea',
+          name: '東南亞',
+          cities: '曼谷、新加坡、峇里島',
+          defaultRoundTripTax: 3600,
+          rtDistance: 3100,
+          sampleCash: { eco: 12000, pe: 22000, biz: 38000 },
+          sampleUpgradeCash: { eco: 18000, pe: 26000 },
+          miles: {
+            eva: { eco: 35000, pe: 40000, biz: 50000 },
+            cal: { eco: [35000, 38000, 45000], pe: [40000, 45000, 50000], biz: [60000, 75000, 90000] },
+            jx: { eco: 35000, pe: 40000, biz: 60000 },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            cal: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            jx: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+          },
+        },
+        {
+          id: 'oceania',
+          name: '紐澳',
+          cities: '雪梨、布里斯本、奧克蘭',
+          defaultRoundTripTax: 7200,
+          rtDistance: 8400,
+          sampleCash: { eco: 32000, pe: 58000, biz: 125000 },
+          sampleUpgradeCash: { eco: 45000, pe: 65000 },
+          miles: {
+            eva: { eco: 100000, pe: null, biz: 150000 },
+            cal: { eco: [80000, 90000, 100000], pe: [110000, 120000, 135000], biz: [150000, 170000, 190000] },
+            jx: { eco: null, pe: null, biz: null },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 70000, pe_to_biz: null, eco_to_pe: null },
+            cal: { eco_to_biz: 80000, pe_to_biz: 55000, eco_to_pe: 40000 },
+            jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
+          },
+        },
+        {
+          id: 'uswest',
+          name: '美西／溫哥華',
+          cities: '洛杉磯、舊金山、西雅圖',
+          defaultRoundTripTax: 8500,
+          rtDistance: 13000,
+          sampleCash: { eco: 34000, pe: 62000, biz: 145000 },
+          sampleUpgradeCash: { eco: 48000, pe: 72000 },
+          miles: {
+            eva: { eco: 100000, pe: 110000, biz: 150000 },
+            cal: { eco: [80000, 90000, 105000], pe: [120000, 135000, 150000], biz: [160000, 180000, 200000] },
+            jx: { eco: 100000, pe: 120000, biz: 180000 },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 80000, pe_to_biz: 70000, eco_to_pe: 45000 },
+            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+            jx: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+          },
+        },
+        {
+          id: 'useast',
+          name: '美東／芝加哥',
+          cities: '紐約、芝加哥、多倫多',
+          defaultRoundTripTax: 9000,
+          rtDistance: 15600,
+          sampleCash: { eco: 38000, pe: 68000, biz: 165000 },
+          sampleUpgradeCash: { eco: 54000, pe: 78000 },
+          miles: {
+            eva: { eco: 110000, pe: 120000, biz: 160000 },
+            cal: { eco: [80000, 90000, 105000], pe: [120000, 135000, 150000], biz: [160000, 180000, 200000] },
+            jx: { eco: null, pe: null, biz: null },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 90000, pe_to_biz: 75000, eco_to_pe: 50000 },
+            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+            jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
+          },
+        },
+        {
+          id: 'europe',
+          name: '歐洲',
+          cities: '倫敦、巴黎、維也納、布拉格',
+          defaultRoundTripTax: 10500,
+          rtDistance: 11800,
+          sampleCash: { eco: 36000, pe: 65000, biz: 148000 },
+          sampleUpgradeCash: { eco: 50000, pe: 74000 },
+          miles: {
+            eva: { eco: 100000, pe: 110000, biz: 150000 },
+            cal: { eco: [90000, 105000, 110000], pe: [120000, 130000, 145000], biz: [160000, 190000, 210000] },
+            jx: { eco: null, pe: null, biz: null },
+          },
+          upgradeMiles: {
+            eva: { eco_to_biz: 80000, pe_to_biz: 70000, eco_to_pe: 45000 },
+            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+            jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
+          },
+        },
+      ];
+
+      // 航空公司品牌設定與實用備註
+      const AIRLINES = [
+        {
+          id: 'eva',
+          name: '長榮航空',
+          enName: 'EVA Air',
+          program: '無限萬哩遊',
+          accentHex: '#006633',
+          badgeBg: 'bg-emerald-50 text-[#006633] border-emerald-200',
+          barColor: 'bg-[#006633]',
+          note: '採固定兌換表，門檻透明且規則明確；長程商務艙與皇璽桂冠艙向來是高價值熱門目標。',
+        },
+        {
+          id: 'cal',
+          name: '中華航空',
+          enName: 'China Airlines',
+          program: '華夏哩程酬賓',
+          accentHex: '#1B365D',
+          badgeBg: 'bg-blue-50 text-[#1B365D] border-blue-200',
+          barColor: 'bg-[#1B365D]',
+          note: '2026/9 起視機位供需分為三級；短程如沖繩、福岡、新加坡屬「亞洲二」，所需門檻更低。',
+        },
+        {
+          id: 'jx',
+          name: '星宇航空',
+          enName: 'STARLUX',
+          program: 'COSMILE',
+          accentHex: '#8C6D46',
+          badgeBg: 'bg-amber-50/80 text-[#8C6D46] border-amber-200/90',
+          barColor: 'bg-[#8C6D46]',
+          note: '採固定兌換表，港澳商務艙與美西航線具亮點；紐澳、美東、歐洲目前尚未提供直飛兌換。',
+        },
+      ];
+
+      const CABIN_LABELS = {
+        eco: '經濟艙',
+        pe: '豪華經濟艙',
+        biz: '商務艙',
+      };
+
+      const UPGRADE_PATH_LABELS = {
+        eco_to_biz: '經濟艙 → 商務艙',
+        pe_to_biz: '豪經艙 → 商務艙',
+        eco_to_pe: '經濟艙 → 豪經艙',
+      };
+
+      const CAL_TIER_LABELS = ['充足（標準）', '有限', '稀少'];
+
+      // ============================================================
+      // 2. 應用程式狀態（預設：日本／韓國、商務艙、來回、華航充足）
+      // ============================================================
+      const state = {
+        regionId: 'jpkr',
+        cabin: 'biz',
+        trip: 'roundtrip', // 'roundtrip' | 'oneway'
+        calTier: 0, // 0: 充足, 1: 有限, 2: 稀少
+        cashPrice: '',
+        tax: 3800,
+        isCustomTax: false,
+        globalBuyPrice: '',
+        airlineBuyPrices: { eva: '', cal: '', jx: '' },
+        upgradeCashPrice: '',
+        upgradePath: 'eco_to_biz',
+        earnRate: 1.0,
+        tableExpanded: false,
+      };
+
+      // ============================================================
+      // 3. DOM 元素快取
+      // ============================================================
+      const regionPillsEl = document.getElementById('regionPills');
+      const regionCitiesBadgeEl = document.getElementById('regionCitiesBadge');
+      const cabinBtns = document.querySelectorAll('.cabin-btn');
+      const tripBtns = document.querySelectorAll('.trip-btn');
+      const cashPriceInput = document.getElementById('cashPriceInput');
+      const fillSamplePriceBtn = document.getElementById('fillSamplePriceBtn');
+      const clearCashPriceBtn = document.getElementById('clearCashPriceBtn');
+      const taxInput = document.getElementById('taxInput');
+      const resetTaxBtn = document.getElementById('resetTaxBtn');
+      const globalBuyPriceInput = document.getElementById('globalBuyPriceInput');
+      const buyPresetBtns = document.querySelectorAll('.buy-preset-btn');
+      const upgradeCashInput = document.getElementById('upgradeCashInput');
+      const fillUpgradeSampleBtn = document.getElementById('fillUpgradeSampleBtn');
+      const clearUpgradeCashBtn = document.getElementById('clearUpgradeCashBtn');
+      const upgradePathSelect = document.getElementById('upgradePathSelect');
+      const earnRateSelect = document.getElementById('earnRateSelect');
+      const earnedMilesBadgeEl = document.getElementById('earnedMilesBadge');
+      const earnedMilesHintEl = document.getElementById('earnedMilesHint');
+      const comparisonHeadingEl = document.getElementById('comparisonHeading');
+      const airlineCardsGridEl = document.getElementById('airlineCardsGrid');
+      const toggleTableBtn = document.getElementById('toggleTableBtn');
+      const toggleTableLabelEl = document.getElementById('toggleTableLabel');
+      const toggleTableChevronEl = document.getElementById('toggleTableChevron');
+      const overviewTableWrapperEl = document.getElementById('overviewTableWrapper');
+      const tableSubtitleEl = document.getElementById('tableSubtitle');
+      const overviewTableBodyEl = document.getElementById('overviewTableBody');
+
+      // ============================================================
+      // 4. 輔助計算函式
+      // ============================================================
+      function getCurrentRegion() {
+        return REGIONS.find((r) => r.id === state.regionId) || REGIONS[1];
+      }
+
+      function getTripMultiplier() {
+        return state.trip === 'oneway' ? 0.5 : 1;
+      }
+
+      function getDefaultTaxForCurrentSelection() {
+        const region = getCurrentRegion();
+        return Math.round(region.defaultRoundTripTax * getTripMultiplier());
+      }
+
+      function formatNumber(num) {
+        if (typeof num !== 'number' || Number.isNaN(num)) return '—';
+        return num.toLocaleString('zh-TW');
+      }
+
+      /**
+       * 判斷該航空於此區域是否全艙等皆無直飛／無兌換表
+       */
+      function isRegionUnserved(region, airlineId) {
+        const m = region.miles[airlineId];
+        return m.eco === null && m.pe === null && m.biz === null;
+      }
+
+      /**
+       * 取得指定航空、區域與艙等所需的哩程數（若未提供則回傳 null）
+       */
+      function getAirlineMiles(region, airlineId, cabin, multiplier, calTier) {
+        const raw = region.miles[airlineId]?.[cabin];
+        if (raw === null || raw === undefined) return null;
+        if (Array.isArray(raw)) {
+          const tierIdx = Math.min(Math.max(0, calTier || 0), raw.length - 1);
+          const tierMiles = raw[tierIdx];
+          return tierMiles === null || tierMiles === undefined
+            ? null
+            : Math.round(tierMiles * multiplier);
+        }
+        return Math.round(raw * multiplier);
+      }
+
+      /**
+       * 解析正數購買單價，無效或 <= 0 時回傳 null
+       */
+      function parseBuyPrice(val) {
+        if (val === '' || val === null || val === undefined) return null;
+        const num = parseFloat(val);
+        if (Number.isNaN(num) || num <= 0) return null;
+        return num;
+      }
+
+      /**
+       * 計算現金購票升等時，搭機可獲得的回饋哩程數
+       */
+      function getEarnedMiles() {
+        const region = getCurrentRegion();
+        return Math.round(region.rtDistance * getTripMultiplier() * state.earnRate);
+      }
+
+      /**
+       * 取得指定航空、區域與升等路徑所需的升等哩程數
+       */
+      function getUpgradeMiles(region, airlineId, upgradePath, multiplier) {
+        const raw = region.upgradeMiles?.[airlineId]?.[upgradePath];
+        if (raw === null || raw === undefined) return null;
+        return Math.round(raw * multiplier);
+      }
+
+      /**
+       * 取得目前升等路徑對應的原購票參考現金價
+       */
+      function getSampleUpgradeCashPrice() {
+        const region = getCurrentRegion();
+        const baseKey = state.upgradePath === 'pe_to_biz' ? 'pe' : 'eco';
+        return Math.round(region.sampleUpgradeCash[baseKey] * getTripMultiplier());
+      }
+
+      /**
+       * 根據每哩價值回傳評等文字與樣式
+       */
+      function getValueVerdict(valuePerMile) {
+        if (valuePerMile >= 0.65) {
+          return {
+            label: '超值甜蜜點',
+            badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+            textClass: 'text-emerald-700',
+            barClass: 'bg-emerald-500',
+          };
+        }
+        if (valuePerMile >= 0.45) {
+          return {
+            label: '合理可兌換',
+            badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200',
+            textClass: 'text-amber-700',
+            barClass: 'bg-amber-500',
+          };
+        }
+        return {
+          label: '建議買現金票',
+          badgeClass: 'bg-rose-50 text-rose-700 border border-rose-200',
+          textClass: 'text-rose-700',
+          barClass: 'bg-rose-500',
+        };
+      }
+
+      // ============================================================
+      // 5. 畫面渲染函式
+      // ============================================================
+
+      // 渲染 7 個目的地膠囊按鈕
+      function renderRegionPills() {
+        regionPillsEl.innerHTML = REGIONS.map((region) => {
+          const isActive = region.id === state.regionId;
+          const baseClass =
+            'px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer border focus:outline-none focus:ring-2 focus:ring-slate-400';
+          const stateClass = isActive
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300';
+
+          return `
+            <button
+              type="button"
+              data-region="${region.id}"
+              aria-pressed="${isActive}"
+              class="region-pill ${baseClass} ${stateClass}"
+            >
+              ${region.name}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 更新艙等與行程按鈕狀態
+      function renderControlToggles() {
+        const region = getCurrentRegion();
+        regionCitiesBadgeEl.textContent = `代表航點：${region.cities}`;
+
+        cabinBtns.forEach((btn) => {
+          const isActive = btn.dataset.cabin === state.cabin;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'cabin-btn py-2.5 px-3 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400'
+            : 'cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400';
+        });
+
+        tripBtns.forEach((btn) => {
+          const isActive = btn.dataset.trip === state.trip;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'trip-btn py-2.5 px-3 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400'
+            : 'trip-btn py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400';
+        });
+
+        // 更新參考票價按鈕文字提示
+        const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
+        fillSamplePriceBtn.textContent = `帶入參考票價（NT$ ${formatNumber(samplePrice)}）`;
+
+        // 顯示/隱藏清除與恢復稅金按鈕
+        clearCashPriceBtn.classList.toggle('hidden', state.cashPrice === '' || Number(state.cashPrice) <= 0);
+        resetTaxBtn.classList.toggle('hidden', !state.isCustomTax);
+
+        // 更新購買單價快捷鍵的選中樣式
+        buyPresetBtns.forEach((btn) => {
+          const preset = btn.dataset.preset;
+          if (preset === 'clear') return;
+          const isMatch = state.globalBuyPrice !== '' && parseFloat(state.globalBuyPrice) === parseFloat(preset);
+          btn.className = isMatch
+            ? 'buy-preset-btn px-2 py-0.5 rounded-md text-xs font-semibold border border-slate-900 bg-slate-900 text-white transition-colors tabular-nums'
+            : 'buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums';
+        });
+
+        // 更新現金買票升等欄位：參考票價按鈕與可獲得回饋哩程顯示
+        const sampleUpgradePrice = getSampleUpgradeCashPrice();
+        fillUpgradeSampleBtn.textContent = `帶入參考票價（NT$ ${formatNumber(sampleUpgradePrice)}）`;
+        clearUpgradeCashBtn.classList.toggle(
+          'hidden',
+          state.upgradeCashPrice === '' || Number(state.upgradeCashPrice) <= 0
+        );
+
+        const earnedMiles = getEarnedMiles();
+        const baseDist = Math.round(region.rtDistance * getTripMultiplier());
+        const tripText = state.trip === 'roundtrip' ? '來回' : '單程';
+        earnedMilesBadgeEl.textContent = `+${formatNumber(earnedMiles)} 哩`;
+        earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）`;
+      }
+
+      /**
+       * 建立單張航空卡片的「購買哩程換票總成本」試算明細 HTML
+       */
+      function buildBuyCostBlockHtml(miles, buyPrice, taxValue, hasValidCash, cashValue) {
+        if (!buyPrice) {
+          return `
+            <p class="mt-2 text-[11px] text-slate-400 leading-relaxed">
+              輸入買哩單價（可留空），即可試算收購哩程換票的總成本。
+            </p>
+          `;
+        }
+
+        const milesCost = Math.round(miles * buyPrice);
+        const totalBuyCost = milesCost + taxValue;
+
+        let vsCashHtml = '';
+        if (hasValidCash) {
+          const diff = cashValue - totalBuyCost;
+          const pct = Math.round((Math.abs(diff) / cashValue) * 100);
+          if (diff > 0) {
+            vsCashHtml = `
+              <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[11px] font-semibold">
+                比直接買現金票省 NT$ ${formatNumber(diff)}（省約 ${pct}%）
+              </div>
+            `;
+          } else if (diff < 0) {
+            vsCashHtml = `
+              <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-orange-50 border border-orange-200/90 text-orange-800 text-[11px] font-semibold">
+                比現金票貴 NT$ ${formatNumber(Math.abs(diff))}（建議買現金票）
+              </div>
+            `;
+          } else {
+            vsCashHtml = `
+              <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium">
+                買哩總成本與目前現金票價相同
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div class="mt-2.5 p-3 rounded-xl bg-amber-50/50 border border-amber-200/70 space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>哩程購買成本</span>
+              <span class="font-medium tabular-nums text-slate-800">NT$ ${formatNumber(milesCost)}</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>預估稅金與燃油費</span>
+              <span class="font-medium tabular-nums text-slate-800">NT$ ${formatNumber(taxValue)}</span>
+            </div>
+            <div class="pt-1.5 mt-1 border-t border-amber-200/60 flex items-baseline justify-between">
+              <span class="text-xs font-semibold text-amber-900">買哩換票總成本</span>
+              <span class="text-sm font-bold tabular-nums text-amber-900">NT$ ${formatNumber(totalBuyCost)}</span>
+            </div>
+            ${vsCashHtml}
+          </div>
+        `;
+      }
+
+      /**
+       * 建立單張航空卡片的「現金買票＋哩程升等」試算明細 HTML
+       */
+      function buildUpgradeBlockHtml(region, airlineId, buyPrice, hasValidCash, cashValue) {
+        const upgradeCashVal = Number(state.upgradeCashPrice);
+        const hasUpgradeCash = state.upgradeCashPrice !== '' && !Number.isNaN(upgradeCashVal) && upgradeCashVal > 0;
+        if (!hasUpgradeCash) return '';
+
+        const multiplier = getTripMultiplier();
+        const reqUpgradeMiles = getUpgradeMiles(region, airlineId, state.upgradePath, multiplier);
+        const pathLabel = UPGRADE_PATH_LABELS[state.upgradePath];
+
+        if (reqUpgradeMiles === null) {
+          return `
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400">
+                現金升等（${pathLabel}）：此航線未提供該路徑升等。
+              </div>
+            </div>
+          `;
+        }
+
+        const earnedMiles = getEarnedMiles();
+        const netMiles = Math.max(0, reqUpgradeMiles - earnedMiles);
+
+        let costDetailHtml = '';
+        if (buyPrice) {
+          const upgradeMilesCost = Math.round(reqUpgradeMiles * buyPrice);
+          const earnedMilesValue = Math.round(earnedMiles * buyPrice);
+          const grossTotal = upgradeCashVal + upgradeMilesCost;
+          const netTotal = Math.max(0, grossTotal - earnedMilesValue);
+
+          let vsCashHtml = '';
+          if (hasValidCash) {
+            const diff = cashValue - netTotal;
+            if (diff > 0) {
+              vsCashHtml = `
+                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[11px] font-semibold">
+                  計入回饋後比直接買現金票省 NT$ ${formatNumber(diff)}
+                </div>
+              `;
+            } else if (diff < 0) {
+              vsCashHtml = `
+                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-orange-50 border border-orange-200/90 text-orange-800 text-[11px] font-semibold">
+                  計入回饋後比現金票貴 NT$ ${formatNumber(Math.abs(diff))}
+                </div>
+              `;
+            }
+          }
+
+          costDetailHtml = `
+            <div class="pt-2 mt-2 border-t border-indigo-200/60 space-y-1.5">
+              <div class="flex items-start justify-between gap-2 text-xs text-slate-600">
+                <div>
+                  <div>原機票 ＋ 買升等哩程</div>
+                  <div class="text-[11px] text-slate-500 tabular-nums mt-0.5">
+                    NT$ ${formatNumber(upgradeCashVal)} ＋ NT$ ${formatNumber(upgradeMilesCost)}
+                  </div>
+                </div>
+                <span class="font-semibold tabular-nums text-slate-800 shrink-0">NT$ ${formatNumber(grossTotal)}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-emerald-700">
+                <span>搭機回饋哩程折抵</span>
+                <span class="font-medium tabular-nums">-NT$ ${formatNumber(earnedMilesValue)}</span>
+              </div>
+              <div class="pt-1 border-t border-indigo-200/50 flex items-baseline justify-between">
+                <span class="text-xs font-semibold text-indigo-900">扣除回饋後淨成本</span>
+                <span class="text-sm font-bold tabular-nums text-indigo-900">NT$ ${formatNumber(netTotal)}</span>
+              </div>
+              ${vsCashHtml}
+            </div>
+          `;
+        } else {
+          // 未填購買哩程單價時，顯示總花費組合；若有現金票價則計算升等每哩價值
+          let upgradeValueHtml = '';
+          if (hasValidCash && netMiles > 0) {
+            const priceDiff = cashValue - upgradeCashVal;
+            const upgradeValPerMile = priceDiff / netMiles;
+            upgradeValueHtml = `
+              <div class="pt-1.5 mt-1 border-t border-indigo-200/50 flex items-baseline justify-between text-xs">
+                <span class="text-indigo-800 font-medium">升等每哩價值（淨消耗）</span>
+                <span class="font-bold tabular-nums text-indigo-900">NT$ ${upgradeValPerMile.toFixed(2)} / 哩</span>
+              </div>
+            `;
+          }
+          costDetailHtml = `
+            <div class="pt-2 mt-2 border-t border-indigo-200/60 space-y-1">
+              <div class="flex items-start justify-between gap-2 text-xs text-slate-600">
+                <span>總花費組合</span>
+                <span class="font-semibold tabular-nums text-indigo-900 text-right">
+                  NT$ ${formatNumber(upgradeCashVal)} ＋ ${formatNumber(netMiles)} 哩
+                </span>
+              </div>
+              ${upgradeValueHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-900">現金買票＋升等試算</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/80 text-indigo-700 border border-indigo-200/70">
+                  ${pathLabel}
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span>升等所需哩程</span>
+                <span class="font-medium tabular-nums text-slate-800">${formatNumber(reqUpgradeMiles)} 哩</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-emerald-700">
+                <span>搭機可獲回饋哩程</span>
+                <span class="font-semibold tabular-nums">+${formatNumber(earnedMiles)} 哩</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-indigo-900 font-semibold">
+                <span>實際淨消耗哩程</span>
+                <span class="tabular-nums">${formatNumber(netMiles)} 哩</span>
+              </div>
+              ${costDetailHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // 渲染三家航空比較卡片
+      function renderAirlineCards() {
+        const region = getCurrentRegion();
+        const multiplier = getTripMultiplier();
+        const tripLabel = state.trip === 'roundtrip' ? '來回' : '單程';
+        const cabinLabel = CABIN_LABELS[state.cabin];
+
+        comparisonHeadingEl.textContent = `${region.name}・${cabinLabel}・${tripLabel}比較`;
+
+        const cashValue = Number(state.cashPrice);
+        const hasValidCash = state.cashPrice !== '' && !Number.isNaN(cashValue) && cashValue > 0;
+        const taxValue = Math.max(0, Number(state.tax) || 0);
+
+        // 計算三家所需哩程與買哩總成本以找出最低者
+        const milesMap = {};
+        const buyCostMap = {};
+        let minMiles = Infinity;
+        let minBuyCost = Infinity;
+
+        AIRLINES.forEach((airline) => {
+          const miles = getAirlineMiles(region, airline.id, state.cabin, multiplier, state.calTier);
+          milesMap[airline.id] = miles;
+          if (miles !== null && miles < minMiles) {
+            minMiles = miles;
+          }
+
+          const buyPrice = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+          if (miles !== null && buyPrice !== null) {
+            const totalCost = Math.round(miles * buyPrice) + taxValue;
+            buyCostMap[airline.id] = totalCost;
+            if (totalCost < minBuyCost) {
+              minBuyCost = totalCost;
+            }
+          } else {
+            buyCostMap[airline.id] = null;
+          }
+        });
+
+        airlineCardsGridEl.innerHTML = AIRLINES.map((airline) => {
+          const miles = milesMap[airline.id];
+          const unserved = isRegionUnserved(region, airline.id);
+
+          // 尚未直飛區域卡片
+          if (unserved) {
+            return `
+              <article class="bg-slate-50/90 rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col opacity-80">
+                <div class="h-1.5 w-full bg-slate-300"></div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-base font-bold text-slate-600">${airline.name}</h3>
+                      <p class="text-xs text-slate-400">${airline.enName}・${airline.program}</p>
+                    </div>
+                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-500">
+                      暫無直飛
+                    </span>
+                  </div>
+                  <div class="py-8 text-center space-y-1.5 border border-dashed border-slate-200 rounded-xl bg-white/60 px-4">
+                    <p class="text-sm font-semibold text-slate-500">目前無直飛／暫無兌換表</p>
+                    <p class="text-xs text-slate-400">
+                      ${airline.name}目前尚未開航「${region.name}」直飛航線，略過此區排名。
+                    </p>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed pt-2 border-t border-slate-200/60">
+                    ${airline.note}
+                  </p>
+                </div>
+              </article>
+            `;
+          }
+
+          // 該航線未提供此艙等
+          if (miles === null) {
+            return `
+              <article class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden flex flex-col">
+                <div class="h-1.5 w-full ${airline.barColor} opacity-40"></div>
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-base font-bold text-slate-900">${airline.name}</h3>
+                      <p class="text-xs text-slate-500">${airline.enName}・${airline.program}</p>
+                    </div>
+                  </div>
+                  <div class="py-8 text-center space-y-1.5 border border-dashed border-slate-200 rounded-xl bg-slate-50/70 px-4">
+                    <p class="text-sm font-semibold text-slate-600">此航線未提供「${cabinLabel}」兌換</p>
+                    <p class="text-xs text-slate-400">
+                      請切換其他艙等（例如經濟艙或商務艙）查看標準門檻。
+                    </p>
+                  </div>
+                  <p class="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+                    ${airline.note}
+                  </p>
+                </div>
+              </article>
+            `;
+          }
+
+          const isLowestMiles = miles === minMiles;
+          const isCheapestBuy = buyCostMap[airline.id] !== null && buyCostMap[airline.id] === minBuyCost;
+          const buyPrice = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+
+          // 華航動態三級切換器
+          let calTierSelectorHtml = '';
+          if (airline.id === 'cal') {
+            calTierSelectorHtml = `
+              <div class="mt-3 p-1 bg-slate-100 rounded-xl grid grid-cols-3 gap-1 border border-slate-200/70">
+                ${CAL_TIER_LABELS.map((label, idx) => {
+                  const active = state.calTier === idx;
+                  return `
+                    <button
+                      type="button"
+                      data-cal-tier="${idx}"
+                      class="cal-tier-btn py-1.5 px-1.5 rounded-lg text-[11px] font-medium transition-all ${
+                        active
+                          ? 'bg-white text-[#1B365D] font-semibold shadow-sm'
+                          : 'text-slate-500 hover:text-slate-800'
+                      }"
+                    >
+                      ${label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          // 每哩價值試算區塊
+          let valueBlockHtml = '';
+          if (hasValidCash) {
+            const netCash = cashValue - taxValue;
+            const valuePerMile = netCash / miles;
+            const verdict = getValueVerdict(valuePerMile);
+            const barWidth = Math.min(100, Math.max(8, Math.round((valuePerMile / 1.2) * 100)));
+
+            valueBlockHtml = `
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-slate-600">每哩實際價值</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${verdict.badgeClass}">
+                    ${verdict.label}
+                  </span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xl font-bold tabular-nums ${verdict.textClass}">
+                    NT$ ${valuePerMile.toFixed(2)} <span class="text-xs font-medium text-slate-500">/ 哩</span>
+                  </span>
+                  <span class="text-[11px] text-slate-400 tabular-nums">
+                    扣稅淨值 NT$ ${formatNumber(netCash)}
+                  </span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${verdict.barClass} transition-all duration-300" style="width: ${barWidth}%"></div>
+                </div>
+              </div>
+            `;
+          } else {
+            valueBlockHtml = `
+              <div class="mt-4 p-3 rounded-xl bg-slate-50/80 border border-dashed border-slate-200 text-xs text-slate-400">
+                輸入上方「目前現金票價」即可自動算出每哩價值（NT$/哩）與兌換評等。
+              </div>
+            `;
+          }
+
+          return `
+            <article class="bg-white rounded-2xl border ${
+              isLowestMiles ? 'border-slate-300 ring-1 ring-slate-900/5' : 'border-[#E2E8F0]'
+            } shadow-sm overflow-hidden flex flex-col transition-all">
+              <div class="h-1.5 w-full ${airline.barColor}"></div>
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <!-- 卡片標題與徽章 -->
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="text-base font-bold text-slate-900">${airline.name}</h3>
+                      <p class="text-xs text-slate-500">${airline.enName}・${airline.program}</p>
+                    </div>
+                    <div class="flex flex-col items-end gap-1 shrink-0">
+                      ${
+                        isLowestMiles
+                          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              ★ 最省哩程
+                            </span>`
+                          : ''
+                      }
+                      <span
+                        data-cheapest-buy-badge="${airline.id}"
+                        class="${
+                          isCheapestBuy ? 'inline-flex' : 'hidden'
+                        } items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"
+                      >
+                        💰 買哩最省錢
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- 所需哩程主數字 -->
+                  <div class="mt-4">
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                        ${formatNumber(miles)}
+                      </span>
+                      <span class="text-sm font-semibold text-slate-500">哩</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                      ${region.name}・${cabinLabel}・${tripLabel}標準兌換
+                    </p>
+                  </div>
+
+                  ${calTierSelectorHtml}
+                  ${valueBlockHtml}
+
+                  <!-- 獨立買哩單價與成本試算 -->
+                  <div class="mt-4 pt-3.5 border-t border-slate-100">
+                    <div class="flex items-center justify-between gap-2">
+                      <label for="buyInput-${airline.id}" class="text-xs font-medium text-slate-600">
+                        此航空買哩單價
+                      </label>
+                      <div class="relative w-32">
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 select-none">NT$</span>
+                        <input
+                          id="buyInput-${airline.id}"
+                          data-airline-buy-input="${airline.id}"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="5"
+                          step="0.01"
+                          value="${state.airlineBuyPrices[airline.id]}"
+                          placeholder="0.45"
+                          class="w-full pl-9 pr-7 py-1.5 rounded-lg border border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-800 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
+                        />
+                        <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 select-none">/哩</span>
+                      </div>
+                    </div>
+                    <div id="buyCostContainer-${airline.id}">
+                      ${buildBuyCostBlockHtml(miles, buyPrice, taxValue, hasValidCash, cashValue)}
+                    </div>
+                  </div>
+
+                  <!-- 現金買票＋升等試算結果 -->
+                  <div id="upgradeBlockContainer-${airline.id}">
+                    ${buildUpgradeBlockHtml(region, airline.id, buyPrice, hasValidCash, cashValue)}
+                  </div>
+                </div>
+
+                <!-- 卡片底部備註 -->
+                <p class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
+                  ${airline.note}
+                </p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /**
+       * 僅更新各卡片內的買哩總成本、升等明細與「買哩最省錢」徽章，避免輸入時失去焦點
+       */
+      function updateBuyCostDisplaysOnly() {
+        const region = getCurrentRegion();
+        const multiplier = getTripMultiplier();
+        const cashValue = Number(state.cashPrice);
+        const hasValidCash = state.cashPrice !== '' && !Number.isNaN(cashValue) && cashValue > 0;
+        const taxValue = Math.max(0, Number(state.tax) || 0);
+
+        const buyCostMap = {};
+        let minBuyCost = Infinity;
+
+        AIRLINES.forEach((airline) => {
+          const miles = getAirlineMiles(region, airline.id, state.cabin, multiplier, state.calTier);
+          const buyPrice = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+          if (miles !== null && buyPrice !== null) {
+            const totalCost = Math.round(miles * buyPrice) + taxValue;
+            buyCostMap[airline.id] = totalCost;
+            if (totalCost < minBuyCost) {
+              minBuyCost = totalCost;
+            }
+          } else {
+            buyCostMap[airline.id] = null;
+          }
+        });
+
+        AIRLINES.forEach((airline) => {
+          const miles = getAirlineMiles(region, airline.id, state.cabin, multiplier, state.calTier);
+          const buyPrice = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+
+          const costEl = document.getElementById(`buyCostContainer-${airline.id}`);
+          if (costEl && miles !== null) {
+            costEl.innerHTML = buildBuyCostBlockHtml(miles, buyPrice, taxValue, hasValidCash, cashValue);
+          }
+
+          const upgradeEl = document.getElementById(`upgradeBlockContainer-${airline.id}`);
+          if (upgradeEl) {
+            upgradeEl.innerHTML = buildUpgradeBlockHtml(region, airline.id, buyPrice, hasValidCash, cashValue);
+          }
+
+          const badgeEl = document.querySelector(`[data-cheapest-buy-badge="${airline.id}"]`);
+          if (badgeEl) {
+            const isCheapest = buyCostMap[airline.id] !== null && buyCostMap[airline.id] === minBuyCost;
+            badgeEl.classList.toggle('hidden', !isCheapest);
+            badgeEl.classList.toggle('inline-flex', isCheapest);
+          }
+        });
+      }
+
+      // 渲染底部全部 7 區標準兌換表總覽
+      function renderOverviewTable() {
+        const multiplier = getTripMultiplier();
+        const tripLabel = state.trip === 'roundtrip' ? '來回' : '單程';
+        const cabinLabel = CABIN_LABELS[state.cabin];
+
+        tableSubtitleEl.textContent = `顯示全部 ${REGIONS.length} 個區域的${cabinLabel}・${tripLabel}標準哩程（點擊列可快速切換區域）`;
+
+        overviewTableBodyEl.innerHTML = REGIONS.map((region) => {
+          const isCurrent = region.id === state.regionId;
+          const evaMiles = getAirlineMiles(region, 'eva', state.cabin, multiplier, 0);
+          const jxMiles = getAirlineMiles(region, 'jx', state.cabin, multiplier, 0);
+
+          const calRaw = region.miles.cal[state.cabin];
+          let calText = '—';
+          if (Array.isArray(calRaw)) {
+            const low = Math.round(calRaw[0] * multiplier);
+            const high = Math.round(calRaw[calRaw.length - 1] * multiplier);
+            calText = low === high ? `${formatNumber(low)}` : `${formatNumber(low)} ～ ${formatNumber(high)}`;
+          } else if (calRaw !== null) {
+            calText = formatNumber(Math.round(calRaw * multiplier));
+          }
+
+          return `
+            <tr
+              data-region-row="${region.id}"
+              class="cursor-pointer transition-colors ${
+                isCurrent ? 'bg-slate-900/[0.04] font-semibold' : 'hover:bg-slate-50'
+              }"
+            >
+              <td class="py-3.5 px-4 sm:px-6">
+                <div class="flex items-center gap-2">
+                  <span class="text-slate-900">${region.name}</span>
+                  ${
+                    isCurrent
+                      ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-white">目前</span>'
+                      : ''
+                  }
+                </div>
+                <div class="text-xs text-slate-400 font-normal mt-0.5">${region.cities}</div>
+              </td>
+              <td class="py-3.5 px-4 text-right tabular-nums text-slate-800 whitespace-nowrap">
+                ${evaMiles !== null ? formatNumber(evaMiles) : '<span class="text-slate-300">—</span>'}
+              </td>
+              <td class="py-3.5 px-4 text-right tabular-nums text-slate-800 whitespace-nowrap">
+                ${calText !== '—' ? calText : '<span class="text-slate-300">—</span>'}
+              </td>
+              <td class="py-3.5 px-4 sm:pr-6 text-right tabular-nums text-slate-800 whitespace-nowrap">
+                ${
+                  isRegionUnserved(region, 'jx')
+                    ? '<span class="text-xs text-slate-400 font-normal">暫無直飛</span>'
+                    : jxMiles !== null
+                    ? formatNumber(jxMiles)
+                    : '<span class="text-slate-300">—</span>'
+                }
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 統一重新渲染全部畫面
+      function renderAll() {
+        renderRegionPills();
+        renderControlToggles();
+        renderAirlineCards();
+        renderOverviewTable();
+      }
+
+      // ============================================================
+      // 6. 事件監聽綁定
+      // ============================================================
+
+      // 切換目的地航線區域
+      regionPillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.region-pill');
+        if (!btn) return;
+        const nextRegion = btn.dataset.region;
+        if (!nextRegion || nextRegion === state.regionId) return;
+
+        state.regionId = nextRegion;
+        if (!state.isCustomTax) {
+          state.tax = getDefaultTaxForCurrentSelection();
+          taxInput.value = state.tax;
+        }
+        renderAll();
+      });
+
+      // 切換艙等
+      cabinBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCabin = btn.dataset.cabin;
+          if (!nextCabin || nextCabin === state.cabin) return;
+          state.cabin = nextCabin;
+          renderAll();
+        });
+      });
+
+      // 切換行程（來回／單程）
+      tripBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextTrip = btn.dataset.trip;
+          if (!nextTrip || nextTrip === state.trip) return;
+          state.trip = nextTrip;
+          if (!state.isCustomTax) {
+            state.tax = getDefaultTaxForCurrentSelection();
+            taxInput.value = state.tax;
+          }
+          renderAll();
+        });
+      });
+
+      // 現金票價輸入與快捷按鈕
+      cashPriceInput.addEventListener('input', (e) => {
+        state.cashPrice = e.target.value;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      fillSamplePriceBtn.addEventListener('click', () => {
+        const region = getCurrentRegion();
+        const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
+        state.cashPrice = String(samplePrice);
+        cashPriceInput.value = state.cashPrice;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      clearCashPriceBtn.addEventListener('click', () => {
+        state.cashPrice = '';
+        cashPriceInput.value = '';
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      // 稅金輸入與恢復預設
+      taxInput.addEventListener('input', (e) => {
+        state.tax = Math.max(0, Number(e.target.value) || 0);
+        state.isCustomTax = true;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      resetTaxBtn.addEventListener('click', () => {
+        state.isCustomTax = false;
+        state.tax = getDefaultTaxForCurrentSelection();
+        taxInput.value = state.tax;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      // 全域買哩單價輸入（同步帶入三家航空）
+      globalBuyPriceInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        state.globalBuyPrice = val;
+        state.airlineBuyPrices.eva = val;
+        state.airlineBuyPrices.cal = val;
+        state.airlineBuyPrices.jx = val;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      // 常用市場價格快捷鍵
+      buyPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.dataset.preset;
+          const nextVal = preset === 'clear' ? '' : preset;
+          state.globalBuyPrice = nextVal;
+          state.airlineBuyPrices.eva = nextVal;
+          state.airlineBuyPrices.cal = nextVal;
+          state.airlineBuyPrices.jx = nextVal;
+          globalBuyPriceInput.value = nextVal;
+          renderControlToggles();
+          renderAirlineCards();
+        });
+      });
+
+      // 現金買票＋升等輸入與快捷按鈕
+      upgradeCashInput.addEventListener('input', (e) => {
+        state.upgradeCashPrice = e.target.value;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      fillUpgradeSampleBtn.addEventListener('click', () => {
+        const samplePrice = getSampleUpgradeCashPrice();
+        state.upgradeCashPrice = String(samplePrice);
+        upgradeCashInput.value = state.upgradeCashPrice;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      clearUpgradeCashBtn.addEventListener('click', () => {
+        state.upgradeCashPrice = '';
+        upgradeCashInput.value = '';
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      upgradePathSelect.addEventListener('change', (e) => {
+        state.upgradePath = e.target.value;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      earnRateSelect.addEventListener('change', (e) => {
+        state.earnRate = parseFloat(e.target.value) || 0;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      // 卡片內互動：華航三級切換與各家獨立買哩單價微調
+      airlineCardsGridEl.addEventListener('click', (e) => {
+        const tierBtn = e.target.closest('.cal-tier-btn');
+        if (!tierBtn) return;
+        const nextTier = Number(tierBtn.dataset.calTier);
+        if (Number.isNaN(nextTier) || nextTier === state.calTier) return;
+        state.calTier = nextTier;
+        renderAirlineCards();
+        renderOverviewTable();
+      });
+
+      airlineCardsGridEl.addEventListener('input', (e) => {
+        const input = e.target.closest('[data-airline-buy-input]');
+        if (!input) return;
+        const airlineId = input.dataset.airlineBuyInput;
+        if (!airlineId) return;
+        state.airlineBuyPrices[airlineId] = input.value;
+        updateBuyCostDisplaysOnly();
+      });
+
+      // 展開／收合底部兌換總覽表
+      toggleTableBtn.addEventListener('click', () => {
+        state.tableExpanded = !state.tableExpanded;
+        toggleTableBtn.setAttribute('aria-expanded', String(state.tableExpanded));
+        toggleTableLabelEl.textContent = state.tableExpanded ? '收合總覽' : '展開總覽';
+        toggleTableChevronEl.classList.toggle('rotate-180', state.tableExpanded);
+        overviewTableWrapperEl.classList.toggle('hidden', !state.tableExpanded);
+      });
+
+      // 點擊總覽表列快速切換區域
+      overviewTableBodyEl.addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-region-row]');
+        if (!row) return;
+        const nextRegion = row.dataset.regionRow;
+        if (!nextRegion) return;
+        state.regionId = nextRegion;
+        if (!state.isCustomTax) {
+          state.tax = getDefaultTaxForCurrentSelection();
+          taxInput.value = state.tax;
+        }
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ============================================================
+      // 7. 初始載入
+      // ============================================================
+      taxInput.value = state.tax;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
