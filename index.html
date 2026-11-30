@@ -26,6 +26,39 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cg transform='translate(5 5) scale(0.92)' fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/%3E%3C/g%3E%3C/svg%3E"
   />
 
+  <!-- PWA 手機桌面 App 設定（支援 iOS / Android 加入主畫面） -->
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="航空哩程試算" />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F172A'/%3E%3Cg transform='translate(32 32) scale(4.8)' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22%E5%8F%B0%E7%81%A3%E8%88%AA%E7%A9%BA%E5%93%A9%E7%A8%8B%E5%85%8C%E6%8F%9B%E8%A9%A6%E7%AE%97%22%2C%22short_name%22%3A%22%E5%93%A9%E7%A8%8B%E8%A9%A6%E7%AE%97%22%2C%22description%22%3A%22%E9%95%B7%E6%A6%AE%E3%83%BB%E8%8F%AF%E8%88%AA%E3%83%BB%E6%98%9F%E5%AE%87%E5%93%A9%E7%A8%8B%E5%85%8C%E6%8F%9B%E8%88%87%E5%8D%87%E7%AD%89%E8%A9%A6%E7%AE%97%E5%B7%A5%E5%85%B7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F8FAFC%22%2C%22theme_color%22%3A%22%230F172A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%253E%253Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%25230F172A%27%2F%253E%253Cg%20transform%3D%27translate(96%2096)%20scale(13.3)%27%20fill%3D%27none%27%20stroke%3D%27%2523FFFFFF%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%253E%253Cpath%20d%3D%27M17.8%2019.2%2016%2011l3.5-3.5C21%206%2021.5%204%2021%203c-1-.5-3%200-4.5%201.5L13%208%204.8%206.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1%201%20.3%201.3L9%2012l-2%203H4l-1%201%203%202%202%203%201-1v-3l3-2%203.5%205.3c.3.4.8.5%201.3.3l.5-.2c.4-.3.6-.7.5-1.2z%27%2F%253E%253C%2Fg%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D"
+  />
+
+  <!-- Google Analytics (GA4) 流量統計：將下方的 G-XXXXXXXXXX 換成你自己的評估 ID 即可自動啟用 -->
+  <script>
+    (function () {
+      const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // ← 改成你在 GA4 申請的 G- 開頭編號
+      if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
+      const gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+      document.head.appendChild(gaScript);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_MEASUREMENT_ID);
+    })();
+  </script>
+
   <!-- Google Fonts: Inter + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -473,17 +506,123 @@
             </div>
           </div>
         </div>
+
+        <!-- 欄位 E：「還要刷多少錢？」信用卡累積試算 -->
+        <div class="mt-7 pt-7 border-t border-slate-100 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-semibold">
+                刷卡規劃
+              </span>
+              「還要刷多少錢？」信用卡累積試算
+              <span class="font-normal text-slate-400">（選填：輸入現有哩程與卡片累哩比率，自動算出還差多少哩與刷卡額）</span>
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- 手邊現有哩程 -->
+            <div class="lg:col-span-5 space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <label for="ownedMilesInput" class="text-xs font-medium text-slate-600">
+                  手邊現有哩程 (哩)
+                </label>
+                <button
+                  type="button"
+                  id="clearOwnedMilesBtn"
+                  class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                >
+                  清除
+                </button>
+              </div>
+              <div class="relative">
+                <input
+                  id="ownedMilesInput"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1000"
+                  placeholder="例如：15000（可留空）"
+                  class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">哩</span>
+              </div>
+              <p class="text-[11px] text-slate-400">
+                自動扣除已持有哩程，計算距離目標機票的缺口
+              </p>
+            </div>
+
+            <!-- 信用卡累哩比率 -->
+            <div class="lg:col-span-7 space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <label for="cardSpendRateInput" class="text-xs font-medium text-slate-600">
+                  信用卡累哩比率 (NT$ / 哩)
+                </label>
+                <span class="text-[11px] text-slate-400">數字越小累積越快</span>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+                <input
+                  id="cardSpendRateInput"
+                  type="number"
+                  inputmode="decimal"
+                  min="0.5"
+                  max="100"
+                  step="0.5"
+                  placeholder="例如：15（代表每刷 15 元累積 1 哩）"
+                  class="w-full pl-12 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
+                />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">/ 哩</span>
+              </div>
+              <!-- 常用台灣哩程卡比率快捷標籤 -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <button type="button" data-card-rate="10" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">10元/哩（海外）</button>
+                <button type="button" data-card-rate="15" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">15元/哩</button>
+                <button type="button" data-card-rate="18" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">18元/哩</button>
+                <button type="button" data-card-rate="20" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">20元/哩</button>
+                <button type="button" data-card-rate="25" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">25元/哩</button>
+                <button type="button" data-card-rate="clear" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 區塊 3：三家航空比較卡片 -->
       <section aria-label="三家航空兌換比較結果" class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
-          <h2 id="comparisonHeading" class="text-base font-bold text-slate-900">
-            日本／韓國・商務艙・來回比較
-          </h2>
-          <p class="text-xs text-slate-500">
-            自動標記「最省哩程」與「買哩最省錢」；各家卡片可獨立輸入不同賣家報價
-          </p>
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
+          <div>
+            <h2 id="comparisonHeading" class="text-base font-bold text-slate-900">
+              日本／韓國・商務艙・來回比較
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              自動標記「最省哩程」與「買哩最省錢」；各家卡片可獨立輸入不同賣家報價
+            </p>
+          </div>
+          <!-- 一鍵複製試算結果與分享連結按鈕 -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="copySummaryBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-sm transition-all active:scale-[0.98]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              複製試算結果
+            </button>
+            <button
+              type="button"
+              id="copyShareLinkBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-all active:scale-[0.98]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              複製分享連結
+            </button>
+          </div>
         </div>
 
         <div id="airlineCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -560,6 +699,21 @@
         ※ 預估稅金與燃油附加費會隨匯率、機場稅及油價波動，實際所需哩程、訂位費、機位供應狀況與稅費金額，請以各航空公司官網最終開票頁面為準。
       </p>
     </footer>
+  </div>
+
+  <!-- 複製成功提示浮動訊息（Toast） -->
+  <div
+    id="toastContainer"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      <span id="toastMessage">已複製到剪貼簿</span>
+    </div>
   </div>
 
   <!-- 核心試算與互動邏輯 -->
@@ -770,6 +924,8 @@
         upgradeCashPrice: '',
         upgradePath: 'eco_to_biz',
         earnRate: 1.0,
+        ownedMiles: '',
+        cardSpendRate: '',
         tableExpanded: false,
       };
 
@@ -794,6 +950,14 @@
       const earnRateSelect = document.getElementById('earnRateSelect');
       const earnedMilesBadgeEl = document.getElementById('earnedMilesBadge');
       const earnedMilesHintEl = document.getElementById('earnedMilesHint');
+      const ownedMilesInput = document.getElementById('ownedMilesInput');
+      const clearOwnedMilesBtn = document.getElementById('clearOwnedMilesBtn');
+      const cardSpendRateInput = document.getElementById('cardSpendRateInput');
+      const cardRatePresetBtns = document.querySelectorAll('.card-rate-preset-btn');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+      const toastContainerEl = document.getElementById('toastContainer');
+      const toastMessageEl = document.getElementById('toastMessage');
       const comparisonHeadingEl = document.getElementById('comparisonHeading');
       const airlineCardsGridEl = document.getElementById('airlineCardsGrid');
       const toggleTableBtn = document.getElementById('toggleTableBtn');
@@ -912,6 +1076,232 @@
         };
       }
 
+      /**
+       * 顯示底部提示 Toast（避免使用 alert）
+       */
+      let toastTimer = null;
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastContainerEl.classList.remove('opacity-0', 'translate-y-2');
+        toastContainerEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastContainerEl.classList.remove('opacity-100', 'translate-y-0');
+          toastContainerEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      /**
+       * 相容於 iFrame 與各種瀏覽器的文字複製函式
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return success;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /**
+       * 產生包含目前所有試算條件的分享網址
+       */
+      function buildShareUrl() {
+        const params = new URLSearchParams();
+        params.set('r', state.regionId);
+        params.set('c', state.cabin);
+        params.set('t', state.trip);
+        if (state.calTier !== 0) params.set('cal', String(state.calTier));
+        if (state.cashPrice !== '') params.set('cash', state.cashPrice);
+        if (state.isCustomTax) params.set('tax', String(state.tax));
+        if (state.globalBuyPrice !== '') params.set('bp', state.globalBuyPrice);
+        if (state.airlineBuyPrices.eva !== state.globalBuyPrice) params.set('evaBp', state.airlineBuyPrices.eva);
+        if (state.airlineBuyPrices.cal !== state.globalBuyPrice) params.set('calBp', state.airlineBuyPrices.cal);
+        if (state.airlineBuyPrices.jx !== state.globalBuyPrice) params.set('jxBp', state.airlineBuyPrices.jx);
+        if (state.upgradeCashPrice !== '') {
+          params.set('upCash', state.upgradeCashPrice);
+          params.set('upPath', state.upgradePath);
+          params.set('earn', String(state.earnRate));
+        }
+        if (state.ownedMiles !== '') params.set('own', state.ownedMiles);
+        if (state.cardSpendRate !== '') params.set('rate', state.cardSpendRate);
+
+        const baseUrl = window.location.origin + window.location.pathname;
+        return `${baseUrl}?${params.toString()}`;
+      }
+
+      /**
+       * 產生適合貼到 LINE / Threads / PTT 的純文字試算摘要
+       */
+      function buildSummaryText() {
+        const region = getCurrentRegion();
+        const multiplier = getTripMultiplier();
+        const tripLabel = state.trip === 'roundtrip' ? '來回' : '單程';
+        const cabinLabel = CABIN_LABELS[state.cabin];
+        const cashValue = Number(state.cashPrice);
+        const hasValidCash = state.cashPrice !== '' && !Number.isNaN(cashValue) && cashValue > 0;
+        const taxValue = Math.max(0, Number(state.tax) || 0);
+        const ownedVal = Math.max(0, Number(state.ownedMiles) || 0);
+        const cardRate = parseBuyPrice(state.cardSpendRate);
+
+        const lines = [
+          `✈️ 台灣航空哩程兌換試算｜${region.name}・${cabinLabel}（${tripLabel}）`,
+        ];
+
+        if (hasValidCash) {
+          lines.push(`現金票價：NT$ ${formatNumber(cashValue)}｜預估稅金：NT$ ${formatNumber(taxValue)}`);
+        } else {
+          lines.push(`預估稅金與燃油費：NT$ ${formatNumber(taxValue)}`);
+        }
+
+        if (ownedVal > 0 || cardRate) {
+          const parts = [];
+          if (ownedVal > 0) parts.push(`現有 ${formatNumber(ownedVal)} 哩`);
+          if (cardRate) parts.push(`刷卡 ${cardRate} 元/哩`);
+          lines.push(`刷卡規劃：${parts.join('｜')}`);
+        }
+
+        lines.push('━━━━━━━━━━━━━━');
+
+        AIRLINES.forEach((airline) => {
+          const unserved = isRegionUnserved(region, airline.id);
+          const miles = getAirlineMiles(region, airline.id, state.cabin, multiplier, state.calTier);
+          const tierNote = airline.id === 'cal' ? `（${CAL_TIER_LABELS[state.calTier]}）` : '';
+
+          if (unserved) {
+            lines.push(`• ${airline.name}：目前無直飛／暫無兌換表`);
+            return;
+          }
+          if (miles === null) {
+            lines.push(`• ${airline.name}：此航線未提供${cabinLabel}兌換`);
+            return;
+          }
+
+          let row = `• ${airline.name}${tierNote}：${formatNumber(miles)} 哩`;
+          if (hasValidCash) {
+            const valPerMile = (cashValue - taxValue) / miles;
+            const verdict = getValueVerdict(valPerMile);
+            row += `｜每哩 NT$ ${valPerMile.toFixed(2)}（${verdict.label}）`;
+          }
+
+          const buyPrice = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+          if (buyPrice) {
+            const totalBuyCost = Math.round(miles * buyPrice) + taxValue;
+            row += `\n  └ 買哩換票總成本（@${buyPrice}）：NT$ ${formatNumber(totalBuyCost)}`;
+            if (hasValidCash) {
+              const diff = cashValue - totalBuyCost;
+              if (diff > 0) row += `（比現金省 NT$ ${formatNumber(diff)}）`;
+              else if (diff < 0) row += `（比現金貴 NT$ ${formatNumber(Math.abs(diff))}）`;
+            }
+          }
+
+          if (ownedVal > 0 || cardRate) {
+            const missing = Math.max(0, miles - ownedVal);
+            if (missing === 0) {
+              row += `\n  └ 現有哩程已足夠兌換（剩餘 ${formatNumber(ownedVal - miles)} 哩）`;
+            } else if (cardRate) {
+              const spend = Math.round(missing * cardRate);
+              row += `\n  └ 還差 ${formatNumber(missing)} 哩｜預估需刷 NT$ ${formatNumber(spend)}`;
+            } else {
+              row += `\n  └ 還差 ${formatNumber(missing)} 哩`;
+            }
+          }
+
+          lines.push(row);
+        });
+
+        lines.push('━━━━━━━━━━━━━━');
+        lines.push(`試算連結：${buildShareUrl()}`);
+        return lines.join('\n');
+      }
+
+      /**
+       * 從網址參數還原試算條件（讓分享連結點開即同步）
+       */
+      function applyUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (!params.toString()) return;
+
+          const r = params.get('r');
+          if (r && REGIONS.some((reg) => reg.id === r)) state.regionId = r;
+
+          const c = params.get('c');
+          if (c && ['eco', 'pe', 'biz'].includes(c)) state.cabin = c;
+
+          const t = params.get('t');
+          if (t && ['roundtrip', 'oneway'].includes(t)) state.trip = t;
+
+          const cal = params.get('cal');
+          if (cal !== null && ['0', '1', '2'].includes(cal)) state.calTier = Number(cal);
+
+          const taxParam = params.get('tax');
+          if (taxParam !== null && !Number.isNaN(Number(taxParam))) {
+            state.tax = Math.max(0, Number(taxParam));
+            state.isCustomTax = true;
+          } else {
+            state.tax = getDefaultTaxForCurrentSelection();
+          }
+
+          const cash = params.get('cash');
+          if (cash !== null) {
+            state.cashPrice = cash;
+            cashPriceInput.value = cash;
+          }
+
+          const bp = params.get('bp');
+          if (bp !== null) {
+            state.globalBuyPrice = bp;
+            state.airlineBuyPrices.eva = bp;
+            state.airlineBuyPrices.cal = bp;
+            state.airlineBuyPrices.jx = bp;
+            globalBuyPriceInput.value = bp;
+          }
+          if (params.has('evaBp')) state.airlineBuyPrices.eva = params.get('evaBp') || '';
+          if (params.has('calBp')) state.airlineBuyPrices.cal = params.get('calBp') || '';
+          if (params.has('jxBp')) state.airlineBuyPrices.jx = params.get('jxBp') || '';
+
+          const upCash = params.get('upCash');
+          if (upCash !== null) {
+            state.upgradeCashPrice = upCash;
+            upgradeCashInput.value = upCash;
+          }
+          const upPath = params.get('upPath');
+          if (upPath && UPGRADE_PATH_LABELS[upPath]) {
+            state.upgradePath = upPath;
+            upgradePathSelect.value = upPath;
+          }
+          const earn = params.get('earn');
+          if (earn !== null && !Number.isNaN(parseFloat(earn))) {
+            state.earnRate = parseFloat(earn);
+            earnRateSelect.value = earn;
+          }
+
+          const own = params.get('own');
+          if (own !== null) {
+            state.ownedMiles = own;
+            ownedMilesInput.value = own;
+          }
+          const rate = params.get('rate');
+          if (rate !== null) {
+            state.cardSpendRate = rate;
+            cardSpendRateInput.value = rate;
+          }
+        } catch (err) {
+          // 忽略異常網址參數，維持預設狀態
+        }
+      }
+
       // ============================================================
       // 5. 畫面渲染函式
       // ============================================================
@@ -991,6 +1381,102 @@
         const tripText = state.trip === 'roundtrip' ? '來回' : '單程';
         earnedMilesBadgeEl.textContent = `+${formatNumber(earnedMiles)} 哩`;
         earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）`;
+
+        // 更新信用卡累哩試算控制項狀態
+        clearOwnedMilesBtn.classList.toggle(
+          'hidden',
+          state.ownedMiles === '' || Number(state.ownedMiles) <= 0
+        );
+        cardRatePresetBtns.forEach((btn) => {
+          const preset = btn.dataset.cardRate;
+          if (preset === 'clear') return;
+          const isMatch =
+            state.cardSpendRate !== '' && parseFloat(state.cardSpendRate) === parseFloat(preset);
+          btn.className = isMatch
+            ? 'card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-semibold border border-sky-700 bg-sky-700 text-white transition-colors tabular-nums'
+            : 'card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums';
+        });
+      }
+
+      /**
+       * 建立單張航空卡片的「信用卡刷卡累積試算」區塊 HTML
+       */
+      function buildCardSpendBlockHtml(miles) {
+        const ownedVal = Math.max(0, Number(state.ownedMiles) || 0);
+        const hasOwned = state.ownedMiles !== '' && ownedVal > 0;
+        const cardRate = parseBuyPrice(state.cardSpendRate);
+
+        if (!hasOwned && !cardRate) return '';
+
+        const missingMiles = Math.max(0, miles - ownedVal);
+        const progressPct = Math.min(100, Math.round((ownedVal / miles) * 100));
+
+        if (missingMiles === 0) {
+          const surplus = ownedVal - miles;
+          return `
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/90 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-emerald-900">信用卡刷卡進度</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">
+                    已達標 100%
+                  </span>
+                </div>
+                <p class="text-xs font-semibold text-emerald-800">
+                  手邊現有哩程已足夠兌換！（兌換後剩餘 ${formatNumber(surplus)} 哩）
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        const estSpend = cardRate ? Math.round(missingMiles * cardRate) : null;
+
+        return `
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-200/80 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-sky-900">信用卡刷卡累積試算</span>
+                ${
+                  hasOwned
+                    ? `<span class="text-[11px] font-semibold text-sky-700 tabular-nums">已達成 ${progressPct}%</span>`
+                    : ''
+                }
+              </div>
+              ${
+                hasOwned
+                  ? `
+                    <div class="w-full h-1.5 bg-sky-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: ${Math.max(4, progressPct)}%"></div>
+                    </div>
+                  `
+                  : ''
+              }
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span>還差哩程數</span>
+                <span class="font-semibold tabular-nums text-sky-900">${formatNumber(missingMiles)} 哩</span>
+              </div>
+              ${
+                estSpend !== null
+                  ? `
+                    <div class="pt-1.5 border-t border-sky-200/60 flex items-baseline justify-between gap-2">
+                      <span class="text-xs font-semibold text-sky-900">
+                        預估需刷卡（${cardRate}元/哩）
+                      </span>
+                      <span class="text-sm font-bold tabular-nums text-sky-900">
+                        NT$ ${formatNumber(estSpend)}
+                      </span>
+                    </div>
+                  `
+                  : `
+                    <p class="text-[11px] text-sky-700/80">
+                      輸入上方「信用卡累哩比率」即可自動換算預估刷卡金額。
+                    </p>
+                  `
+              }
+            </div>
+          </div>
+        `;
       }
 
       /**
@@ -1420,6 +1906,11 @@
                   <div id="upgradeBlockContainer-${airline.id}">
                     ${buildUpgradeBlockHtml(region, airline.id, buyPrice, hasValidCash, cashValue)}
                   </div>
+
+                  <!-- 信用卡刷卡累積試算結果 -->
+                  <div id="cardSpendContainer-${airline.id}">
+                    ${buildCardSpendBlockHtml(miles)}
+                  </div>
                 </div>
 
                 <!-- 卡片底部備註 -->
@@ -1693,6 +2184,56 @@
         renderAirlineCards();
       });
 
+      // 信用卡刷卡累積試算輸入與快捷按鈕
+      ownedMilesInput.addEventListener('input', (e) => {
+        state.ownedMiles = e.target.value;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      clearOwnedMilesBtn.addEventListener('click', () => {
+        state.ownedMiles = '';
+        ownedMilesInput.value = '';
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      cardSpendRateInput.addEventListener('input', (e) => {
+        state.cardSpendRate = e.target.value;
+        renderControlToggles();
+        renderAirlineCards();
+      });
+
+      cardRatePresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.dataset.cardRate;
+          const nextVal = preset === 'clear' ? '' : preset;
+          state.cardSpendRate = nextVal;
+          cardSpendRateInput.value = nextVal;
+          renderControlToggles();
+          renderAirlineCards();
+        });
+      });
+
+      // 一鍵複製試算文字摘要
+      copySummaryBtn.addEventListener('click', () => {
+        const text = buildSummaryText();
+        const ok = copyTextToClipboard(text);
+        showToast(ok ? '已複製試算摘要，可直接貼到 LINE 或社群分享！' : '複製失敗，請手動選取內容複製');
+      });
+
+      // 一鍵複製帶參數的專屬分享連結
+      copyShareLinkBtn.addEventListener('click', () => {
+        const url = buildShareUrl();
+        try {
+          window.history.replaceState(null, '', url);
+        } catch (err) {
+          // 預覽環境（如沙盒 iFrame）可能限制修改網址列，略過即可
+        }
+        const ok = copyTextToClipboard(url);
+        showToast(ok ? '已複製專屬分享連結！別人點開即同步目前條件。' : '複製失敗，請稍後再試');
+      });
+
       // 卡片內互動：華航三級切換與各家獨立買哩單價微調
       airlineCardsGridEl.addEventListener('click', (e) => {
         const tierBtn = e.target.closest('.cal-tier-btn');
@@ -1740,6 +2281,7 @@
       // ============================================================
       // 7. 初始載入
       // ============================================================
+      applyUrlParams();
       taxInput.value = state.tax;
       renderAll();
     })();
