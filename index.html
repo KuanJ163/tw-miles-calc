@@ -152,254 +152,149 @@
   <!-- 頁面主容器 -->
   <div class="min-h-screen flex flex-col relative z-10">
     <!-- 頂部導覽列 -->
-    <header class="bg-white/90 backdrop-blur border-b border-[#E2E8F0] sticky top-0 z-20">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
-            <!-- 飛機圖示 SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-            </svg>
+    <header class="bg-white/95 backdrop-blur border-b border-[#E2E8F0] sticky top-0 z-20">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- 左側品牌標題 -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+              <!-- 飛機圖示 SVG -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">
+                台灣航空哩程兌換試算
+              </h1>
+              <p class="text-xs text-slate-500 hidden sm:block">
+                長榮・華航・星宇 2026 標準兌換試算與安全媒合平台
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-              台灣航空哩程兌換試算
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-500">
-              長榮・華航・星宇 2026 標準兌換門檻與每哩價值比較
-            </p>
-          </div>
+
+          <!-- 手機版右側：Google 登入狀態 -->
+          <div id="mobileAuthSlot" class="lg:hidden"></div>
         </div>
-        <div class="flex items-center gap-2 text-xs text-slate-500">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-medium text-slate-600">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            出發地：台灣（TPE / TSA / RMQ / KHH）
-          </span>
+
+        <!-- 中央與右側：主功能分頁切換 ＋ Google 帳號登入狀態 -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
+          <!-- 主功能切換膠囊 -->
+          <nav class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80 w-full sm:w-auto" aria-label="主功能切換">
+            <button
+              type="button"
+              data-main-tab="calculator"
+              class="main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>哩程兌換試算</span>
+            </button>
+            <button
+              type="button"
+              data-main-tab="board"
+              class="main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>哩程安全媒合板</span>
+              <span id="navBoardCountBadge" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 tabular-nums">
+                0
+              </span>
+            </button>
+          </nav>
+
+          <!-- 桌面版右側：Google 登入狀態 -->
+          <div id="desktopAuthSlot" class="hidden lg:flex items-center"></div>
         </div>
       </div>
     </header>
 
     <!-- 主內容區 -->
-    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 space-y-8">
-      <!-- 區塊 1：條件控制面板 -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-6">
-        <!-- 目的地選擇 -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <label class="text-sm font-semibold text-slate-800">1. 選擇目的地航線區域</label>
-            <span id="regionCitiesBadge" class="text-xs text-slate-500 bg-slate-50 px-3 py-1 rounded-lg border border-slate-200/80">
-              代表航點：東京、大阪、北海道、首爾
-            </span>
-          </div>
-          <div id="regionPills" class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="目的地航線區域">
-            <!-- 由 JS 動態渲染 7 個區域膠囊按鈕 -->
-          </div>
-        </div>
-
-        <hr class="border-slate-100" />
-
-        <!-- 艙等與行程切換 -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-          <!-- 艙等選擇 -->
-          <div class="md:col-span-7 space-y-2.5">
-            <label class="block text-sm font-semibold text-slate-800">2. 選擇兌換艙等</label>
-            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="艙等選擇">
-              <button
-                type="button"
-                data-cabin="eco"
-                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
-              >
-                經濟艙
-              </button>
-              <button
-                type="button"
-                data-cabin="pe"
-                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
-              >
-                豪華經濟艙
-              </button>
-              <button
-                type="button"
-                data-cabin="biz"
-                class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
-              >
-                商務艙
-              </button>
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+      <!-- ==================== 分頁一：哩程兌換試算 ==================== -->
+      <div id="calculatorView" class="space-y-8">
+        <!-- 區塊 1：條件控制面板 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-6">
+          <!-- 目的地航線區域選擇 -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <label class="block text-sm font-semibold text-slate-800">1. 選擇目的地航線區域</label>
+              <span id="regionCitiesBadge" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                代表航點：東京、大阪、北海道、首爾
+              </span>
+            </div>
+            <div id="regionPills" class="flex flex-wrap gap-2" role="group" aria-label="目的地航線區域">
+              <!-- 由 JS 動態渲染 7 個航線區域膠囊按鈕 -->
             </div>
           </div>
 
-          <!-- 行程類型選擇 -->
-          <div class="md:col-span-5 space-y-2.5">
-            <label class="block text-sm font-semibold text-slate-800">3. 選擇行程類型</label>
-            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="行程類型">
-              <button
-                type="button"
-                data-trip="roundtrip"
-                class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
-              >
-                來回機票
-              </button>
-              <button
-                type="button"
-                data-trip="oneway"
-                class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
-              >
-                單程機票（50%）
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 區塊 2：每哩價值與購買哩程成本試算面板（三欄式） -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-          <div>
-            <h2 class="text-sm font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
-              價值與「購買哩程成本」試算
-              <span class="text-xs font-normal text-slate-500">（選填：輸入現金票價或賣家報價即可自動比價）</span>
-            </h2>
-          </div>
-          <div class="text-xs text-slate-500 bg-slate-50 px-3.5 py-1.5 rounded-lg border border-slate-200/80 font-mono">
-            買哩總成本 = (所需哩程 × 買哩單價) + 預估稅金
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
-          <!-- 欄位 A：目前現金票價 -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-1">
-              <label for="cashPriceInput" class="text-xs font-medium text-slate-600">
-                目前現金票價 (NT$)
-              </label>
-              <div class="flex items-center gap-1.5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2 border-t border-slate-100">
+            <!-- 艙等選擇 -->
+            <div class="md:col-span-7 space-y-2.5">
+              <label class="block text-sm font-semibold text-slate-800">2. 選擇艙等</label>
+              <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="艙等選擇">
                 <button
                   type="button"
-                  id="fillSamplePriceBtn"
-                  class="text-xs font-medium text-[#1B365D] hover:text-blue-800 hover:bg-blue-50 px-2 py-0.5 rounded-md transition-colors"
+                  data-cabin="eco"
+                  class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
                 >
-                  帶入參考票價
+                  經濟艙
                 </button>
                 <button
                   type="button"
-                  id="clearCashPriceBtn"
-                  class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                  data-cabin="pe"
+                  class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
                 >
-                  清除
+                  豪華經濟艙
+                </button>
+                <button
+                  type="button"
+                  data-cabin="biz"
+                  class="cabin-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+                >
+                  商務艙
                 </button>
               </div>
             </div>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
-              <input
-                id="cashPriceInput"
-                type="number"
-                inputmode="numeric"
-                min="0"
-                step="500"
-                placeholder="例如：42000"
-                class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
-              />
+
+            <!-- 行程選擇 -->
+            <div class="md:col-span-5 space-y-2.5">
+              <label class="block text-sm font-semibold text-slate-800">3. 選擇行程</label>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="行程選擇">
+                <button
+                  type="button"
+                  data-trip="roundtrip"
+                  class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+                >
+                  來回
+                </button>
+                <button
+                  type="button"
+                  data-trip="oneway"
+                  class="trip-btn py-2.5 px-3 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400"
+                >
+                  單程 (50%)
+                </button>
+              </div>
             </div>
-            <p class="text-[11px] text-slate-400">
-              用來計算每哩價值，並與買哩總成本對比省錢幅度
-            </p>
           </div>
 
-          <!-- 欄位 B：預估稅金與燃油費 -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-1">
-              <label for="taxInput" class="text-xs font-medium text-slate-600">
-                預估稅金與燃油費 (NT$)
-              </label>
-              <button
-                type="button"
-                id="resetTaxBtn"
-                class="text-xs font-medium text-slate-500 hover:text-slate-800 px-2 py-0.5 rounded-md hover:bg-slate-100 transition-colors hidden"
-              >
-                恢復預設稅金
-              </button>
-            </div>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
-              <input
-                id="taxInput"
-                type="number"
-                inputmode="numeric"
-                min="0"
-                step="100"
-                class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
-              />
-            </div>
-            <p class="text-[11px] text-slate-400">
-              依所選區域與單程／來回自動帶入，可手動微調
-            </p>
-          </div>
-
-          <!-- 欄位 C：購買哩程單價 -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-1">
-              <label for="globalBuyPriceInput" class="text-xs font-medium text-slate-600">
-                購買哩程單價 (NT$/哩)
-                <span class="text-slate-400 font-normal">（可填可不填）</span>
-              </label>
-              <span class="text-[11px] text-slate-400">卡片內可個別微調</span>
-            </div>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
-              <input
-                id="globalBuyPriceInput"
-                type="number"
-                inputmode="decimal"
-                min="0"
-                max="5"
-                step="0.01"
-                placeholder="可留空，例如：0.45"
-                class="w-full pl-12 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
-              />
-              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">/哩</span>
-            </div>
-            <!-- 常用市場收購價快捷標籤 -->
-            <div id="buyPricePresets" class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <button type="button" data-preset="0.40" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.40</button>
-              <button type="button" data-preset="0.45" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.45</button>
-              <button type="button" data-preset="0.50" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.50</button>
-              <button type="button" data-preset="0.55" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.55</button>
-              <button type="button" data-preset="clear" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 欄位 D：現金買票＋哩程升等試算（含搭機可獲得回饋哩程） -->
-        <div class="mt-7 pt-7 border-t border-slate-100 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-semibold">
-                進階玩法
-              </span>
-              現金買票＋哩程升等試算
-              <span class="font-normal text-slate-400">（選填：輸入可升等現金票價，自動計算淨消耗哩程與回饋）</span>
-            </h3>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- 原購可升等機票價格 -->
-            <div class="lg:col-span-4 space-y-2">
+          <!-- 票價、稅金與買哩單價輸入列 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 border-t border-slate-100">
+            <!-- 欄位 A：目前現金票價 -->
+            <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
-                <label for="upgradeCashInput" class="text-xs font-medium text-slate-600">
-                  現金買票價格（含稅）
+                <label for="cashPriceInput" class="text-xs font-medium text-slate-600">
+                  目前現金票價 (NT$)
                 </label>
                 <div class="flex items-center gap-1.5">
                   <button
                     type="button"
-                    id="fillUpgradeSampleBtn"
-                    class="text-xs font-medium text-indigo-700 hover:text-indigo-900 hover:bg-indigo-50 px-2 py-0.5 rounded-md transition-colors"
+                    id="fillSamplePriceBtn"
+                    class="text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-2 py-0.5 rounded-md transition-colors"
                   >
                     帶入參考票價
                   </button>
                   <button
                     type="button"
-                    id="clearUpgradeCashBtn"
+                    id="clearCashPriceBtn"
                     class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
                   >
                     清除
@@ -409,278 +304,359 @@
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
                 <input
-                  id="upgradeCashInput"
+                  id="cashPriceInput"
                   type="number"
                   inputmode="numeric"
                   min="0"
                   step="500"
-                  placeholder="例如：22000"
-                  class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                  placeholder="例如：42000"
+                  class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
                 />
               </div>
-            </div>
-
-            <!-- 升等路徑 -->
-            <div class="lg:col-span-3 space-y-2">
-              <label for="upgradePathSelect" class="block text-xs font-medium text-slate-600">
-                升等路徑
-              </label>
-              <select
-                id="upgradePathSelect"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
-              >
-                <option value="eco_to_biz">經濟艙 → 商務艙</option>
-                <option value="pe_to_biz">豪華經濟艙 → 商務艙</option>
-                <option value="eco_to_pe">經濟艙 → 豪華經濟艙</option>
-              </select>
-            </div>
-
-            <!-- 原票艙等累積率 ＋ 旁邊即時顯示可獲得回饋哩程 -->
-            <div class="lg:col-span-5 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label for="earnRateSelect" class="text-xs font-medium text-slate-600">
-                  購票艙等回饋率與搭機可獲得哩程
-                </label>
-                <!-- 各家航空官網各艙等哩程累積率查詢連結 -->
-                <div class="flex items-center gap-1 text-[11px]">
-                  <span class="text-slate-400">查艙等回饋：</span>
-                  <a
-                    href="https://www.evaair.com/zh-tw/infinity-mileagelands/mileage-award-program/earning-mileage/eva-air-and-uni-air/mileage-accrual-ratio-rule/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-50 text-[#006633] hover:bg-emerald-100 font-medium transition-colors"
-                    title="開啟長榮航空官網查詢各艙等哩程累積比例"
-                  >
-                    長榮<span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href="https://www.china-airlines.com/tw/zh/member/miles/earning/flight"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-blue-50 text-[#1B365D] hover:bg-blue-100 font-medium transition-colors"
-                    title="開啟中華航空官網查詢各艙等哩程累積比例"
-                  >
-                    華航<span aria-hidden="true">↗</span>
-                  </a>
-                  <a
-                    href="https://www.starlux-airlines.com/zh-TW/cosmile/my-cosmile/mileage-accrual"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-50 text-[#8C6D46] hover:bg-amber-100 font-medium transition-colors"
-                    title="開啟星宇航空官網查詢各艙等哩程累積比例"
-                  >
-                    星宇<span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <select
-                  id="earnRateSelect"
-                  class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-800 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
-                >
-                  <option value="0">0%</option>
-                  <option value="0.25">25%</option>
-                  <option value="0.5">50%</option>
-                  <option value="0.6">60%</option>
-                  <option value="0.75">75%</option>
-                  <option value="0.8">80%</option>
-                  <option value="1.0" selected>100%</option>
-                  <option value="1.05">105%</option>
-                  <option value="1.1">110%</option>
-                  <option value="1.15">115%</option>
-                  <option value="1.25">125%</option>
-                  <option value="1.3">130%</option>
-                  <option value="1.5">150%</option>
-                  <option value="1.75">175%</option>
-                  <option value="2.0">200%</option>
-                </select>
-                <!-- 可獲得回饋哩程即時顯示膠囊 -->
-                <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200/90 flex items-center justify-between sm:justify-center gap-2 shrink-0">
-                  <span class="text-[11px] font-medium text-emerald-700">可獲回饋</span>
-                  <span id="earnedMilesBadge" class="text-sm font-bold text-emerald-800 tabular-nums">+2,700 哩</span>
-                </div>
-              </div>
-              <p id="earnedMilesHint" class="text-[11px] text-slate-400">
-                依「日本／韓國」來回標準飛行距離約 2,700 哩估算（現金票升等仍依原購艙等累積哩程）
+              <p class="text-[11px] text-slate-400">
+                用來計算每哩價值，並與買哩總成本對比省錢幅度
               </p>
             </div>
-          </div>
-        </div>
 
-        <!-- 欄位 E：「還要刷多少錢？」信用卡累積試算 -->
-        <div class="mt-7 pt-7 border-t border-slate-100 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-semibold">
-                刷卡規劃
-              </span>
-              「還要刷多少錢？」信用卡累積試算
-              <span class="font-normal text-slate-400">（選填：輸入現有哩程與卡片累哩比率，自動算出還差多少哩與刷卡額）</span>
-            </h3>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- 手邊現有哩程 -->
-            <div class="lg:col-span-5 space-y-2">
+            <!-- 欄位 B：預估稅金與燃油費 -->
+            <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
-                <label for="ownedMilesInput" class="text-xs font-medium text-slate-600">
-                  手邊現有哩程 (哩)
+                <label for="taxInput" class="text-xs font-medium text-slate-600">
+                  預估稅金與燃油費 (NT$)
                 </label>
                 <button
                   type="button"
-                  id="clearOwnedMilesBtn"
-                  class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                  id="resetTaxBtn"
+                  class="text-xs font-medium text-slate-400 hover:text-slate-700 px-1.5 py-0.5 rounded-md transition-colors hidden"
                 >
-                  清除
+                  恢復預設
                 </button>
-              </div>
-              <div class="relative">
-                <input
-                  id="ownedMilesInput"
-                  type="number"
-                  inputmode="numeric"
-                  min="0"
-                  step="1000"
-                  placeholder="例如：15000（可留空）"
-                  class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
-                />
-                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">哩</span>
-              </div>
-              <p class="text-[11px] text-slate-400">
-                自動扣除已持有哩程，計算距離目標機票的缺口
-              </p>
-            </div>
-
-            <!-- 信用卡累哩比率 -->
-            <div class="lg:col-span-7 space-y-2">
-              <div class="flex items-center justify-between gap-1">
-                <label for="cardSpendRateInput" class="text-xs font-medium text-slate-600">
-                  信用卡累哩比率 (NT$ / 哩)
-                </label>
-                <span class="text-[11px] text-slate-400">數字越小累積越快</span>
               </div>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
                 <input
-                  id="cardSpendRateInput"
+                  id="taxInput"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="100"
+                  value="3800"
+                  class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
+                />
+              </div>
+              <p class="text-[11px] text-slate-400">
+                依航線區域自動帶入參考值，可依實際開票金額微調
+              </p>
+            </div>
+
+            <!-- 欄位 C：購買哩程單價（全域預設） -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <label for="globalBuyPriceInput" class="text-xs font-medium text-slate-600">
+                  購買哩程單價 (NT$ / 哩)
+                </label>
+                <span class="text-[11px] text-slate-400">選填・同步三家</span>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+                <input
+                  id="globalBuyPriceInput"
                   type="number"
                   inputmode="decimal"
-                  min="0.5"
-                  max="100"
-                  step="0.5"
-                  placeholder="例如：15（代表每刷 15 元累積 1 哩）"
-                  class="w-full pl-12 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
+                  min="0"
+                  max="5"
+                  step="0.01"
+                  placeholder="例如：0.45（可留空）"
+                  class="w-full pl-12 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
                 />
                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">/ 哩</span>
               </div>
-              <!-- 常用台灣哩程卡比率快捷標籤 -->
               <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <button type="button" data-card-rate="10" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">10元/哩（海外）</button>
-                <button type="button" data-card-rate="15" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">15元/哩</button>
-                <button type="button" data-card-rate="18" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">18元/哩</button>
-                <button type="button" data-card-rate="20" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">20元/哩</button>
-                <button type="button" data-card-rate="25" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">25元/哩</button>
-                <button type="button" data-card-rate="clear" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
+                <button type="button" data-preset="0.40" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.40</button>
+                <button type="button" data-preset="0.45" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.45</button>
+                <button type="button" data-preset="0.50" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.50</button>
+                <button type="button" data-preset="0.55" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">0.55</button>
+                <button type="button" data-preset="clear" class="buy-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 區塊 3：三家航空比較卡片 -->
-      <section aria-label="三家航空兌換比較結果" class="space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
-          <div>
-            <h2 id="comparisonHeading" class="text-base font-bold text-slate-900">
+          <!-- 欄位 D：現金買票＋哩程升等試算 -->
+          <div class="pt-6 border-t border-slate-100 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[11px] font-semibold">
+                  升等比價
+                </span>
+                現金買票＋哩程升等試算
+                <span class="font-normal text-slate-400">（選填：填入可升等子艙等的現金票價，自動計入搭機回饋哩程）</span>
+              </h3>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="text-slate-400">查艙等回饋：</span>
+                <a href="https://www.evaair.com/zh-tw/infinity-mileagelands/mileage-award-program/earn-miles/eva-and-uni-air/" target="_blank" rel="noopener noreferrer" class="text-[#006633] hover:underline font-medium">長榮 ↗</a>
+                <span class="text-slate-300">|</span>
+                <a href="https://www.china-airlines.com/tw/zh/member/earn-miles/flights" target="_blank" rel="noopener noreferrer" class="text-[#1B365D] hover:underline font-medium">華航 ↗</a>
+                <span class="text-slate-300">|</span>
+                <a href="https://www.starlux-airlines.com/zh-TW/cosmile/earn-miles/flight" target="_blank" rel="noopener noreferrer" class="text-[#8C6D46] hover:underline font-medium">星宇 ↗</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+              <!-- 原購票現金價格 -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <label for="upgradeCashInput" class="text-xs font-medium text-slate-600">
+                    可升等票種現金價 (NT$)
+                  </label>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      id="fillUpgradeSampleBtn"
+                      class="text-xs font-medium text-indigo-600 hover:text-indigo-900 hover:bg-indigo-50 px-2 py-0.5 rounded-md transition-colors"
+                    >
+                      帶入參考票價
+                    </button>
+                    <button
+                      type="button"
+                      id="clearUpgradeCashBtn"
+                      class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                    >
+                      清除
+                    </button>
+                  </div>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+                  <input
+                    id="upgradeCashInput"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="500"
+                    placeholder="例如：21000（可留空）"
+                    class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                  />
+                </div>
+              </div>
+
+              <!-- 升等路徑 -->
+              <div class="space-y-2">
+                <label for="upgradePathSelect" class="block text-xs font-medium text-slate-600">
+                  升等艙等路徑
+                </label>
+                <select
+                  id="upgradePathSelect"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                >
+                  <option value="eco_to_biz">經濟艙（高艙等）→ 商務艙</option>
+                  <option value="pe_to_biz">豪華經濟艙 → 商務艙</option>
+                  <option value="eco_to_pe">經濟艙（高艙等）→ 豪華經濟艙</option>
+                </select>
+              </div>
+
+              <!-- 搭機累積回饋率 -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <label for="earnRateSelect" class="text-xs font-medium text-slate-600">
+                    原購票艙等回饋率
+                  </label>
+                  <span id="earnedMilesBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">
+                    +2,700 哩
+                  </span>
+                </div>
+                <select
+                  id="earnRateSelect"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                >
+                  <option value="1.15">115%（豪經高艙 / 全額）</option>
+                  <option value="1" selected>100%（經濟高艙 Y/B/M 或豪經標準）</option>
+                  <option value="0.8">80%（經濟標準）</option>
+                  <option value="0.75">75%（經濟基本）</option>
+                  <option value="0.6">60%（星宇經濟超值 V/S/N）</option>
+                  <option value="0.5">50%（經濟優惠）</option>
+                  <option value="0">0%（不計搭機回饋）</option>
+                </select>
+              </div>
+            </div>
+            <p id="earnedMilesHint" class="text-[11px] text-slate-400">
+              依「日本／韓國」來回標準飛行距離約 2,700 哩 × 100% 估算（現金票升等仍可累積原購艙等哩程）
+            </p>
+          </div>
+
+          <!-- 欄位 E：「還要刷多少錢？」信用卡累積試算 -->
+          <div class="pt-6 border-t border-slate-100 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <h3 class="text-xs font-semibold text-slate-800 flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80 text-[11px] font-semibold">
+                  刷卡規劃
+                </span>
+                「還要刷多少錢？」信用卡累積試算
+                <span class="font-normal text-slate-400">（選填：自動計算哩程缺口與預估刷卡金額）</span>
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+              <!-- 手邊現有哩程 -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <label for="ownedMilesInput" class="text-xs font-medium text-slate-600">
+                    手邊現有哩程（哩）
+                  </label>
+                  <button
+                    type="button"
+                    id="clearOwnedMilesBtn"
+                    class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
+                  >
+                    清除
+                  </button>
+                </div>
+                <div class="relative">
+                  <input
+                    id="ownedMilesInput"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1000"
+                    placeholder="例如：15000（可留空）"
+                    class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
+                  />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">哩</span>
+                </div>
+                <p class="text-[11px] text-slate-400">
+                  填入手邊已累積的哩程或銀行點數折合哩數，計算達成進度
+                </p>
+              </div>
+
+              <!-- 信用卡累哩比率 -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <label for="cardSpendRateInput" class="text-xs font-medium text-slate-600">
+                    信用卡累哩比率（NT$ / 哩）
+                  </label>
+                  <span class="text-[11px] text-slate-400">常用比率快捷鍵</span>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
+                  <input
+                    id="cardSpendRateInput"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    placeholder="例如：15（代表每 15 元集 1 哩）"
+                    class="w-full pl-12 pr-12 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400 transition-all"
+                  />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 select-none">/ 哩</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <button type="button" data-card-rate="10" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">10元/哩</button>
+                  <button type="button" data-card-rate="15" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">15元/哩</button>
+                  <button type="button" data-card-rate="18" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">18元/哩</button>
+                  <button type="button" data-card-rate="20" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">20元/哩</button>
+                  <button type="button" data-card-rate="25" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">25元/哩</button>
+                  <button type="button" data-card-rate="clear" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 2：三家航空比較卡片區 -->
+        <section class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h2 id="comparisonHeading" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
               日本／韓國・商務艙・來回比較
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">
-              自動標記「最省哩程」與「買哩最省錢」；各家卡片可獨立輸入不同賣家報價
-            </p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="copySummaryBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-xs transition-all"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                複製試算結果
+              </button>
+              <button
+                type="button"
+                id="copyShareLinkBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition-all"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                複製分享連結
+              </button>
+            </div>
           </div>
-          <!-- 一鍵複製試算結果與分享連結按鈕 -->
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              id="copySummaryBtn"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-sm transition-all active:scale-[0.98]"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+
+          <div id="airlineCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 由 JS 動態渲染長榮、華航、星宇比較卡片 -->
+          </div>
+        </section>
+
+        <!-- 區塊 3：全部 7 區標準兌換表總覽 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <button
+            type="button"
+            id="toggleTableBtn"
+            aria-expanded="false"
+            class="w-full px-6 py-4 sm:px-8 sm:py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
+          >
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">全部 7 區標準兌換表總覽</h2>
+              <p id="tableSubtitle" class="text-xs text-slate-500 mt-0.5">
+                顯示全部 7 個區域的商務艙・來回標準哩程（點擊列可快速切換區域）
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 shrink-0">
+              <span id="toggleTableLabel">展開總覽</span>
+              <svg
+                id="toggleTableChevron"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
               </svg>
-              複製試算結果
-            </button>
-            <button
-              type="button"
-              id="copyShareLinkBtn"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-all active:scale-[0.98]"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              複製分享連結
-            </button>
-          </div>
-        </div>
+            </div>
+          </button>
 
-        <div id="airlineCardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- 由 JS 動態渲染三張航空卡片 -->
-        </div>
-      </section>
-
-      <!-- 區塊 4：可收合的三家航空標準兌換表總覽 -->
-      <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
-        <button
-          type="button"
-          id="toggleTableBtn"
-          aria-expanded="false"
-          aria-controls="overviewTableWrapper"
-          class="w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors"
-        >
-          <div class="space-y-0.5">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">
-              三家航空標準兌換表總覽
-            </h2>
-            <p id="tableSubtitle" class="text-xs text-slate-500">
-              顯示全部 7 個區域的商務艙・來回標準哩程（點擊列可快速切換區域）
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg shrink-0 ml-3">
-            <span id="toggleTableLabel">展開總覽</span>
-            <svg id="toggleTableChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="overviewTableWrapper" class="hidden border-t border-slate-100">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50/90 text-xs font-semibold text-slate-500 border-b border-slate-200/80">
-                  <th class="py-3 px-4 sm:px-6 whitespace-nowrap">目的地航線區域</th>
-                  <th class="py-3 px-4 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-[#006633]"></span>
-                      長榮航空
-                    </span>
-                  </th>
-                  <th class="py-3 px-4 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-[#1B365D]"></span>
-                      中華航空（充足～稀少）
-                    </span>
-                  </th>
-                  <th class="py-3 px-4 sm:pr-6 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-[#8C6D46]"></span>
-                      星宇航空
-                    </span>
-                  </th>
-                </tr>
-              </thead>
+          <div id="overviewTableWrapper" class="hidden border-t border-slate-100">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50/80 border-b border-slate-100 text-xs font-semibold text-slate-600">
+                    <th class="py-3 px-4 sm:px-6 whitespace-nowrap">航線區域</th>
+                    <th class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#006633]"></span>
+                        長榮航空
+                      </span>
+                    </th>
+                    <th class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#1B365D]"></span>
+                        中華航空（充足～稀少）
+                      </span>
+                    </th>
+                    <th class="py-3 px-4 sm:pr-6 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#8C6D46]"></span>
+                        星宇航空
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
               <tbody id="overviewTableBody" class="divide-y divide-slate-100 text-sm">
                 <!-- 由 JS 動態渲染 -->
               </tbody>
@@ -688,6 +664,177 @@
           </div>
         </div>
       </section>
+      </div>
+
+      <!-- ==================== 分頁二：哩程安全媒合板 ==================== -->
+      <div id="boardView" class="hidden space-y-6">
+        <!-- 區塊 A：防詐安全防護網與操作頂欄 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Google 實名驗證＋異常低價預警
+                </span>
+                <span class="text-xs text-slate-400">零經手金流・鼓勵實體面交</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                台灣航空哩程轉讓／徵求媒合板
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500">
+                支援長榮、華航、星宇結構化條件篩選，自動偵測低於市場行情之異常低價，降低社群交易詐騙風險。
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                id="openPostModalBtn"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-all active:scale-[0.98]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                刊登轉讓 / 徵求
+              </button>
+            </div>
+          </div>
+
+          <!-- 四大防詐守則卡片列 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                1. 堅持本人實體面交
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                優先約銀行、超商或咖啡廳現場操作，當面核對航空官網帳戶與受讓人名單。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                2. 嚴防三角詐騙匯款
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                轉帳前務必核對收款銀行戶名與航空會員本人一致，拒絕匯入任何第三方帳戶。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                3. 異常低價自動警示
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                單價低於市場合理區間（約 0.36 元/哩以下）系統自動標紅，切勿貪便宜先匯款。
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                4. 網站不經手任何金流
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                本平台僅提供資訊布告欄，無代收代付服務，若有主動私訊稱官方代管皆為詐騙。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 B：結構化篩選與排序列 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <!-- 刊登類型 -->
+            <div class="lg:col-span-3 space-y-1.5">
+              <label for="boardTypeFilter" class="block text-xs font-semibold text-slate-600">刊登類型</label>
+              <select
+                id="boardTypeFilter"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              >
+                <option value="all">全部（轉讓 ＋ 徵求）</option>
+                <option value="sell">只看轉讓（賣方有哩程）</option>
+                <option value="buy">只看徵求（買方收哩程）</option>
+              </select>
+            </div>
+
+            <!-- 航空公司 -->
+            <div class="lg:col-span-3 space-y-1.5">
+              <label for="boardAirlineFilter" class="block text-xs font-semibold text-slate-600">航空公司</label>
+              <select
+                id="boardAirlineFilter"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              >
+                <option value="all">全部航空（長榮 / 華航 / 星宇）</option>
+                <option value="eva">長榮航空（EVA Air）</option>
+                <option value="cal">中華航空（China Airlines）</option>
+                <option value="jx">星宇航空（STARLUX）</option>
+              </select>
+            </div>
+
+            <!-- 交易方式與地區 -->
+            <div class="lg:col-span-3 space-y-1.5">
+              <label for="boardTradeFilter" class="block text-xs font-semibold text-slate-600">交易方式／地區</label>
+              <select
+                id="boardTradeFilter"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              >
+                <option value="all">全部交易方式</option>
+                <option value="meetup_any">僅看支援面交（最安全）</option>
+                <option value="meetup_north">北北基面交</option>
+                <option value="meetup_taoyuan">桃竹苗面交</option>
+                <option value="meetup_central">中彰投面交</option>
+                <option value="meetup_south">南高屏面交</option>
+                <option value="transfer">線上轉帳</option>
+              </select>
+            </div>
+
+            <!-- 排序方式 -->
+            <div class="lg:col-span-3 space-y-1.5">
+              <label for="boardSortSelect" class="block text-xs font-semibold text-slate-600">排序方式</label>
+              <select
+                id="boardSortSelect"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              >
+                <option value="newest">最新刊登優先</option>
+                <option value="price_asc">單價由低到高</option>
+                <option value="price_desc">單價由高到低</option>
+                <option value="miles_desc">哩程數由多到少</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 底部快速勾選與統計列 -->
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  id="boardHideClosedCheckbox"
+                  checked
+                  class="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
+                />
+                <span>隱藏已結案貼文</span>
+              </label>
+              <label id="boardOnlyMineWrapper" class="hidden inline-flex items-center gap-2 text-xs font-medium text-indigo-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  id="boardOnlyMineCheckbox"
+                  class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                <span>只看我刊登的紀錄</span>
+              </label>
+            </div>
+            <div id="boardSummaryCount" class="text-xs text-slate-500 tabular-nums">
+              正在載入最新媒合資訊...
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 C：媒合資訊卡片列表 -->
+        <section id="boardListingsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- 由 JS 動態渲染雲端媒合卡片 -->
+        </section>
+      </div>
     </main>
 
     <!-- 頁尾免責說明 -->
@@ -696,9 +843,330 @@
         ※ 說明：本工具哩程門檻係依據長榮航空無限萬哩遊（Infinity MileageLands）、中華航空華夏哩程酬賓計畫（Dynasty Flyer，含 2026/9 新制三級動態表）與星宇航空 COSMILE 2026 年官方標準兌換表整理。
       </p>
       <p class="leading-relaxed">
-        ※ 預估稅金與燃油附加費會隨匯率、機場稅及油價波動，實際所需哩程、訂位費、機位供應狀況與稅費金額，請以各航空公司官網最終開票頁面為準。
+        ※ 媒合板免責聲明：本平台僅提供資訊交流布告欄，不介入雙方私下議價、受讓人名單登錄或款項交付，亦不收取任何手續費。請用戶遵守各航空公司會員條款並自行評估交易風險，務必優先選擇實體面交以保障自身權益。
       </p>
     </footer>
+  </div>
+
+  <!-- ==================== 彈出視窗 1：刊登轉讓 / 徵求表單 ==================== -->
+  <div
+    id="postModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="postModalTitle"
+    class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-xl my-8 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="postModalTitle" class="text-base font-bold text-slate-900">刊登哩程轉讓 / 徵求</h3>
+          <p class="text-xs text-slate-500 mt-0.5">填寫完整結構化資訊，讓買賣雙方更快安心配對</p>
+        </div>
+        <button
+          type="button"
+          id="closePostModalBtn"
+          aria-label="關閉視窗"
+          class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="postListingForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- 類型與航空 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="postTypeInput" class="block text-xs font-semibold text-slate-700">刊登類型 *</label>
+            <select
+              id="postTypeInput"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            >
+              <option value="sell">轉讓哩程（我有哩程）</option>
+              <option value="buy">徵求哩程（我想收哩程）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="postAirlineInput" class="block text-xs font-semibold text-slate-700">航空公司 *</label>
+            <select
+              id="postAirlineInput"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            >
+              <option value="eva">長榮航空（EVA Air）</option>
+              <option value="cal">中華航空（China Airlines）</option>
+              <option value="jx">星宇航空（STARLUX）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 哩程數量與期望單價 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="postMilesInput" class="block text-xs font-semibold text-slate-700">哩程數量（哩） *</label>
+            <input
+              id="postMilesInput"
+              type="number"
+              inputmode="numeric"
+              min="1000"
+              max="2000000"
+              step="1000"
+              required
+              placeholder="例如：50000"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-900 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            />
+            <div class="flex flex-wrap gap-1 pt-0.5">
+              <button type="button" data-quick-miles="35000" class="quick-miles-btn px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 hover:bg-slate-200 tabular-nums">35,000</button>
+              <button type="button" data-quick-miles="50000" class="quick-miles-btn px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 hover:bg-slate-200 tabular-nums">50,000</button>
+              <button type="button" data-quick-miles="100000" class="quick-miles-btn px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 hover:bg-slate-200 tabular-nums">100,000</button>
+              <button type="button" data-quick-miles="150000" class="quick-miles-btn px-2 py-0.5 rounded text-[11px] bg-slate-100 text-slate-600 hover:bg-slate-200 tabular-nums">150,000</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="postUnitPriceInput" class="block text-xs font-semibold text-slate-700">期望單價（NT$ / 哩） *</label>
+            <input
+              id="postUnitPriceInput"
+              type="number"
+              inputmode="decimal"
+              min="0.1"
+              max="2"
+              step="0.01"
+              required
+              placeholder="例如：0.45"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-slate-900 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            />
+            <p id="postPriceFeedback" class="text-[11px] text-slate-400">
+              市場常見行情約 NT$ 0.38 ～ 0.55 / 哩
+            </p>
+          </div>
+        </div>
+
+        <!-- 最快到期月份與是否拆售 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="postExpiryInput" class="block text-xs font-semibold text-slate-700">
+              最快到期月份 <span class="text-slate-400 font-normal">（轉讓建議填寫）</span>
+            </label>
+            <input
+              id="postExpiryInput"
+              type="month"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="postSplitInput" class="block text-xs font-semibold text-slate-700">拆售彈性 *</label>
+            <select
+              id="postSplitInput"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            >
+              <option value="flexible">可拆售（依需求討論）</option>
+              <option value="all_only">需全收（不拆售）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 交易方式與受讓人名額 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="postTradeMethodInput" class="block text-xs font-semibold text-slate-700">交易方式／偏好地區 *</label>
+            <select
+              id="postTradeMethodInput"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            >
+              <option value="meetup_north">北北基面交優先（推薦）</option>
+              <option value="meetup_taoyuan">桃竹苗面交優先（推薦）</option>
+              <option value="meetup_central">中彰投面交優先（推薦）</option>
+              <option value="meetup_south">南高屏面交優先（推薦）</option>
+              <option value="meetup_any">全台可約面交／或轉帳</option>
+              <option value="transfer">僅限線上轉帳</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="postNomineeInput" class="block text-xs font-semibold text-slate-700">受讓人名額狀態</label>
+            <select
+              id="postNomineeInput"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            >
+              <option value="available">尚有名額（可立即新增）</option>
+              <option value="cooldown">需等名單冷卻期</option>
+              <option value="na">徵求方／僅轉讓升等券</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 聯絡方式 -->
+        <div class="space-y-1.5">
+          <label for="postContactInput" class="block text-xs font-semibold text-slate-700">
+            聯絡方式（LINE ID 或社群帳號） *
+          </label>
+          <input
+            id="postContactInput"
+            type="text"
+            maxlength="60"
+            required
+            placeholder="例如：LINE ID: kuan163（僅登入會員通過防詐確認後可見）"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          />
+          <p class="text-[11px] text-slate-400">
+            為保護隱私，未登入訪客與網路爬蟲無法直接看到您的聯絡方式。
+          </p>
+        </div>
+
+        <!-- 補充備註 -->
+        <div class="space-y-1.5">
+          <label for="postNoteInput" class="block text-xs font-semibold text-slate-700">
+            補充備註 <span class="text-slate-400 font-normal">（選填，最多 120 字）</span>
+          </label>
+          <textarea
+            id="postNoteInput"
+            rows="2"
+            maxlength="120"
+            placeholder="例如：平日晚上可約台北車站面交，可現場協助查詢機位與開票。"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/50 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          ></textarea>
+        </div>
+
+        <!-- 發布前防詐承諾勾選 -->
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-900 cursor-pointer">
+          <input
+            type="checkbox"
+            id="postAgreeTermsCheckbox"
+            required
+            class="mt-0.5 w-4 h-4 rounded border-amber-300 text-slate-900 focus:ring-slate-500 shrink-0"
+          />
+          <span class="leading-relaxed">
+            我確認此刊登為本人真實需求，絕不涉及第三方代收詐騙或假冒官方人員，並理解本平台僅提供資訊媒合、不負交易擔保責任。
+          </span>
+        </label>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="cancelPostModalBtn"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            id="submitPostBtn"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition-all"
+          >
+            確認發布刊登
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 彈出視窗 2：查看聯絡方式前「防詐安全檢核」 ==================== -->
+  <div
+    id="unlockModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="unlockModalTitle"
+    class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-4 bg-amber-50 border-b border-amber-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-700 font-bold text-base">🛡️ 交易前防詐安全確認</span>
+        </div>
+        <button
+          type="button"
+          id="closeUnlockModalBtn"
+          aria-label="關閉視窗"
+          class="p-1.5 rounded-lg text-amber-800/70 hover:text-amber-900 hover:bg-amber-100/80 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          為防止 FB 社團常見的「三角詐騙」與「收款封鎖」，請先確認以下 3 項安全守則即可顯示對方聯絡方式：
+        </p>
+
+        <div class="space-y-2.5 text-xs text-slate-700">
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="unlock-check-item mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900" />
+            <span>我會優先約<strong>實體面交</strong>，當面登入航空官網核對帳戶與受讓人名單。</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="unlock-check-item mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900" />
+            <span>若需轉帳，我會核對<strong>收款戶名與航空會員本人相符</strong>，絕不匯入第三方陌生帳戶。</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+            <input type="checkbox" class="unlock-check-item mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900" />
+            <span>我了解網站<strong>無任何官方代管或代收服務</strong>，所有私下交易風險由雙方自行評估。</span>
+          </label>
+        </div>
+
+        <!-- 解鎖後的聯絡方式顯示區 -->
+        <div id="unlockedContactBox" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <div class="text-[11px] font-semibold text-emerald-700">已通過安全確認・對方聯絡方式：</div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="unlockedContactText" class="text-sm font-bold text-slate-900 break-all select-all"></span>
+            <button
+              type="button"
+              id="copyUnlockedContactBtn"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 shrink-0 transition-colors"
+            >
+              複製帳號
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="confirmUnlockBtn"
+            disabled
+            class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-300 text-slate-500 cursor-not-allowed transition-all"
+          >
+            請先勾選上方 3 項安全確認
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈出視窗 3：刪除 / 檢舉自訂確認框（取代 confirm） ==================== -->
+  <div
+    id="confirmActionModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmActionTitle"
+    class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-6 space-y-4">
+      <h3 id="confirmActionTitle" class="text-base font-bold text-slate-900">確認操作</h3>
+      <p id="confirmActionDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="pt-2 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="cancelConfirmActionBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+        >
+          取消
+        </button>
+        <button
+          type="button"
+          id="executeConfirmActionBtn"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition-colors"
+        >
+          確認執行
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- 複製成功提示浮動訊息（Toast） -->
@@ -716,15 +1184,50 @@
     </div>
   </div>
 
-  <!-- 核心試算與互動邏輯 -->
-  <script>
-    (function () {
-      'use strict';
+  <!-- 核心試算與雲端媒合互動邏輯 -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
-      // ============================================================
-      // 1. 2026 年三家國籍航空標準兌換資料（皆以來回哩程為基準，單程為 50%）
-      // ============================================================
-      const REGIONS = [
+    // ============================================================
+    // 0. Firebase 初始化（連線至 tw-miles-calc 雲端會員與資料庫）
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: 'AIzaSyCum-lxyPUKSlQqV1PoMmoUzc1sTv-8NGA',
+      authDomain: 'tw-miles-calc.firebaseapp.com',
+      projectId: 'tw-miles-calc',
+      storageBucket: 'tw-miles-calc.firebasestorage.app',
+      messagingSenderId: '977170600341',
+      appId: '1:977170600341:web:a2cc57c916d78ad4a1669c',
+    };
+
+    const APP_ID = 'tw-miles-calc';
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const db = getFirestore(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+    const listingsCollectionRef = collection(db, 'artifacts', APP_ID, 'public', 'data', 'listings');
+
+    // ============================================================
+    // 1. 2026 年三家國籍航空標準兌換資料（皆以來回哩程為基準，單程為 50%）
+    // ============================================================
+    const REGIONS = [
         {
           id: 'hkmo',
           name: '港澳',
@@ -908,10 +1411,31 @@
 
       const CAL_TIER_LABELS = ['充足（標準）', '有限', '稀少'];
 
+      const TRADE_METHOD_LABELS = {
+        meetup_north: '北北基面交優先',
+        meetup_taoyuan: '桃竹苗面交優先',
+        meetup_central: '中彰投面交優先',
+        meetup_south: '南高屏面交優先',
+        meetup_any: '全台可約面交／轉帳',
+        transfer: '僅限線上轉帳',
+      };
+
+      const NOMINEE_LABELS = {
+        available: '尚有受讓人名額',
+        cooldown: '需等名單冷卻期',
+        na: '徵求方／不適用',
+      };
+
+      const SPLIT_LABELS = {
+        flexible: '可拆售',
+        all_only: '需全收',
+      };
+
       // ============================================================
       // 2. 應用程式狀態（預設：日本／韓國、商務艙、來回、華航充足）
       // ============================================================
       const state = {
+        activeTab: 'calculator', // 'calculator' | 'board'
         regionId: 'jpkr',
         cabin: 'biz',
         trip: 'roundtrip', // 'roundtrip' | 'oneway'
@@ -927,11 +1451,28 @@
         ownedMiles: '',
         cardSpendRate: '',
         tableExpanded: false,
+        // 雲端會員與媒合板狀態
+        user: null,
+        listings: [],
+        listingsLoading: true,
+        listingsError: null,
+        boardTypeFilter: 'all',
+        boardAirlineFilter: 'all',
+        boardTradeFilter: 'all',
+        boardSort: 'newest',
+        boardHideClosed: true,
+        boardOnlyMine: false,
       };
 
       // ============================================================
       // 3. DOM 元素快取
       // ============================================================
+      const mainTabBtns = document.querySelectorAll('.main-tab-btn');
+      const navBoardCountBadgeEl = document.getElementById('navBoardCountBadge');
+      const mobileAuthSlotEl = document.getElementById('mobileAuthSlot');
+      const desktopAuthSlotEl = document.getElementById('desktopAuthSlot');
+      const calculatorViewEl = document.getElementById('calculatorView');
+      const boardViewEl = document.getElementById('boardView');
       const regionPillsEl = document.getElementById('regionPills');
       const regionCitiesBadgeEl = document.getElementById('regionCitiesBadge');
       const cabinBtns = document.querySelectorAll('.cabin-btn');
@@ -967,9 +1508,102 @@
       const tableSubtitleEl = document.getElementById('tableSubtitle');
       const overviewTableBodyEl = document.getElementById('overviewTableBody');
 
+      // 媒合板與彈出視窗 DOM
+      const openPostModalBtn = document.getElementById('openPostModalBtn');
+      const boardTypeFilterEl = document.getElementById('boardTypeFilter');
+      const boardAirlineFilterEl = document.getElementById('boardAirlineFilter');
+      const boardTradeFilterEl = document.getElementById('boardTradeFilter');
+      const boardSortSelectEl = document.getElementById('boardSortSelect');
+      const boardHideClosedCheckbox = document.getElementById('boardHideClosedCheckbox');
+      const boardOnlyMineWrapperEl = document.getElementById('boardOnlyMineWrapper');
+      const boardOnlyMineCheckbox = document.getElementById('boardOnlyMineCheckbox');
+      const boardSummaryCountEl = document.getElementById('boardSummaryCount');
+      const boardListingsGridEl = document.getElementById('boardListingsGrid');
+
+      const postModalEl = document.getElementById('postModal');
+      const closePostModalBtn = document.getElementById('closePostModalBtn');
+      const cancelPostModalBtn = document.getElementById('cancelPostModalBtn');
+      const postListingForm = document.getElementById('postListingForm');
+      const postTypeInput = document.getElementById('postTypeInput');
+      const postAirlineInput = document.getElementById('postAirlineInput');
+      const postMilesInput = document.getElementById('postMilesInput');
+      const postUnitPriceInput = document.getElementById('postUnitPriceInput');
+      const postPriceFeedbackEl = document.getElementById('postPriceFeedback');
+      const postExpiryInput = document.getElementById('postExpiryInput');
+      const postSplitInput = document.getElementById('postSplitInput');
+      const postTradeMethodInput = document.getElementById('postTradeMethodInput');
+      const postNomineeInput = document.getElementById('postNomineeInput');
+      const postContactInput = document.getElementById('postContactInput');
+      const postNoteInput = document.getElementById('postNoteInput');
+      const postAgreeTermsCheckbox = document.getElementById('postAgreeTermsCheckbox');
+      const submitPostBtn = document.getElementById('submitPostBtn');
+
+      const unlockModalEl = document.getElementById('unlockModal');
+      const closeUnlockModalBtn = document.getElementById('closeUnlockModalBtn');
+      const unlockCheckItems = document.querySelectorAll('.unlock-check-item');
+      const confirmUnlockBtn = document.getElementById('confirmUnlockBtn');
+      const unlockedContactBoxEl = document.getElementById('unlockedContactBox');
+      const unlockedContactTextEl = document.getElementById('unlockedContactText');
+      const copyUnlockedContactBtn = document.getElementById('copyUnlockedContactBtn');
+
+      const confirmActionModalEl = document.getElementById('confirmActionModal');
+      const confirmActionTitleEl = document.getElementById('confirmActionTitle');
+      const confirmActionDescEl = document.getElementById('confirmActionDesc');
+      const cancelConfirmActionBtn = document.getElementById('cancelConfirmActionBtn');
+      const executeConfirmActionBtn = document.getElementById('executeConfirmActionBtn');
+
+      let pendingUnlockContact = '';
+      let pendingConfirmCallback = null;
+
       // ============================================================
       // 4. 輔助計算函式
       // ============================================================
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatRelativeTime(timestampMs) {
+        if (!timestampMs) return '剛剛';
+        const diffSec = Math.max(1, Math.floor((Date.now() - timestampMs) / 1000));
+        if (diffSec < 60) return '剛剛';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `${diffMin} 分鐘前`;
+        const diffHour = Math.floor(diffMin / 60);
+        if (diffHour < 24) return `${diffHour} 小時前`;
+        const diffDay = Math.floor(diffHour / 24);
+        if (diffDay < 30) return `${diffDay} 天前`;
+        const d = new Date(timestampMs);
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      /**
+       * 評估報價是否異常偏低（防詐預警）
+       */
+      function evaluatePriceRisk(unitPrice) {
+        if (unitPrice < 0.36) {
+          return {
+            level: 'danger',
+            label: '⚠️ 異常低價警示（低於市場行情，請高度防範詐騙並堅持面交）',
+          };
+        }
+        if (unitPrice > 0.62) {
+          return {
+            level: 'high',
+            label: '高於一般市場行情（建議先用試算器評估是否划算）',
+          };
+        }
+        return {
+          level: 'normal',
+          label: '符合市場常見行情區間（約 0.38 ～ 0.55 元/哩）',
+        };
+      }
+
       function getCurrentRegion() {
         return REGIONS.find((r) => r.id === state.regionId) || REGIONS[1];
       }
@@ -1297,6 +1931,11 @@
             state.cardSpendRate = rate;
             cardSpendRateInput.value = rate;
           }
+
+          const tab = params.get('tab');
+          if (tab === 'board') {
+            state.activeTab = 'board';
+          }
         } catch (err) {
           // 忽略異常網址參數，維持預設狀態
         }
@@ -1305,6 +1944,83 @@
       // ============================================================
       // 5. 畫面渲染函式
       // ============================================================
+
+      /**
+       * 切換主分頁（哩程兌換試算 vs 哩程安全媒合板）
+       */
+      function switchMainTab(nextTab, presetAirline) {
+        state.activeTab = nextTab === 'board' ? 'board' : 'calculator';
+        calculatorViewEl.classList.toggle('hidden', state.activeTab !== 'calculator');
+        boardViewEl.classList.toggle('hidden', state.activeTab !== 'board');
+
+        mainTabBtns.forEach((btn) => {
+          const isActive = btn.dataset.mainTab === state.activeTab;
+          btn.className = isActive
+            ? 'main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all flex items-center justify-center gap-1.5'
+            : 'main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        });
+
+        if (state.activeTab === 'board') {
+          if (presetAirline && ['eva', 'cal', 'jx'].includes(presetAirline)) {
+            state.boardAirlineFilter = presetAirline;
+            boardAirlineFilterEl.value = presetAirline;
+          }
+          renderBoardListings();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      /**
+       * 渲染頂部 Google 會員登入／個人資訊列
+       */
+      function renderAuthHeader() {
+        const googleSvg = `
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.445c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.565-5.16 3.565-8.815z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09C6.23 6.86 8.875 4.75 12 4.75z"/>
+          </svg>
+        `;
+
+        let html = '';
+        if (!state.user) {
+          html = `
+            <button
+              type="button"
+              data-auth-action="login"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-all"
+            >
+              ${googleSvg}
+              <span>Google 登入</span>
+            </button>
+          `;
+        } else {
+          const displayName = escapeHtml(state.user.displayName || '已驗證會員');
+          const initial = escapeHtml((state.user.displayName || 'M').charAt(0).toUpperCase());
+          const avatarHtml = state.user.photoURL
+            ? `<img src="${escapeHtml(state.user.photoURL)}" alt="" referrerpolicy="no-referrer" class="w-6 h-6 rounded-full object-cover border border-slate-200" />`
+            : `<span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">${initial}</span>`;
+
+          html = `
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-xl pl-2 pr-1.5 py-1">
+              ${avatarHtml}
+              <span class="text-xs font-semibold text-slate-800 max-w-[96px] truncate">${displayName}</span>
+              <button
+                type="button"
+                data-auth-action="logout"
+                class="px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-rose-600 hover:bg-white transition-colors"
+              >
+                登出
+              </button>
+            </div>
+          `;
+        }
+
+        mobileAuthSlotEl.innerHTML = html;
+        desktopAuthSlotEl.innerHTML = html;
+        boardOnlyMineWrapperEl.classList.toggle('hidden', !state.user);
+      }
 
       // 渲染 7 個目的地膠囊按鈕
       function renderRegionPills() {
@@ -1401,7 +2117,7 @@
       /**
        * 建立單張航空卡片的「信用卡刷卡累積試算」區塊 HTML
        */
-      function buildCardSpendBlockHtml(miles) {
+      function buildCardSpendBlockHtml(miles, airline) {
         const ownedVal = Math.max(0, Number(state.ownedMiles) || 0);
         const hasOwned = state.ownedMiles !== '' && ownedVal > 0;
         const cardRate = parseBuyPrice(state.cardSpendRate);
@@ -1474,6 +2190,14 @@
                     </p>
                   `
               }
+              <button
+                type="button"
+                data-jump-board-airline="${airline.id}"
+                class="w-full mt-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-sky-100/70 text-sky-800 border border-sky-200/90 text-[11px] font-semibold transition-colors flex items-center justify-center gap-1"
+              >
+                <span>不想等刷卡？去媒合板找${airline.name}轉讓</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         `;
@@ -1909,7 +2633,7 @@
 
                   <!-- 信用卡刷卡累積試算結果 -->
                   <div id="cardSpendContainer-${airline.id}">
-                    ${buildCardSpendBlockHtml(miles)}
+                    ${buildCardSpendBlockHtml(miles, airline)}
                   </div>
                 </div>
 
@@ -2042,9 +2766,610 @@
         renderOverviewTable();
       }
 
+      /**
+       * 渲染「哩程安全媒合板」卡片列表
+       */
+      function renderBoardListings() {
+        const activeCount = state.listings.filter(
+          (item) => item.status !== 'closed' && (item.reportCount || 0) < 3
+        ).length;
+        navBoardCountBadgeEl.textContent = String(activeCount);
+
+        if (state.listingsLoading) {
+          boardSummaryCountEl.textContent = '正在連線雲端資料庫...';
+          boardListingsGridEl.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
+              <div class="w-6 h-6 border-2 border-slate-300 border-t-slate-900 rounded-full animate-spin mx-auto"></div>
+              <p class="text-sm font-medium text-slate-600">正在載入最新哩程媒合資訊...</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.listingsError) {
+          boardSummaryCountEl.textContent = '資料庫讀取異常';
+          boardListingsGridEl.innerHTML = `
+            <div class="col-span-full bg-rose-50 rounded-2xl border border-rose-200 p-8 text-center space-y-2">
+              <p class="text-sm font-bold text-rose-800">無法讀取雲端媒合資料</p>
+              <p class="text-xs text-rose-700">${escapeHtml(state.listingsError)}</p>
+            </div>
+          `;
+          return;
+        }
+
+        // 在記憶體中進行條件篩選與排序
+        let filtered = state.listings.filter((item) => {
+          if ((item.reportCount || 0) >= 3) return false;
+          if (state.boardHideClosed && item.status === 'closed') return false;
+          if (state.boardTypeFilter !== 'all' && item.type !== state.boardTypeFilter) return false;
+          if (state.boardAirlineFilter !== 'all' && item.airline !== state.boardAirlineFilter) return false;
+          if (state.boardTradeFilter !== 'all') {
+            if (state.boardTradeFilter === 'meetup_any') {
+              if (!String(item.tradeMethod || '').startsWith('meetup_')) return false;
+            } else if (item.tradeMethod !== state.boardTradeFilter) {
+              return false;
+            }
+          }
+          if (state.boardOnlyMine && (!state.user || item.authorUid !== state.user.uid)) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const timeA = a.createdAt?.toMillis?.() || a.createdAtMs || 0;
+          const timeB = b.createdAt?.toMillis?.() || b.createdAtMs || 0;
+          if (state.boardSort === 'price_asc') return (a.unitPrice || 0) - (b.unitPrice || 0);
+          if (state.boardSort === 'price_desc') return (b.unitPrice || 0) - (a.unitPrice || 0);
+          if (state.boardSort === 'miles_desc') return (b.miles || 0) - (a.miles || 0);
+          return timeB - timeA;
+        });
+
+        boardSummaryCountEl.textContent = `共顯示 ${filtered.length} 筆媒合資訊（全站進行中 ${activeCount} 筆）`;
+
+        if (filtered.length === 0) {
+          boardListingsGridEl.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center space-y-3">
+              <p class="text-base font-bold text-slate-700">目前沒有符合篩選條件的媒合貼文</p>
+              <p class="text-xs text-slate-500">你可以放寬上方篩選條件，或成為第一位刊登轉讓／徵求的人！</p>
+            </div>
+          `;
+          return;
+        }
+
+        boardListingsGridEl.innerHTML = filtered
+          .map((item) => {
+            const airlineMeta = AIRLINES.find((a) => a.id === item.airline) || AIRLINES[0];
+            const isSell = item.type === 'sell';
+            const isClosed = item.status === 'closed';
+            const isOwner = state.user && item.authorUid === state.user.uid;
+            const milesNum = Number(item.miles) || 0;
+            const unitPriceNum = Number(item.unitPrice) || 0;
+            const totalNtd = Math.round(milesNum * unitPriceNum);
+            const risk = evaluatePriceRisk(unitPriceNum);
+            const isMeetup = String(item.tradeMethod || '').startsWith('meetup_');
+            const tradeLabel = TRADE_METHOD_LABELS[item.tradeMethod] || '面交／轉帳';
+            const splitLabel = SPLIT_LABELS[item.splitOption] || '可拆售';
+            const nomineeLabel = NOMINEE_LABELS[item.nomineeStatus] || '';
+            const createdMs = item.createdAt?.toMillis?.() || item.createdAtMs || Date.now();
+            const alreadyReported =
+              state.user && Array.isArray(item.reportedBy) && item.reportedBy.includes(state.user.uid);
+
+            return `
+              <article class="bg-white rounded-2xl border ${
+                risk.level === 'danger' && !isClosed
+                  ? 'border-rose-300 ring-1 ring-rose-500/20'
+                  : 'border-[#E2E8F0]'
+              } shadow-sm overflow-hidden flex flex-col justify-between ${isClosed ? 'opacity-65' : ''}">
+                <div>
+                  <div class="h-1.5 w-full ${isClosed ? 'bg-slate-300' : airlineMeta.barColor}"></div>
+                  <div class="p-5 sm:p-6 space-y-4">
+                    <!-- 頂部標籤列 -->
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                          isSell
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                        }">
+                          ${isSell ? '轉讓哩程' : '徵求哩程'}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${airlineMeta.badgeBg}">
+                          ${airlineMeta.name}
+                        </span>
+                      </div>
+                      <span class="text-[11px] font-medium ${
+                        isClosed
+                          ? 'px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold'
+                          : 'text-slate-400'
+                      }">
+                        ${isClosed ? '已結案' : formatRelativeTime(createdMs)}
+                      </span>
+                    </div>
+
+                    <!-- 異常低價紅色防詐警告條 -->
+                    ${
+                      risk.level === 'danger' && !isClosed
+                        ? `
+                          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold leading-relaxed">
+                            ${risk.label}
+                          </div>
+                        `
+                        : ''
+                    }
+
+                    <!-- 核心數字：哩程數、單價、預估總額 -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 grid grid-cols-3 gap-2 items-baseline">
+                      <div>
+                        <div class="text-[11px] text-slate-500">哩程數量</div>
+                        <div class="text-base sm:text-lg font-bold text-slate-900 tabular-nums mt-0.5">
+                          ${formatNumber(milesNum)} <span class="text-xs font-medium text-slate-500">哩</span>
+                        </div>
+                      </div>
+                      <div class="text-center border-x border-slate-200/80 px-1">
+                        <div class="text-[11px] text-slate-500">期望單價</div>
+                        <div class="text-base sm:text-lg font-bold ${
+                          risk.level === 'danger' ? 'text-rose-600' : 'text-slate-900'
+                        } tabular-nums mt-0.5">
+                          ${unitPriceNum.toFixed(2)} <span class="text-[11px] font-normal text-slate-500">元</span>
+                        </div>
+                      </div>
+                      <div class="text-right">
+                        <div class="text-[11px] text-slate-500">預估總額</div>
+                        <div class="text-sm sm:text-base font-bold text-slate-800 tabular-nums mt-0.5">
+                          $${formatNumber(totalNtd)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 結構化條件標籤 -->
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                      <span class="px-2.5 py-1 rounded-lg font-semibold ${
+                        isMeetup
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/80'
+                          : 'bg-slate-100 text-slate-600 border border-slate-200'
+                      }">
+                        ${isMeetup ? '🛡️ ' : ''}${escapeHtml(tradeLabel)}
+                      </span>
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                        ${escapeHtml(splitLabel)}
+                      </span>
+                      ${
+                        item.expiryMonth
+                          ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium tabular-nums">
+                              效期 ${escapeHtml(item.expiryMonth)}
+                            </span>`
+                          : ''
+                      }
+                      ${
+                        nomineeLabel
+                          ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                              ${escapeHtml(nomineeLabel)}
+                            </span>`
+                          : ''
+                      }
+                    </div>
+
+                    <!-- 備註說明 -->
+                    ${
+                      item.note
+                        ? `<p class="text-xs text-slate-600 bg-slate-50/70 rounded-xl p-3 border border-slate-100 leading-relaxed">
+                            ${escapeHtml(item.note)}
+                          </p>`
+                        : ''
+                    }
+                  </div>
+                </div>
+
+                <!-- 卡片底部：刊登者身分與操作按鈕 -->
+                <div class="px-5 sm:px-6 py-4 bg-slate-50/70 border-t border-slate-100 space-y-3">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Google 帳號已驗證"></span>
+                      <span class="font-semibold text-slate-700 truncate">
+                        ${escapeHtml(item.authorName || 'Google 驗證會員')}
+                      </span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-500 shrink-0">
+                        Google 已驗證
+                      </span>
+                    </div>
+                    ${
+                      !isOwner
+                        ? `<button
+                            type="button"
+                            data-report-id="${escapeHtml(item.id)}"
+                            ${alreadyReported ? 'disabled' : ''}
+                            class="text-[11px] ${
+                              alreadyReported
+                                ? 'text-slate-400 cursor-default'
+                                : 'text-slate-400 hover:text-rose-600'
+                            } transition-colors shrink-0"
+                          >
+                            ${alreadyReported ? '已檢舉' : '檢舉異常'}
+                          </button>`
+                        : ''
+                    }
+                  </div>
+
+                  <!-- 操作按鈕列 -->
+                  ${
+                    isOwner
+                      ? `
+                        <div class="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            data-toggle-status-id="${escapeHtml(item.id)}"
+                            data-current-status="${isClosed ? 'closed' : 'open'}"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+                          >
+                            ${isClosed ? '重新開放媒合' : '標記已結案'}
+                          </button>
+                          <button
+                            type="button"
+                            data-delete-id="${escapeHtml(item.id)}"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors"
+                          >
+                            刪除貼文
+                          </button>
+                        </div>
+                      `
+                      : isClosed
+                      ? `
+                        <button
+                          type="button"
+                          disabled
+                          class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-200 text-slate-500 cursor-not-allowed"
+                        >
+                          此筆媒合已結案
+                        </button>
+                      `
+                      : `
+                        <button
+                          type="button"
+                          data-unlock-id="${escapeHtml(item.id)}"
+                          class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-xs transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <span>查看聯絡方式（需防詐確認）</span>
+                        </button>
+                      `
+                  }
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
       // ============================================================
       // 6. 事件監聽綁定
       // ============================================================
+
+      // 主分頁切換（哩程兌換試算 vs 哩程安全媒合板）
+      mainTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchMainTab(btn.dataset.mainTab);
+        });
+      });
+
+      // 從試算卡片快速跳轉到媒合板並篩選該航空
+      airlineCardsGridEl.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('[data-jump-board-airline]');
+        if (!jumpBtn) return;
+        switchMainTab('board', jumpBtn.dataset.jumpBoardAirline);
+      });
+
+      // Google 登入與登出事件
+      document.addEventListener('click', async (e) => {
+        const authBtn = e.target.closest('[data-auth-action]');
+        if (!authBtn) return;
+        const action = authBtn.dataset.authAction;
+        if (action === 'login') {
+          try {
+            await signInWithPopup(auth, googleProvider);
+            showToast('Google 帳號登入成功！');
+          } catch (err) {
+            if (err.code === 'auth/unauthorized-domain') {
+              showToast('網域尚未授權，請確認 Firebase 已加入 kuanj163.github.io');
+            } else if (err.code !== 'auth/popup-closed-by-user') {
+              showToast('登入未完成，請稍後再試');
+            }
+          }
+        } else if (action === 'logout') {
+          try {
+            await signOut(auth);
+            state.boardOnlyMine = false;
+            boardOnlyMineCheckbox.checked = false;
+            showToast('已登出帳號');
+          } catch (err) {
+            showToast('登出發生異常，請重新整理頁面');
+          }
+        }
+      });
+
+      // 媒合板篩選與排序事件
+      boardTypeFilterEl.addEventListener('change', (e) => {
+        state.boardTypeFilter = e.target.value;
+        renderBoardListings();
+      });
+      boardAirlineFilterEl.addEventListener('change', (e) => {
+        state.boardAirlineFilter = e.target.value;
+        renderBoardListings();
+      });
+      boardTradeFilterEl.addEventListener('change', (e) => {
+        state.boardTradeFilter = e.target.value;
+        renderBoardListings();
+      });
+      boardSortSelectEl.addEventListener('change', (e) => {
+        state.boardSort = e.target.value;
+        renderBoardListings();
+      });
+      boardHideClosedCheckbox.addEventListener('change', (e) => {
+        state.boardHideClosed = e.target.checked;
+        renderBoardListings();
+      });
+      boardOnlyMineCheckbox.addEventListener('change', (e) => {
+        state.boardOnlyMine = e.target.checked;
+        renderBoardListings();
+      });
+
+      // 開啟刊登表單視窗（需先 Google 登入）
+      openPostModalBtn.addEventListener('click', async () => {
+        if (!state.user) {
+          showToast('請先使用 Google 帳號登入後再刊登媒合！');
+          try {
+            await signInWithPopup(auth, googleProvider);
+          } catch (err) {
+            return;
+          }
+        }
+        if (!state.user) return;
+        postListingForm.reset();
+        postPriceFeedbackEl.textContent = '市場常見行情約 NT$ 0.38 ～ 0.55 / 哩';
+        postPriceFeedbackEl.className = 'text-[11px] text-slate-400';
+        postModalEl.classList.remove('hidden');
+      });
+
+      function closePostModal() {
+        postModalEl.classList.add('hidden');
+      }
+      closePostModalBtn.addEventListener('click', closePostModal);
+      cancelPostModalBtn.addEventListener('click', closePostModal);
+
+      // 表單內快捷哩程按鈕與即時單價行情提醒
+      postModalEl.addEventListener('click', (e) => {
+        const quickBtn = e.target.closest('.quick-miles-btn');
+        if (quickBtn) {
+          postMilesInput.value = quickBtn.dataset.quickMiles;
+        }
+      });
+
+      postUnitPriceInput.addEventListener('input', () => {
+        const val = parseFloat(postUnitPriceInput.value);
+        if (Number.isNaN(val) || val <= 0) {
+          postPriceFeedbackEl.textContent = '市場常見行情約 NT$ 0.38 ～ 0.55 / 哩';
+          postPriceFeedbackEl.className = 'text-[11px] text-slate-400';
+          return;
+        }
+        const risk = evaluatePriceRisk(val);
+        postPriceFeedbackEl.textContent = risk.label;
+        postPriceFeedbackEl.className =
+          risk.level === 'danger'
+            ? 'text-[11px] font-semibold text-rose-600'
+            : risk.level === 'high'
+            ? 'text-[11px] font-medium text-amber-600'
+            : 'text-[11px] font-medium text-emerald-700';
+      });
+
+      // 送出刊登表單寫入 Firestore
+      postListingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.user) {
+          showToast('請先登入 Google 帳號');
+          return;
+        }
+
+        const miles = Math.round(Number(postMilesInput.value) || 0);
+        const unitPrice = parseFloat(postUnitPriceInput.value);
+        const contact = postContactInput.value.trim();
+
+        if (miles < 1000 || Number.isNaN(unitPrice) || unitPrice <= 0 || !contact) {
+          showToast('請完整填寫有效的哩程數量、單價與聯絡方式');
+          return;
+        }
+
+        submitPostBtn.disabled = true;
+        submitPostBtn.textContent = '發布中...';
+
+        try {
+          await addDoc(listingsCollectionRef, {
+            type: postTypeInput.value,
+            airline: postAirlineInput.value,
+            miles,
+            unitPrice: Number(unitPrice.toFixed(2)),
+            expiryMonth: postExpiryInput.value || '',
+            splitOption: postSplitInput.value,
+            tradeMethod: postTradeMethodInput.value,
+            nomineeStatus: postNomineeInput.value,
+            contact,
+            note: postNoteInput.value.trim(),
+            status: 'open',
+            authorUid: state.user.uid,
+            authorName: state.user.displayName || 'Google 驗證會員',
+            reportCount: 0,
+            reportedBy: [],
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now(),
+          });
+
+          closePostModal();
+          showToast('刊登成功！已即時發布至媒合板。');
+        } catch (err) {
+          if (err.code === 'permission-denied') {
+            showToast('資料庫權限尚未設定，請先完成 Step 3 安全規則設定！');
+          } else {
+            showToast('發布失敗，請檢查網路連線後再試');
+          }
+        } finally {
+          submitPostBtn.disabled = false;
+          submitPostBtn.textContent = '確認發布刊登';
+        }
+      });
+
+      // 媒合卡片按鈕互動（解鎖聯絡方式、結案、刪除、檢舉）
+      boardListingsGridEl.addEventListener('click', async (e) => {
+        // 1) 查看聯絡方式（需登入 ＋ 防詐確認）
+        const unlockBtn = e.target.closest('[data-unlock-id]');
+        if (unlockBtn) {
+          if (!state.user) {
+            showToast('為防止爬蟲與詐騙，請先登入 Google 帳號查看聯絡方式！');
+            try {
+              await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+              return;
+            }
+          }
+          if (!state.user) return;
+
+          const item = state.listings.find((x) => x.id === unlockBtn.dataset.unlockId);
+          if (!item) return;
+
+          pendingUnlockContact = item.contact || '未提供聯絡方式';
+          unlockCheckItems.forEach((cb) => {
+            cb.checked = false;
+          });
+          unlockedContactBoxEl.classList.add('hidden');
+          confirmUnlockBtn.classList.remove('hidden');
+          confirmUnlockBtn.disabled = true;
+          confirmUnlockBtn.className =
+            'w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-300 text-slate-500 cursor-not-allowed transition-all';
+          confirmUnlockBtn.textContent = '請先勾選上方 3 項安全確認';
+          unlockModalEl.classList.remove('hidden');
+          return;
+        }
+
+        // 2) 作者切換「已結案 / 重新開放」
+        const statusBtn = e.target.closest('[data-toggle-status-id]');
+        if (statusBtn) {
+          if (!state.user) return;
+          const id = statusBtn.dataset.toggleStatusId;
+          const nextStatus = statusBtn.dataset.currentStatus === 'closed' ? 'open' : 'closed';
+          try {
+            await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'listings', id), {
+              status: nextStatus,
+            });
+            showToast(nextStatus === 'closed' ? '已標記為結案！' : '已重新開放媒合');
+          } catch (err) {
+            showToast('狀態更新失敗，請確認資料庫權限設定');
+          }
+          return;
+        }
+
+        // 3) 作者刪除貼文
+        const deleteBtn = e.target.closest('[data-delete-id]');
+        if (deleteBtn) {
+          if (!state.user) return;
+          const id = deleteBtn.dataset.deleteId;
+          openConfirmActionModal(
+            '刪除這則媒合貼文？',
+            '刪除後將從雲端資料庫永久移除，無法復原。若已完成交易，建議改用「標記已結案」即可。',
+            async () => {
+              try {
+                await deleteDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'listings', id));
+                showToast('貼文已刪除');
+              } catch (err) {
+                showToast('刪除失敗，請稍後再試');
+              }
+            }
+          );
+          return;
+        }
+
+        // 4) 檢舉異常貼文
+        const reportBtn = e.target.closest('[data-report-id]');
+        if (reportBtn) {
+          if (!state.user) {
+            showToast('請先登入 Google 帳號才能送出異常檢舉');
+            return;
+          }
+          const id = reportBtn.dataset.reportId;
+          const item = state.listings.find((x) => x.id === id);
+          if (!item) return;
+
+          openConfirmActionModal(
+            '檢舉此貼文疑似詐騙或異常？',
+            '若您發現對方要求匯入第三方帳戶、假冒官方客服或提供虛假資訊，請送出檢舉。累積達 3 人檢舉系統將自動隱藏該貼文。',
+            async () => {
+              try {
+                const prevReported = Array.isArray(item.reportedBy) ? item.reportedBy : [];
+                if (prevReported.includes(state.user.uid)) {
+                  showToast('您已檢舉過此貼文');
+                  return;
+                }
+                const nextReported = [...prevReported, state.user.uid];
+                await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'listings', id), {
+                  reportedBy: nextReported,
+                  reportCount: nextReported.length,
+                });
+                showToast('已收到您的異常檢舉，感謝共同維護交易安全！');
+              } catch (err) {
+                showToast('檢舉送出失敗，請確認 Step 3 安全規則設定');
+              }
+            }
+          );
+        }
+      });
+
+      // 防詐安全檢核彈窗邏輯
+      unlockCheckItems.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const allChecked = Array.from(unlockCheckItems).every((item) => item.checked);
+          confirmUnlockBtn.disabled = !allChecked;
+          if (allChecked) {
+            confirmUnlockBtn.className =
+              'w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer transition-all';
+            confirmUnlockBtn.textContent = '我已了解防詐守則，顯示聯絡方式';
+          } else {
+            confirmUnlockBtn.className =
+              'w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-slate-300 text-slate-500 cursor-not-allowed transition-all';
+            confirmUnlockBtn.textContent = '請先勾選上方 3 項安全確認';
+          }
+        });
+      });
+
+      confirmUnlockBtn.addEventListener('click', () => {
+        unlockedContactTextEl.textContent = pendingUnlockContact;
+        confirmUnlockBtn.classList.add('hidden');
+        unlockedContactBoxEl.classList.remove('hidden');
+      });
+
+      copyUnlockedContactBtn.addEventListener('click', () => {
+        const ok = copyTextToClipboard(pendingUnlockContact);
+        showToast(ok ? '已複製對方聯絡方式！請務必堅持面交或核對本人帳戶' : '複製失敗，請手動選取複製');
+      });
+
+      closeUnlockModalBtn.addEventListener('click', () => {
+        unlockModalEl.classList.add('hidden');
+      });
+
+      // 自訂確認視窗邏輯
+      function openConfirmActionModal(title, desc, onConfirm) {
+        confirmActionTitleEl.textContent = title;
+        confirmActionDescEl.textContent = desc;
+        pendingConfirmCallback = onConfirm;
+        confirmActionModalEl.classList.remove('hidden');
+      }
+
+      cancelConfirmActionBtn.addEventListener('click', () => {
+        confirmActionModalEl.classList.add('hidden');
+        pendingConfirmCallback = null;
+      });
+
+      executeConfirmActionBtn.addEventListener('click', async () => {
+        confirmActionModalEl.classList.add('hidden');
+        if (typeof pendingConfirmCallback === 'function') {
+          const fn = pendingConfirmCallback;
+          pendingConfirmCallback = null;
+          await fn();
+        }
+      });
 
       // 切換目的地航線區域
       regionPillsEl.addEventListener('click', (e) => {
@@ -2281,10 +3606,46 @@
       // ============================================================
       // 7. 初始載入
       // ============================================================
+      // 7. 初始載入與雲端即時監聽
+      // ============================================================
       applyUrlParams();
       taxInput.value = state.tax;
+      renderAuthHeader();
       renderAll();
-    })();
+      if (state.activeTab === 'board') {
+        switchMainTab('board');
+      }
+
+      // 監聽 Google 登入狀態變化
+      onAuthStateChanged(auth, (user) => {
+        state.user = user && !user.isAnonymous ? user : null;
+        renderAuthHeader();
+        if (state.activeTab === 'board') {
+          renderBoardListings();
+        }
+      });
+
+      // 即時訂閱雲端媒合板資料（含錯誤回呼處理）
+      onSnapshot(
+        listingsCollectionRef,
+        (snapshot) => {
+          state.listingsLoading = false;
+          state.listingsError = null;
+          state.listings = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data(),
+          }));
+          renderBoardListings();
+        },
+        (error) => {
+          state.listingsLoading = false;
+          state.listingsError =
+            error.code === 'permission-denied'
+              ? '尚未開啟 Firestore 讀取權限，請完成 Step 3 安全規則設定後重新整理。'
+              : '雲端連線暫時中斷，請稍後重新整理頁面。';
+          renderBoardListings();
+        }
+      );
   </script>
 </body>
 </html>
