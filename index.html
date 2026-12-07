@@ -1531,7 +1531,7 @@
     const ADMIN_EMAIL = 'michaelliu19980106@gmail.com'; // 須與 Firestore 安全規則 isAdmin() 相同
     const STALE_DAYS = 30; // 超過幾天未更新視為可能已過期
     const MAX_OPEN_POSTS = 3; // 一般會員同時進行中的貼文上限
-    const CONTACT_URL = ''; // 聯絡站長連結（Google 表單、Threads、IG 或 mailto:），留空則不顯示按鈕
+    const CONTACT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScCC_xCYp_w1Mr0aiMywY3ooKAKThHjUAULrdasqY2ppB9lcw/viewform'; // 聯絡站長連結（Google 表單、Threads、IG 或 mailto:），留空則不顯示按鈕
     const firebaseApp = initializeApp(firebaseConfig);
     const auth = getAuth(firebaseApp);
     const db = getFirestore(firebaseApp);
