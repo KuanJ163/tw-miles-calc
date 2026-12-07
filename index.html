@@ -1242,9 +1242,10 @@
             jx: { eco: 20000, pe: 25000, biz: 40000 },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 30000, pe_to_biz: null, eco_to_pe: null },
-            cal: { eco_to_biz: 30000, pe_to_biz: null, eco_to_pe: null },
-            jx: { eco_to_biz: 26000, pe_to_biz: 16000, eco_to_pe: 12000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [10000, 12500], pe_to_biz: null, eco_to_pe: null },
+            cal: { eco_to_biz: [10000, 13000], pe_to_biz: null, eco_to_pe: null },
+            jx: { eco_to_biz: [18000, 18000], pe_to_biz: [15000, 15000], eco_to_pe: [10000, 10000] },
           },
         },
         {
@@ -1257,13 +1258,14 @@
           sampleUpgradeCash: { eco: 21000, pe: 28000 },
           miles: {
             eva: { eco: 35000, pe: 40000, biz: 50000 },
-            cal: { eco: [35000, 38000, 45000], pe: [40000, 45000, 50000], biz: [60000, 75000, 90000] },
+            cal: { eco: [35000, 38000, 40000], pe: [40000, 50000, 60000], biz: [60000, 75000, 90000] },
             jx: { eco: 35000, pe: 40000, biz: 60000 },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
-            cal: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
-            jx: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [12000, 15000], pe_to_biz: null, eco_to_pe: null },
+            cal: { eco_to_biz: [15000, 20000], pe_to_biz: [8000, 12000], eco_to_pe: [7000, 10000] },
+            jx: { eco_to_biz: [18000, 18000], pe_to_biz: [15000, 15000], eco_to_pe: [10000, 10000] },
           },
         },
         {
@@ -1276,13 +1278,14 @@
           sampleUpgradeCash: { eco: 18000, pe: 26000 },
           miles: {
             eva: { eco: 35000, pe: 40000, biz: 50000 },
-            cal: { eco: [35000, 38000, 45000], pe: [40000, 45000, 50000], biz: [60000, 75000, 90000] },
+            cal: { eco: [35000, 38000, 40000], pe: [40000, 50000, 60000], biz: [60000, 75000, 90000] },
             jx: { eco: 35000, pe: 40000, biz: 60000 },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
-            cal: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
-            jx: { eco_to_biz: 40000, pe_to_biz: 30000, eco_to_pe: 20000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [21000, 25000], pe_to_biz: [13500, 15000], eco_to_pe: [7500, 10000] },
+            cal: { eco_to_biz: [15000, 20000], pe_to_biz: [8000, 12000], eco_to_pe: [7000, 10000] },
+            jx: { eco_to_biz: [18000, 18000], pe_to_biz: [15000, 15000], eco_to_pe: [10000, 10000] },
           },
         },
         {
@@ -1295,12 +1298,13 @@
           sampleUpgradeCash: { eco: 45000, pe: 65000 },
           miles: {
             eva: { eco: 100000, pe: null, biz: 150000 },
-            cal: { eco: [80000, 90000, 100000], pe: [110000, 120000, 135000], biz: [150000, 170000, 190000] },
+            cal: { eco: [80000, 90000, 105000], pe: [110000, 120000, 130000], biz: [150000, 170000, 190000] },
             jx: { eco: null, pe: null, biz: null },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 70000, pe_to_biz: null, eco_to_pe: null },
-            cal: { eco_to_biz: 80000, pe_to_biz: 55000, eco_to_pe: 40000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [26000, 35000], pe_to_biz: null, eco_to_pe: null },
+            cal: { eco_to_biz: [45000, null], pe_to_biz: [30000, 35000], eco_to_pe: [18000, 25000] },
             jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
           },
         },
@@ -1318,9 +1322,10 @@
             jx: { eco: 100000, pe: 120000, biz: 180000 },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 80000, pe_to_biz: 70000, eco_to_pe: 45000 },
-            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
-            jx: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [50000, 60000], pe_to_biz: [31500, 35000], eco_to_pe: [18500, 25000] },
+            cal: { eco_to_biz: [60000, null], pe_to_biz: [30000, 35000], eco_to_pe: [18000, 25000] },
+            jx: { eco_to_biz: null, pe_to_biz: [45000, 45000], eco_to_pe: [30000, 30000] },
           },
         },
         {
@@ -1333,12 +1338,13 @@
           sampleUpgradeCash: { eco: 54000, pe: 78000 },
           miles: {
             eva: { eco: 110000, pe: 120000, biz: 160000 },
-            cal: { eco: [80000, 90000, 105000], pe: [120000, 135000, 150000], biz: [160000, 180000, 200000] },
+            cal: { eco: [90000, 100000, 110000], pe: [120000, 145000, 160000], biz: [160000, 190000, 210000] },
             jx: { eco: null, pe: null, biz: null },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 90000, pe_to_biz: 75000, eco_to_pe: 50000 },
-            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [58500, 70000], pe_to_biz: [36000, 40000], eco_to_pe: [22500, 30000] },
+            cal: { eco_to_biz: [60000, null], pe_to_biz: [34000, 40000], eco_to_pe: [22000, 28000] },
             jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
           },
         },
@@ -1352,13 +1358,14 @@
           sampleUpgradeCash: { eco: 50000, pe: 74000 },
           miles: {
             eva: { eco: 100000, pe: 110000, biz: 150000 },
-            cal: { eco: [90000, 105000, 110000], pe: [120000, 130000, 145000], biz: [160000, 190000, 210000] },
-            jx: { eco: null, pe: null, biz: null },
+            cal: { eco: [90000, 105000, 110000], pe: [120000, 130000, 140000], biz: [160000, 190000, 210000] },
+            jx: { eco: 100000, pe: 120000, biz: 180000 },
           },
           upgradeMiles: {
-            eva: { eco_to_biz: 80000, pe_to_biz: 70000, eco_to_pe: 45000 },
-            cal: { eco_to_biz: 90000, pe_to_biz: 60000, eco_to_pe: 50000 },
-            jx: { eco_to_biz: null, pe_to_biz: null, eco_to_pe: null },
+            // 每一航段所需哩程 [彈性/尊寵票價, 標準/經典票價]，來回自動 ×2
+            eva: { eco_to_biz: [50000, 60000], pe_to_biz: [31500, 35000], eco_to_pe: [18500, 25000] },
+            cal: { eco_to_biz: [60000, null], pe_to_biz: [30000, 35000], eco_to_pe: [18000, 25000] },
+            jx: { eco_to_biz: null, pe_to_biz: [45000, 45000], eco_to_pe: [30000, 30000] },
           },
         },
       ];
@@ -1393,7 +1400,7 @@
           accentHex: '#8C6D46',
           badgeBg: 'bg-amber-50/80 text-[#8C6D46] border-amber-200/90',
           barColor: 'bg-[#8C6D46]',
-          note: '採固定兌換表，港澳商務艙與美西航線具亮點；紐澳、美東、歐洲目前尚未提供直飛兌換。',
+          note: '採固定兌換表，港澳商務艙與北美航線具亮點；2026/8 起新增布拉格（歐洲），紐澳、美東目前尚無自營航班。',
         },
       ];
 
@@ -1667,10 +1674,21 @@
       /**
        * 取得指定航空、區域與升等路徑所需的升等哩程數
        */
+      function getUpgradeFareTier() {
+        // 依「原購票艙等回饋率」判斷升等適用的票價欄位
+        if (state.earnRate >= 1) return 'flex'; // 尊寵／靈活（Y/B、K、W/U）
+        if (state.earnRate >= 0.75 || state.earnRate === 0) return 'std'; // 經典／標準（Q/H/M、K/V/T）
+        return 'none'; // 優惠／超值票價不適用哩程升等
+      }
+
       function getUpgradeMiles(region, airlineId, upgradePath, multiplier) {
-        const raw = region.upgradeMiles?.[airlineId]?.[upgradePath];
-        if (raw === null || raw === undefined) return null;
-        return Math.round(raw * multiplier);
+        const pair = region.upgradeMiles?.[airlineId]?.[upgradePath];
+        if (!pair) return null;
+        const tier = getUpgradeFareTier();
+        if (tier === 'none') return 'fare_ineligible';
+        const perSegment = tier === 'flex' ? pair[0] : pair[1];
+        if (perSegment === null || perSegment === undefined) return 'fare_ineligible';
+        return Math.round(perSegment * 2 * multiplier);
       }
 
       /**
@@ -2096,7 +2114,7 @@
         const baseDist = Math.round(region.rtDistance * getTripMultiplier());
         const tripText = state.trip === 'roundtrip' ? '來回' : '單程';
         earnedMilesBadgeEl.textContent = `+${formatNumber(earnedMiles)} 哩`;
-        earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）`;
+        earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）｜升等哩程依此艙等套用：${({flex:'尊寵／靈活票價標準',std:'經典／標準票價標準',none:'此票價不適用哩程升等'})[getUpgradeFareTier()]}`;
 
         // 更新信用卡累哩試算控制項狀態
         clearOwnedMilesBtn.classList.toggle(
@@ -2273,6 +2291,16 @@
         const multiplier = getTripMultiplier();
         const reqUpgradeMiles = getUpgradeMiles(region, airlineId, state.upgradePath, multiplier);
         const pathLabel = UPGRADE_PATH_LABELS[state.upgradePath];
+
+        if (reqUpgradeMiles === 'fare_ineligible') {
+          return `
+            <div class="mt-4 pt-3.5 border-t border-slate-100">
+              <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400">
+                現金升等（${pathLabel}）：目前選擇的原購票艙等不適用哩程升等，請改選較高票價艙等。
+              </div>
+            </div>
+          `;
+        }
 
         if (reqUpgradeMiles === null) {
           return `
