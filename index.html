@@ -17,7 +17,80 @@
     property="og:description"
     content="比較長榮、華航、星宇 7 大航線區域兌換哩程，即時試算每哩價值、買哩換票總成本與現金買票升等淨消耗。"
   />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://kuanj163.github.io/tw-miles-calc/" />
+  <meta property="og:image" content="https://kuanj163.github.io/tw-miles-calc/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="台灣航空哩程兌換試算：長榮・華航・星宇兌換比較、升等試算、會員卡籍與安全媒合" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kuanj163.github.io/tw-miles-calc/og-cover.png" />
+  <link rel="canonical" href="https://kuanj163.github.io/tw-miles-calc/" />
+
+  <!-- 常見問題結構化資料（Google 搜尋 FAQ） -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "單程哩程票是來回的一半嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的。長榮、華航、星宇自家航班的單程酬賓機票，所需哩程都是來回的 50%，所以本站切換「單程」時會直接把哩程與參考稅金減半。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "華航 2026/9/16 新制的「充足／有限／稀少」是什麼？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "華航自 2026/9/16 起（以開票日為準）改為動態兌換：同一航線、同一艙等會依酬賓機位供需顯示三種級別，機位越少需要的哩程越多。本站華航卡片可切換三個級別比較，實際以華航官網查詢當下顯示為準。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "「每哩價值」怎麼算？多少才算划算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每哩價值 ＝（現金票價 − 稅金與燃油費）÷ 所需哩程。若每哩價值高於你取得哩程的成本（例如購買哩程的單價），用哩程換票就比較划算；反之直接買現金票較省。本站會自動標示評等，並在「最划算方案一鍵總結」直接比較。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "買便宜的經濟艙也能用哩程升等嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不一定。三家都只開放特定票價升等：長榮限經濟艙 Y/B（尊寵）或 Q/H/M（經典）；華航限 Y/B/M（靈活）或 K/V/T（標準），長程經濟艙升商務艙只開放靈活票價；星宇限「基本」或「全額」票價，「超值」與「限量」不適用，且每次只能升一個艙等。升等哩程以每一航段計算，來回要算兩段。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "長榮、華航、星宇的會員卡籍怎麼晉升？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "長榮與星宇看「卡籍哩程」或「航段數」，任一達標即可；華航自新制起改看「會籍積分」，且至少一半須來自華航／華信自營航班。各級門檻與「還要飛幾趟」可到本站「會員卡籍升等」分頁試算。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "哩程媒合板會經手交易或金錢嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。媒合板只是資訊布告欄，不代收代付、不收手續費。若有人自稱網站官方要求匯款或代管，一律是詐騙。哩程轉讓請先確認各航空公司的會員條款，並優先選擇本人實體面交。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "網站的兌換數字多久更新？跟官網不一樣怎麼辦？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本站資料最近一次依各航空官網於 2026 年 12 月查核。航空公司可能隨時調整，實際所需哩程一律以官網開票當下為準；如果發現數字有差異，歡迎透過頁尾「聯絡站長／回報資料」告訴我們。"
+      }
+    }
+  ]
+}
+  </script>
 
   <!-- 瀏覽器分頁飛機小圖示（SVG Favicon） -->
   <link
@@ -974,7 +1047,73 @@
     </main>
 
     <!-- 頁尾免責說明 -->
+
+    <!-- ==================== 常見問題 FAQ ==================== -->
+    <section id="faqSection" class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-2 pb-4">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">台灣航空哩程兌換常見問題</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">長榮、華航、星宇哩程怎麼換最划算？點開問題查看說明。</p>
+        </div>
+        <div class="divide-y divide-slate-100 border-t border-slate-100">
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              單程哩程票是來回的一半嗎？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">是的。長榮、華航、星宇自家航班的單程酬賓機票，所需哩程都是來回的 50%，所以本站切換「單程」時會直接把哩程與參考稅金減半。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              華航 2026/9/16 新制的「充足／有限／稀少」是什麼？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">華航自 2026/9/16 起（以開票日為準）改為動態兌換：同一航線、同一艙等會依酬賓機位供需顯示三種級別，機位越少需要的哩程越多。本站華航卡片可切換三個級別比較，實際以華航官網查詢當下顯示為準。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              「每哩價值」怎麼算？多少才算划算？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">每哩價值 ＝（現金票價 − 稅金與燃油費）÷ 所需哩程。若每哩價值高於你取得哩程的成本（例如購買哩程的單價），用哩程換票就比較划算；反之直接買現金票較省。本站會自動標示評等，並在「最划算方案一鍵總結」直接比較。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              買便宜的經濟艙也能用哩程升等嗎？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">不一定。三家都只開放特定票價升等：長榮限經濟艙 Y/B（尊寵）或 Q/H/M（經典）；華航限 Y/B/M（靈活）或 K/V/T（標準），長程經濟艙升商務艙只開放靈活票價；星宇限「基本」或「全額」票價，「超值」與「限量」不適用，且每次只能升一個艙等。升等哩程以每一航段計算，來回要算兩段。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              長榮、華航、星宇的會員卡籍怎麼晉升？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">長榮與星宇看「卡籍哩程」或「航段數」，任一達標即可；華航自新制起改看「會籍積分」，且至少一半須來自華航／華信自營航班。各級門檻與「還要飛幾趟」可到本站「會員卡籍升等」分頁試算。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              哩程媒合板會經手交易或金錢嗎？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">不會。媒合板只是資訊布告欄，不代收代付、不收手續費。若有人自稱網站官方要求匯款或代管，一律是詐騙。哩程轉讓請先確認各航空公司的會員條款，並優先選擇本人實體面交。</p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-slate-800">
+              網站的兌換數字多久更新？跟官網不一樣怎麼辦？
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none">＋</span>
+            </summary>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">本站資料最近一次依各航空官網於 2026 年 12 月查核。航空公司可能隨時調整，實際所需哩程一律以官網開票當下為準；如果發現數字有差異，歡迎透過頁尾「聯絡站長／回報資料」告訴我們。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <footer class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 text-xs text-slate-500 space-y-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pb-2">
+        <button type="button" id="openPrivacyBtn" class="font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-2">隱私權與帳號安全說明</button>
+        <a id="contactOwnerLink" href="#" target="_blank" rel="noopener" class="hidden font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-2">聯絡站長／回報資料更新</a>
+      </div>
       <p class="leading-relaxed">
         ※ 說明：本工具哩程門檻係依據長榮航空無限萬哩遊（Infinity MileageLands）、中華航空華夏哩程酬賓計畫（Dynasty Flyer，含 2026/9 新制三級動態表）與星宇航空 COSMILE 2026 年官方標準兌換表整理。
       </p>
@@ -982,6 +1121,41 @@
         ※ 媒合板免責聲明：本平台僅提供資訊交流布告欄，不介入雙方私下議價、受讓人名單登錄或款項交付，亦不收取任何手續費。請用戶遵守各航空公司會員條款並自行評估交易風險，務必優先選擇實體面交以保障自身權益。
       </p>
     </footer>
+  </div>
+
+  <!-- ==================== 彈出視窗：隱私權與帳號安全說明 ==================== -->
+  <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg my-8 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="privacyModalTitle" class="text-base font-bold text-slate-900">隱私權與帳號安全說明</h3>
+        <button type="button" data-close-privacy aria-label="關閉視窗" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="px-6 py-5 space-y-4 text-sm text-slate-600 leading-relaxed">
+        <div>
+          <h4 class="font-semibold text-slate-800">Google 登入會取得什麼？</h4>
+          <p>只透過 Google 官方登入取得你的顯示名稱、Email 與帳號識別碼，用來確認刊登者為真人。本網站<b>永遠不會</b>看到或要求你的 Google 密碼，也不會寄送廣告信。</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-800">哪些資料會被其他人看到？</h4>
+          <p>你在媒合板刊登時，貼文內容與你的 Google 顯示名稱會公開顯示；你填寫的聯絡方式只有在其他會員登入並完成防詐確認後才會顯示。Email 不會公開。</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-800">資料存放與刪除</h4>
+          <p>貼文存放於 Google Firebase 雲端資料庫，你可以隨時編輯或刪除自己的貼文，刪除後即從資料庫移除。試算器的輸入內容只在你的瀏覽器中計算，不會上傳。</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-800">流量統計</h4>
+          <p>本站使用 Google Analytics 統計匿名瀏覽人次，用來改善網站，不會用來識別個人。</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-800">交易安全</h4>
+          <p>本站不經手任何金流、不代收代付。任何自稱本站官方要求匯款、代管哩程的人都是詐騙，請立即檢舉。</p>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/70 text-right">
+        <button type="button" data-close-privacy class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800">我知道了</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== 彈出視窗 1：刊登轉讓 / 徵求表單 ==================== -->
@@ -1357,6 +1531,7 @@
     const ADMIN_EMAIL = 'michaelliu19980106@gmail.com'; // 須與 Firestore 安全規則 isAdmin() 相同
     const STALE_DAYS = 30; // 超過幾天未更新視為可能已過期
     const MAX_OPEN_POSTS = 3; // 一般會員同時進行中的貼文上限
+    const CONTACT_URL = ''; // 聯絡站長連結（Google 表單、Threads、IG 或 mailto:），留空則不顯示按鈕
     const firebaseApp = initializeApp(firebaseConfig);
     const auth = getAuth(firebaseApp);
     const db = getFirestore(firebaseApp);
@@ -4571,6 +4746,18 @@
 
       renderTierOverview();
       renderTierAll();
+
+      // 隱私權說明與聯絡站長
+      const privacyModalEl = document.getElementById('privacyModal');
+      document.getElementById('openPrivacyBtn').addEventListener('click', () => privacyModalEl.classList.remove('hidden'));
+      privacyModalEl.addEventListener('click', (e) => {
+        if (e.target === privacyModalEl || e.target.closest('[data-close-privacy]')) privacyModalEl.classList.add('hidden');
+      });
+      const contactOwnerLinkEl = document.getElementById('contactOwnerLink');
+      if (CONTACT_URL) {
+        contactOwnerLinkEl.href = CONTACT_URL;
+        contactOwnerLinkEl.classList.remove('hidden');
+      }
 
       // ============================================================
       // 7. 初始載入
