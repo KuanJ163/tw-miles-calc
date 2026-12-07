@@ -570,6 +570,7 @@
             <p id="earnedMilesHint" class="text-[11px] text-slate-400">
               依「日本／韓國」來回標準飛行距離約 2,700 哩 × 100% 估算（現金票升等仍可累積原購艙等哩程）
             </p>
+            <div id="upgradeInlineResult"></div>
           </div>
 
           <!-- 欄位 E：「還要刷多少錢？」信用卡累積試算 -->
@@ -2786,8 +2787,67 @@
         `;
       }
 
+      // 升等試算：直接在輸入欄位下方顯示三家結果
+      function renderUpgradeInline() {
+        const box = document.getElementById('upgradeInlineResult');
+        if (!box) return;
+        const upCash = Number(state.upgradeCashPrice);
+        if (state.upgradeCashPrice === '' || !(upCash > 0)) {
+          box.innerHTML = '';
+          return;
+        }
+        const region = getCurrentRegion();
+        const multiplier = getTripMultiplier();
+        const earned = getEarnedMiles();
+        const pathLabel = UPGRADE_PATH_LABELS[state.upgradePath];
+        const rows = AIRLINES.map((airline) => {
+          if (isRegionUnserved(region, airline.id)) {
+            return { airline, text: '此區無自營航班', muted: true };
+          }
+          const req = getUpgradeMiles(region, airline.id, state.upgradePath, multiplier);
+          if (req === null) return { airline, text: '此航線未提供這種升等', muted: true };
+          if (req === 'fare_ineligible') return { airline, text: '此票價艙等不適用哩程升等', muted: true };
+          const net = Math.max(0, req - earned);
+          const bp = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+          if (bp !== null) {
+            const cost = Math.max(0, upCash + Math.round(req * bp) - Math.round(earned * bp));
+            return { airline, text: `需 ${formatNumber(req)} 哩（淨 ${formatNumber(net)} 哩）`, cost };
+          }
+          return { airline, text: `需 ${formatNumber(req)} 哩（扣回饋後淨 ${formatNumber(net)} 哩）`, combo: `NT$ ${formatNumber(upCash)} ＋ ${formatNumber(net)} 哩` };
+        });
+        const costs = rows.filter((r) => typeof r.cost === 'number').map((r) => r.cost);
+        const minCost = costs.length ? Math.min(...costs) : null;
+        box.innerHTML = `
+          <div class="mt-3 p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-indigo-900">升等試算結果・${pathLabel}</span>
+              <button type="button" id="scrollToCardsBtn" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline underline-offset-2">看三家詳細比較 ↓</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${rows
+                .map(
+                  (r) => `
+                    <div class="p-2.5 rounded-lg bg-white/90 border ${r.cost !== undefined && r.cost === minCost ? 'border-emerald-300' : 'border-indigo-100'} text-xs space-y-0.5">
+                      <div class="font-semibold" style="color:${r.airline.accentHex || '#1e293b'}">${r.airline.name}${r.cost !== undefined && r.cost === minCost && costs.length > 1 ? ' <span class="text-emerald-700">・最省</span>' : ''}</div>
+                      <div class="${r.muted ? 'text-slate-400' : 'text-slate-700'}">${r.text}</div>
+                      ${r.cost !== undefined ? `<div class="font-bold tabular-nums text-indigo-900">淨成本 NT$ ${formatNumber(r.cost)}</div>` : ''}
+                      ${r.combo ? `<div class="font-semibold tabular-nums text-indigo-900">${r.combo}</div>` : ''}
+                    </div>
+                  `
+                )
+                .join('')}
+            </div>
+            ${costs.length === 0 && rows.some((r) => r.combo) ? '<p class="text-[11px] text-indigo-700/80">填入上方「購買哩程單價」即可換算成台幣淨成本。</p>' : ''}
+          </div>
+        `;
+        document.getElementById('scrollToCardsBtn')?.addEventListener('click', () => {
+          document.getElementById('comparisonHeading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
       // 🏆 最划算方案一鍵總結
       function renderBestSummary() {
+        renderUpgradeInline();
         const box = document.getElementById('bestSummaryBox');
         if (!box) return;
         const region = getCurrentRegion();
