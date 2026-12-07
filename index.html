@@ -180,13 +180,20 @@
         <!-- 中央與右側：主功能分頁切換 ＋ Google 帳號登入狀態 -->
         <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
           <!-- 主功能切換膠囊 -->
-          <nav class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80 w-full sm:w-auto" aria-label="主功能切換">
+          <nav class="grid grid-cols-3 p-1 bg-slate-100 rounded-xl border border-slate-200/80 w-full sm:w-auto" aria-label="主功能切換">
             <button
               type="button"
               data-main-tab="calculator"
               class="main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all flex items-center justify-center gap-1.5"
             >
               <span>哩程兌換試算</span>
+            </button>
+            <button
+              type="button"
+              data-main-tab="tier"
+              class="main-tab-btn py-2 px-3.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>會員卡籍升等</span>
             </button>
             <button
               type="button"
@@ -835,6 +842,104 @@
           <!-- 由 JS 動態渲染雲端媒合卡片 -->
         </section>
       </div>
+
+      <!-- ==================== 分頁三：會員卡籍升等試算 ==================== -->
+      <div id="tierView" class="hidden space-y-8">
+        <!-- 區塊 A：選擇航空、目前卡籍與已累積進度 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="space-y-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">
+              晉升＆續卡門檻・依各航空官網 2026/12 查核
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">會員卡籍升等試算</h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              選擇航空與目前卡籍，填入已累積的哩程／航段（或華航積分），立即算出離下一張卡還差多少、還要飛幾趟。
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-slate-800">1. 選擇航空公司</label>
+            <div id="tierAirlinePills" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="航空公司"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+            <div class="space-y-2.5">
+              <label for="tierCurrentSelect" class="block text-sm font-semibold text-slate-800">2. 目前卡籍</label>
+              <select id="tierCurrentSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400 transition-all"></select>
+            </div>
+            <div class="space-y-2.5">
+              <label class="block text-sm font-semibold text-slate-800">3. 試算目標</label>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="試算目標">
+                <button type="button" data-tier-mode="promote" class="tier-mode-btn py-2 rounded-lg text-sm font-medium transition-all">晉升下一級</button>
+                <button type="button" data-tier-mode="renew" class="tier-mode-btn py-2 rounded-lg text-sm font-medium transition-all">續卡（保級）</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <label class="block text-sm font-semibold text-slate-800">4. 已累積的進度</label>
+              <span id="tierWindowHint" class="text-xs text-slate-500"></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-1.5">
+                <label for="tierInputA" id="tierInputALabel" class="text-xs font-medium text-slate-600"></label>
+                <input id="tierInputA" type="number" inputmode="numeric" min="0" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400 transition-all" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="tierInputB" id="tierInputBLabel" class="text-xs font-medium text-slate-600"></label>
+                <input id="tierInputB" type="number" inputmode="decimal" min="0" step="0.25" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400 transition-all" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 B：進度結果 -->
+        <section id="tierProgressCard" class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8"></section>
+
+        <!-- 區塊 C：還要飛幾趟？ -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="space-y-1">
+            <h3 class="text-base font-bold text-slate-900">「還要飛幾趟？」飛行模擬</h3>
+            <p class="text-xs text-slate-500">選一條常飛航線與購票艙等，算出每趟來回可拿到多少，以及最快要再飛幾趟才達標。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-1.5">
+              <label for="tierRouteSelect" class="text-xs font-medium text-slate-600">常飛航線（台灣出發來回）</label>
+              <select id="tierRouteSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400 transition-all"></select>
+            </div>
+            <div class="space-y-1.5" id="tierFareWrapper">
+              <label for="tierFareSelect" id="tierFareLabel" class="text-xs font-medium text-slate-600">購票艙等／票價</label>
+              <select id="tierFareSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400 transition-all"></select>
+            </div>
+          </div>
+          <div id="tierSimResult"></div>
+        </section>
+
+        <!-- 區塊 D：三家門檻總覽 -->
+        <section class="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <div class="px-6 sm:px-8 py-5 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">三家航空晉升／續卡門檻總覽</h3>
+            <p class="text-xs text-slate-500 mt-0.5">「或」代表任一條件達成即可；華航積分需至少一半來自華航／華信自營航班。</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] text-sm">
+              <thead class="bg-slate-50 text-xs text-slate-500">
+                <tr>
+                  <th class="text-left font-semibold px-6 py-3">航空／卡籍</th>
+                  <th class="text-left font-semibold px-4 py-3">晉升門檻（連續 12 個月）</th>
+                  <th class="text-left font-semibold px-4 py-3">續卡門檻</th>
+                </tr>
+              </thead>
+              <tbody id="tierOverviewBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-6 sm:px-8 py-4 border-t border-slate-100 text-[11px] text-slate-400 leading-relaxed space-y-1">
+            <p>資料來源：長榮航空「晉升與續卡標準」、中華航空「晉升與續卡」、星宇航空 COSMILE 會員方案手冊。實際以各航空官網最新公告為準。</p>
+            <p>本試算以各區代表航點的大圓距離估算卡籍哩程，實際累積以航空公司入帳為準。</p>
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- 頁尾免責說明 -->
@@ -1442,7 +1547,7 @@
       // 2. 應用程式狀態（預設：日本／韓國、商務艙、來回、華航充足）
       // ============================================================
       const state = {
-        activeTab: 'calculator', // 'calculator' | 'board'
+        activeTab: 'calculator', // 'calculator' | 'board' | 'tier'
         regionId: 'jpkr',
         cabin: 'biz',
         trip: 'roundtrip', // 'roundtrip' | 'oneway'
@@ -1951,8 +2056,8 @@
           }
 
           const tab = params.get('tab');
-          if (tab === 'board') {
-            state.activeTab = 'board';
+          if (tab === 'board' || tab === 'tier') {
+            state.activeTab = tab;
           }
         } catch (err) {
           // 忽略異常網址參數，維持預設狀態
@@ -1967,9 +2072,11 @@
        * 切換主分頁（哩程兌換試算 vs 哩程安全媒合板）
        */
       function switchMainTab(nextTab, presetAirline) {
-        state.activeTab = nextTab === 'board' ? 'board' : 'calculator';
+        state.activeTab = ['board', 'tier'].includes(nextTab) ? nextTab : 'calculator';
         calculatorViewEl.classList.toggle('hidden', state.activeTab !== 'calculator');
         boardViewEl.classList.toggle('hidden', state.activeTab !== 'board');
+        document.getElementById('tierView').classList.toggle('hidden', state.activeTab !== 'tier');
+        if (state.activeTab === 'tier') window.scrollTo({ top: 0, behavior: 'smooth' });
 
         mainTabBtns.forEach((btn) => {
           const isActive = btn.dataset.mainTab === state.activeTab;
@@ -3631,6 +3738,463 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+
+      // ============================================================
+      // 8. 會員卡籍升等試算（資料依各航空官網 2026/12 查核）
+      // ============================================================
+      const TIER_PROGRAMS = {
+        eva: {
+          name: '長榮航空',
+          program: '無限萬哩遊',
+          accentHex: '#006633',
+          kind: 'miles',
+          tiers: ['綠卡', '銀卡', '金卡', '鑽石卡'],
+          // promote[i] = 從 tiers[i-1] 晉升到 tiers[i] 的門檻
+          promote: [
+            null,
+            { miles: 30000, segs: 26, minFlights: 4 },
+            { miles: 50000, segs: 50 },
+            { miles: 120000, segs: 100 },
+          ],
+          renew: [null, { miles: 40000, segs: 42 }, { miles: 80000, segs: 80 }, { miles: 200000, segs: 140 }],
+          promoteWindow: '現會籍效期連續 12 個月內',
+          renewWindow: '現會籍效期（2 年）內',
+          segNote: '航段數只計長榮／立榮飛航的國際線，依票價艙等加權（0.5～2 段）。',
+          routes: ['hkmo', 'jpkr', 'sea', 'oceania', 'uswest', 'useast', 'europe'],
+          fares: [
+            { label: '商務艙 尊寵 C（175%・2 段）', ratio: 1.75, seg: 2 },
+            { label: '商務艙 經典 J（150%・1.75 段）', ratio: 1.5, seg: 1.75 },
+            { label: '商務艙 基本 D（125%・1.5 段）', ratio: 1.25, seg: 1.5 },
+            { label: '豪華經濟艙 尊寵 K（125%・1.25 段）', ratio: 1.25, seg: 1.25 },
+            { label: '豪華經濟艙 經典 L/T（115%・1.25 段）', ratio: 1.15, seg: 1.25 },
+            { label: '豪華經濟艙 基本 P（100%・1 段）', ratio: 1, seg: 1 },
+            { label: '經濟艙 尊寵 Y/B（100%・1 段）', ratio: 1, seg: 1 },
+            { label: '經濟艙 經典 M/H/Q（75%・0.75 段）', ratio: 0.75, seg: 0.75 },
+            { label: '經濟艙 基本 S/W/V（50%・0.5 段）', ratio: 0.5, seg: 0.5 },
+          ],
+          defaultFare: 7,
+        },
+        cal: {
+          name: '中華航空',
+          program: '華夏哩程酬賓（會籍積分制）',
+          accentHex: '#1B365D',
+          kind: 'points',
+          tiers: ['華夏卡', '金卡', '翡翠卡', '晶鑽卡'],
+          promote: [null, { points: 360, own: 180 }, { points: 720, own: 360 }, { points: 1400, own: 700 }],
+          renew: [null, { points: 580, own: 290 }, { points: 1150, own: 575 }, { points: 2240, own: 1120 }],
+          promoteWindow: '當期會籍滾動式連續 12 個月內',
+          renewWindow: '連續 2 年內',
+          segNote: '總積分中至少一半須來自華航／華信自營航班。',
+          routes: ['hkmo', 'jpkr', 'sea', 'oceania', 'uswest', 'useast', 'europe'],
+        },
+        jx: {
+          name: '星宇航空',
+          program: 'COSMILE',
+          accentHex: '#8C6D46',
+          kind: 'miles',
+          tiers: ['TRAVELER', 'ADVENTURER', 'EXPLORER', 'INSIGHTER'],
+          promote: [null, { miles: 30000, segs: 25 }, { miles: 50000, segs: 50 }, { miles: 120000, segs: 100 }],
+          renew: [null, { miles: 40000, segs: 40 }, { miles: 80000, segs: 80 }, { miles: 200000, segs: 140 }],
+          promoteWindow: '連續 12 個月內',
+          renewWindow: '卡級到期日前 24 個月內',
+          segNote: '有效航段僅計星宇班號且由星宇實際營運的航班，每段計 1 段；「限量」票價不計。',
+          routes: ['hkmo', 'jpkr', 'sea', 'uswest', 'europe'],
+          fares: [
+            { label: '商務艙 全額 J（175%）', ratio: 1.75, seg: 1 },
+            { label: '商務艙 基本 C（150%）', ratio: 1.5, seg: 1 },
+            { label: '商務艙 超值 D（130%）', ratio: 1.3, seg: 1 },
+            { label: '其他票價 125%（依官網票價產品）', ratio: 1.25, seg: 1 },
+            { label: '其他票價 115%（依官網票價產品）', ratio: 1.15, seg: 1 },
+            { label: '其他票價 100%（依官網票價產品）', ratio: 1, seg: 1 },
+            { label: '其他票價 80%（依官網票價產品）', ratio: 0.8, seg: 1 },
+            { label: '其他票價 60%（依官網票價產品）', ratio: 0.6, seg: 1 },
+            { label: '經濟艙 限量（0%，不計航段）', ratio: 0, seg: 0 },
+          ],
+          defaultFare: 5,
+        },
+      };
+
+      const CAL_POINT_PRESETS = [
+        { label: '台北－東京成田 經濟艙 M 艙（官方範例 24 分）', value: 24 },
+        { label: '台北－法蘭克福 商務艙 C 艙（官方範例 125 分）', value: 125 },
+        { label: '團體票 G 艙（官方範例 10 分）', value: 10 },
+        { label: '自行輸入（請用華航官網積分試算器查詢）', value: 'custom' },
+      ];
+
+      const tierState = {
+        airline: 'eva',
+        current: 0,
+        mode: 'promote',
+        inputA: '',
+        inputB: '',
+        routeId: 'jpkr',
+        fareIdx: { eva: 7, jx: 5 },
+        calPreset: 0,
+        calCustom: '',
+      };
+
+      const tierViewEl = document.getElementById('tierView');
+      const tierAirlinePillsEl = document.getElementById('tierAirlinePills');
+      const tierCurrentSelectEl = document.getElementById('tierCurrentSelect');
+      const tierModeBtns = document.querySelectorAll('.tier-mode-btn');
+      const tierWindowHintEl = document.getElementById('tierWindowHint');
+      const tierInputAEl = document.getElementById('tierInputA');
+      const tierInputBEl = document.getElementById('tierInputB');
+      const tierInputALabelEl = document.getElementById('tierInputALabel');
+      const tierInputBLabelEl = document.getElementById('tierInputBLabel');
+      const tierProgressCardEl = document.getElementById('tierProgressCard');
+      const tierRouteSelectEl = document.getElementById('tierRouteSelect');
+      const tierFareSelectEl = document.getElementById('tierFareSelect');
+      const tierFareLabelEl = document.getElementById('tierFareLabel');
+      const tierSimResultEl = document.getElementById('tierSimResult');
+      const tierOverviewBodyEl = document.getElementById('tierOverviewBody');
+
+      function tierNum(v) {
+        const n = Number(v);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      }
+
+      function getTierTarget() {
+        const prog = TIER_PROGRAMS[tierState.airline];
+        if (tierState.mode === 'renew') {
+          return { tierIdx: tierState.current, req: prog.renew[tierState.current] };
+        }
+        return { tierIdx: tierState.current + 1, req: prog.promote[tierState.current + 1] };
+      }
+
+      function normalizeTierState() {
+        const prog = TIER_PROGRAMS[tierState.airline];
+        const top = prog.tiers.length - 1;
+        if (tierState.current === 0) tierState.mode = 'promote';
+        if (tierState.current === top) tierState.mode = 'renew';
+        if (!prog.routes.includes(tierState.routeId)) tierState.routeId = prog.routes[0];
+      }
+
+      function buildProgressBar(label, have, need, color, unit) {
+        const pct = need > 0 ? Math.min(100, (have / need) * 100) : 0;
+        const gap = Math.max(0, need - have);
+        const done = gap <= 0;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-baseline justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-700">${label}</span>
+              <span class="tabular-nums text-slate-500">${formatNumber(have)} / ${formatNumber(need)} ${unit}</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${pct.toFixed(1)}%;background:${color}"></div>
+            </div>
+            <div class="text-[11px] ${done ? 'text-emerald-700 font-semibold' : 'text-slate-500'}">
+              ${done ? '✓ 已達標' : `還差 ${formatNumber(Math.ceil(gap * 100) / 100)} ${unit}（${pct.toFixed(0)}%）`}
+            </div>
+          </div>
+        `;
+      }
+
+      // 計算各達標路線的剩餘缺口
+      function getTierGaps() {
+        const prog = TIER_PROGRAMS[tierState.airline];
+        const { req } = getTierTarget();
+        const a = tierNum(tierState.inputA);
+        const b = tierNum(tierState.inputB);
+        if (prog.kind === 'points') {
+          return {
+            kind: 'points',
+            totalGap: Math.max(0, req.points - a),
+            ownGap: Math.max(0, req.own - b),
+            ownOverTotal: b > a,
+          };
+        }
+        const needFlights = tierState.mode === 'promote' && req.minFlights ? Math.max(0, req.minFlights - b) : 0;
+        return {
+          kind: 'miles',
+          milesGap: Math.max(0, req.miles - a),
+          segGap: Math.max(0, req.segs - b),
+          flightGap: needFlights,
+        };
+      }
+
+      function renderTierControls() {
+        normalizeTierState();
+        const prog = TIER_PROGRAMS[tierState.airline];
+
+        tierAirlinePillsEl.innerHTML = Object.entries(TIER_PROGRAMS)
+          .map(([id, p]) => {
+            const active = id === tierState.airline;
+            return `<button type="button" data-tier-airline="${id}" class="py-2 rounded-lg text-sm transition-all ${
+              active ? 'bg-white shadow-sm font-semibold text-slate-900' : 'font-medium text-slate-600 hover:text-slate-900'
+            }" style="${active ? `color:${p.accentHex}` : ''}">${p.name}</button>`;
+          })
+          .join('');
+
+        tierCurrentSelectEl.innerHTML = prog.tiers
+          .map((t, i) => `<option value="${i}" ${i === tierState.current ? 'selected' : ''}>${t}</option>`)
+          .join('');
+
+        const top = prog.tiers.length - 1;
+        tierModeBtns.forEach((btn) => {
+          const mode = btn.dataset.tierMode;
+          const disabled = (mode === 'renew' && tierState.current === 0) || (mode === 'promote' && tierState.current === top);
+          const active = mode === tierState.mode;
+          btn.disabled = disabled;
+          btn.className = `tier-mode-btn py-2 rounded-lg text-sm transition-all ${
+            active ? 'bg-white shadow-sm font-semibold text-slate-900' : disabled ? 'text-slate-300 cursor-not-allowed font-medium' : 'font-medium text-slate-600 hover:text-slate-900'
+          }`;
+          if (mode === 'renew') btn.title = tierState.current === 0 ? `${prog.tiers[0]}永久有效，不需續卡` : '';
+          if (mode === 'promote') btn.title = tierState.current === top ? '已是最高卡籍' : '';
+        });
+
+        tierWindowHintEl.textContent = `計算區間：${tierState.mode === 'promote' ? prog.promoteWindow : prog.renewWindow}`;
+
+        if (prog.kind === 'points') {
+          tierInputALabelEl.textContent = '已累積會籍積分（總分）';
+          tierInputBLabelEl.textContent = '其中來自華航／華信自營航班的積分';
+          tierInputBEl.step = '1';
+        } else {
+          tierInputALabelEl.textContent = tierState.airline === 'eva' ? '已累積卡籍哩程' : '已累積卡級哩程';
+          tierInputBLabelEl.textContent = tierState.airline === 'eva' ? '已累積航段數（長榮／立榮國際線，含加權）' : '已累積有效航段數';
+          tierInputBEl.step = tierState.airline === 'eva' ? '0.25' : '1';
+        }
+        tierInputAEl.value = tierState.inputA;
+        tierInputBEl.value = tierState.inputB;
+
+        // 航線
+        tierRouteSelectEl.innerHTML = REGIONS.filter((r) => prog.routes.includes(r.id))
+          .map((r) => `<option value="${r.id}" ${r.id === tierState.routeId ? 'selected' : ''}>${r.name}（${r.cities}）</option>`)
+          .join('');
+
+        // 票價
+        if (prog.kind === 'points') {
+          tierFareLabelEl.textContent = '每單程可得會籍積分';
+          tierFareSelectEl.innerHTML = CAL_POINT_PRESETS.map(
+            (p, i) => `<option value="${i}" ${i === tierState.calPreset ? 'selected' : ''}>${p.label}</option>`
+          ).join('');
+        } else {
+          tierFareLabelEl.textContent = '購票艙等／票價（累積比例）';
+          const idx = tierState.fareIdx[tierState.airline];
+          tierFareSelectEl.innerHTML = prog.fares
+            .map((f, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${f.label}</option>`)
+            .join('');
+        }
+      }
+
+      function renderTierProgress() {
+        const prog = TIER_PROGRAMS[tierState.airline];
+        const { tierIdx, req } = getTierTarget();
+        const targetName = prog.tiers[tierIdx];
+        const a = tierNum(tierState.inputA);
+        const b = tierNum(tierState.inputB);
+        const color = prog.accentHex;
+        const title =
+          tierState.mode === 'promote'
+            ? `${prog.tiers[tierState.current]} → ${targetName}`
+            : `${targetName} 續卡`;
+
+        let bars = '';
+        let verdict = '';
+        let footnote = '';
+
+        if (prog.kind === 'points') {
+          const g = getTierGaps();
+          bars =
+            buildProgressBar('總會籍積分', a, req.points, color, '分') +
+            buildProgressBar('華航／華信自營航班積分', Math.min(b, a || b), req.own, '#64748b', '分');
+          const ok = g.totalGap <= 0 && g.ownGap <= 0;
+          verdict = ok
+            ? `<span class="text-emerald-700">兩項條件都已達成，${tierState.mode === 'promote' ? `達標即時晉升${targetName}` : '可順利續卡'}！</span>`
+            : `還差總積分 <b>${formatNumber(g.totalGap)}</b> 分${g.ownGap > 0 ? `，且自營航班積分還差 <b>${formatNumber(g.ownGap)}</b> 分` : ''}。`;
+          if (g.ownOverTotal) footnote = '⚠ 自營航班積分不會超過總積分，請確認輸入。';
+        } else {
+          const g = getTierGaps();
+          const segUnit = '段';
+          bars =
+            buildProgressBar(tierState.airline === 'eva' ? '卡籍哩程' : '卡級哩程', a, req.miles, color, '哩') +
+            `<div class="flex items-center gap-3 text-[11px] font-semibold text-slate-400"><span class="flex-1 h-px bg-slate-100"></span>或<span class="flex-1 h-px bg-slate-100"></span></div>` +
+            buildProgressBar('航段數', b, req.segs, '#64748b', segUnit);
+          const milesOk = g.milesGap <= 0 && g.flightGap <= 0;
+          const segOk = g.segGap <= 0;
+          if (milesOk || segOk) {
+            verdict = `<span class="text-emerald-700">已符合${milesOk ? '哩程' : '航段'}條件，${tierState.mode === 'promote' ? `可晉升${targetName}` : '可順利續卡'}！</span>`;
+          } else {
+            verdict = `哩程軌還差 <b>${formatNumber(g.milesGap)}</b> 哩，或航段軌還差 <b>${formatNumber(Math.ceil(g.segGap * 100) / 100)}</b> 段，任一達成即可。`;
+          }
+          if (req.minFlights && tierState.mode === 'promote') {
+            footnote = `長榮晉升銀卡的哩程軌，另需搭乘長榮／立榮國際線至少 ${req.minFlights} 段（以上方航段數欄位判斷${g.flightGap > 0 ? `，目前還差 ${formatNumber(g.flightGap)} 段` : '，已符合'}）。`;
+          }
+        }
+
+        tierProgressCardEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+            <div>
+              <div class="text-xs font-semibold" style="color:${color}">${prog.name}・${prog.program}</div>
+              <div class="text-xl font-bold text-slate-900 mt-0.5">${title}</div>
+            </div>
+            <div class="text-xs text-slate-500">${tierState.mode === 'promote' ? prog.promoteWindow : prog.renewWindow}</div>
+          </div>
+          <div class="space-y-4">${bars}</div>
+          <div class="mt-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700">${verdict}</div>
+          ${footnote ? `<p class="mt-2 text-[11px] text-amber-700">${footnote}</p>` : ''}
+          <p class="mt-2 text-[11px] text-slate-400">${prog.segNote}</p>
+        `;
+      }
+
+      function renderTierSim() {
+        const prog = TIER_PROGRAMS[tierState.airline];
+        const region = REGIONS.find((r) => r.id === tierState.routeId) || REGIONS[0];
+        const g = getTierGaps();
+        const color = prog.accentHex;
+
+        const card = (label, perTrip, unit, trips) => `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1">
+            <div class="text-xs font-semibold text-slate-500">${label}</div>
+            <div class="text-sm text-slate-600">每趟來回 <b class="tabular-nums text-slate-900">+${formatNumber(perTrip)}</b> ${unit}</div>
+            <div class="text-sm text-slate-600">${
+              trips === null ? '<span class="text-slate-400">此票價不計入，無法以此方式達標</span>'
+              : trips === 0 ? '<span class="text-emerald-700 font-semibold">已達標</span>'
+              : `還要飛 <b class="text-lg tabular-nums" style="color:${color}">${formatNumber(trips)}</b> 趟來回`
+            }</div>
+          </div>
+        `;
+
+        let html = '';
+        if (prog.kind === 'points') {
+          const preset = CAL_POINT_PRESETS[tierState.calPreset];
+          let perOneWay = preset.value === 'custom' ? tierNum(tierState.calCustom) : preset.value;
+          const perTrip = perOneWay * 2;
+          const gap = Math.max(g.totalGap, g.ownGap);
+          const trips = gap <= 0 ? 0 : perTrip > 0 ? Math.ceil(gap / perTrip) : null;
+          html = `
+            ${preset.value === 'custom' ? `
+              <div class="mb-4 space-y-1.5">
+                <label for="tierCalCustomInput" class="text-xs font-medium text-slate-600">每單程可得積分</label>
+                <input id="tierCalCustomInput" type="number" min="0" value="${escapeHtml(String(tierState.calCustom))}" placeholder="例如：24" class="w-full md:w-1/2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-400" />
+              </div>` : ''}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${card('搭華航自營航班（同時計入總積分與自營積分）', perTrip, '分', trips)}
+            </div>
+            <p class="mt-3 text-[11px] text-slate-400 leading-relaxed">
+              華航會籍積分依航段與訂位艙等計算，官方未公布完整對照表；以上預設值為華航公布的範例，其他航線請到
+              <a href="https://www.china-airlines.com/tw/zh/member/miles/earning/flight" target="_blank" rel="noopener" class="underline hover:text-slate-600">華航官網積分試算器</a>
+              查詢後選「自行輸入」。航線欄位僅供參考，不影響華航積分計算。
+            </p>
+          `;
+        } else {
+          const fare = prog.fares[tierState.fareIdx[tierState.airline]];
+          const milesPerTrip = Math.round(region.rtDistance * fare.ratio);
+          const segsPerTrip = fare.seg * 2;
+          let milesTrips = g.milesGap <= 0 ? 0 : milesPerTrip > 0 ? Math.ceil(g.milesGap / milesPerTrip) : null;
+          if (milesTrips !== null && g.flightGap > 0) milesTrips = Math.max(milesTrips, Math.ceil(g.flightGap / 2));
+          const segTrips = g.segGap <= 0 ? 0 : segsPerTrip > 0 ? Math.ceil(g.segGap / segsPerTrip) : null;
+          const options = [milesTrips, segTrips].filter((x) => x !== null);
+          const best = options.length ? Math.min(...options) : null;
+          let bestText = '';
+          if (best === 0) {
+            bestText = '<span class="text-emerald-700">你已經達標了！</span>';
+          } else if (best !== null) {
+            const via = milesTrips === best && segTrips === best ? '哩程軌與航段軌都' : milesTrips === best ? '走「哩程軌」' : '走「航段軌」';
+            bestText = `以這條航線與票價，${via}最快，再飛 <b style="color:${color}">${formatNumber(best)}</b> 趟來回即可達標。`;
+          } else {
+            bestText = '<span class="text-amber-700">此票價不累積卡籍哩程與航段，請改選其他票價。</span>';
+          }
+          html = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${card('哩程軌', milesPerTrip, '哩', milesTrips)}
+              ${card('航段軌', segsPerTrip, '段', segTrips)}
+            </div>
+            <div class="mt-4 p-3.5 rounded-xl border text-sm text-slate-700" style="border-color:${color}33;background:${color}0d">🏁 ${bestText}</div>
+            <p class="mt-3 text-[11px] text-slate-400">每趟${tierState.airline === 'eva' ? '卡籍' : '卡級'}哩程以「${region.name}」來回約 ${formatNumber(region.rtDistance)} 哩 × 累積比例估算，未計入會員加贈的獎勵哩程（加贈哩程不計入晉升）。</p>
+          `;
+        }
+        tierSimResultEl.innerHTML = html;
+      }
+
+      function renderTierOverview() {
+        const rows = [];
+        Object.values(TIER_PROGRAMS).forEach((prog) => {
+          prog.tiers.forEach((tier, i) => {
+            if (i === 0) return;
+            const p = prog.promote[i];
+            const r = prog.renew[i];
+            const fmt = (x, isPromote) => {
+              if (!x) return '—';
+              if (prog.kind === 'points') return `${formatNumber(x.points)} 分（自營 ≥ ${formatNumber(x.own)}）`;
+              let s = `${formatNumber(x.miles)} 哩 或 ${formatNumber(x.segs)} 段`;
+              if (isPromote && x.minFlights) s = `${formatNumber(x.miles)} 哩＋${x.minFlights} 段長榮航班 或 ${formatNumber(x.segs)} 段`;
+              return s;
+            };
+            rows.push(`
+              <tr>
+                <td class="px-6 py-3 whitespace-nowrap"><span class="font-semibold" style="color:${prog.accentHex}">${prog.name}</span> <span class="text-slate-700">${tier}</span></td>
+                <td class="px-4 py-3 tabular-nums text-slate-700">${fmt(p, true)}</td>
+                <td class="px-4 py-3 tabular-nums text-slate-700">${fmt(r, false)}</td>
+              </tr>
+            `);
+          });
+        });
+        tierOverviewBodyEl.innerHTML = rows.join('');
+      }
+
+      function renderTierAll() {
+        renderTierControls();
+        renderTierProgress();
+        renderTierSim();
+      }
+
+      tierAirlinePillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tier-airline]');
+        if (!btn) return;
+        tierState.airline = btn.dataset.tierAirline;
+        tierState.current = 0;
+        tierState.mode = 'promote';
+        tierState.inputA = '';
+        tierState.inputB = '';
+        renderTierAll();
+      });
+      tierCurrentSelectEl.addEventListener('change', (e) => {
+        tierState.current = Number(e.target.value) || 0;
+        renderTierAll();
+      });
+      tierModeBtns.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          tierState.mode = btn.dataset.tierMode;
+          renderTierAll();
+        })
+      );
+      tierInputAEl.addEventListener('input', (e) => {
+        tierState.inputA = e.target.value;
+        renderTierProgress();
+        renderTierSim();
+      });
+      tierInputBEl.addEventListener('input', (e) => {
+        tierState.inputB = e.target.value;
+        renderTierProgress();
+        renderTierSim();
+      });
+      tierRouteSelectEl.addEventListener('change', (e) => {
+        tierState.routeId = e.target.value;
+        renderTierSim();
+      });
+      tierFareSelectEl.addEventListener('change', (e) => {
+        const idx = Number(e.target.value) || 0;
+        if (TIER_PROGRAMS[tierState.airline].kind === 'points') tierState.calPreset = idx;
+        else tierState.fareIdx[tierState.airline] = idx;
+        renderTierSim();
+      });
+      tierSimResultEl.addEventListener('input', (e) => {
+        if (e.target.id !== 'tierCalCustomInput') return;
+        tierState.calCustom = e.target.value;
+        const pos = e.target.selectionStart;
+        renderTierSim();
+        const el = document.getElementById('tierCalCustomInput');
+        if (el) {
+          el.focus();
+          try { el.setSelectionRange(pos, pos); } catch (err) { /* number input 不支援 */ }
+        }
+      });
+
+      renderTierOverview();
+      renderTierAll();
+
       // ============================================================
       // 7. 初始載入
       // ============================================================
@@ -3640,8 +4204,8 @@
       taxInput.value = state.tax;
       renderAuthHeader();
       renderAll();
-      if (state.activeTab === 'board') {
-        switchMainTab('board');
+      if (state.activeTab !== 'calculator') {
+        switchMainTab(state.activeTab);
       }
 
       // 監聽 Google 登入狀態變化
