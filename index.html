@@ -822,6 +822,15 @@
                 />
                 <span>隱藏已結案貼文</span>
               </label>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  id="boardHideStaleCheckbox"
+                  checked
+                  class="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
+                />
+                <span>隱藏 30 天未更新的舊貼文</span>
+              </label>
               <label id="boardOnlyMineWrapper" class="hidden inline-flex items-center gap-2 text-xs font-medium text-indigo-700 cursor-pointer select-none">
                 <input
                   type="checkbox"
@@ -835,6 +844,18 @@
               正在載入最新媒合資訊...
             </div>
           </div>
+        </section>
+
+        <!-- 站長管理工具列（僅站長登入可見） -->
+        <section id="boardAdminBar" class="hidden rounded-2xl border border-violet-200 bg-violet-50/70 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-sm">
+            <span class="font-bold text-violet-900">👑 站長管理模式已啟用</span>
+            <span id="boardAdminStats" class="ml-1 text-xs text-violet-700"></span>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-violet-800 cursor-pointer select-none">
+            <input type="checkbox" id="boardAdminShowHiddenCheckbox" class="w-4 h-4 rounded border-violet-300 text-violet-600 focus:ring-violet-500" />
+            <span>顯示被檢舉隱藏的貼文</span>
+          </label>
         </section>
 
         <!-- 區塊 C：媒合資訊卡片列表 -->
@@ -1323,6 +1344,9 @@
     };
 
     const APP_ID = 'tw-miles-calc';
+    const ADMIN_EMAIL = 'michaelliu19980106@gmail.com'; // 須與 Firestore 安全規則 isAdmin() 相同
+    const STALE_DAYS = 30; // 超過幾天未更新視為可能已過期
+    const MAX_OPEN_POSTS = 3; // 一般會員同時進行中的貼文上限
     const firebaseApp = initializeApp(firebaseConfig);
     const auth = getAuth(firebaseApp);
     const db = getFirestore(firebaseApp);
@@ -1573,6 +1597,9 @@
         boardTradeFilter: 'all',
         boardSort: 'newest',
         boardHideClosed: true,
+        boardHideStale: true,
+        adminShowHidden: false,
+        editingListingId: null,
         boardOnlyMine: false,
       };
 
@@ -1630,6 +1657,11 @@
       const boardOnlyMineWrapperEl = document.getElementById('boardOnlyMineWrapper');
       const boardOnlyMineCheckbox = document.getElementById('boardOnlyMineCheckbox');
       const boardSummaryCountEl = document.getElementById('boardSummaryCount');
+      const boardHideStaleCheckbox = document.getElementById('boardHideStaleCheckbox');
+      const boardAdminBarEl = document.getElementById('boardAdminBar');
+      const boardAdminStatsEl = document.getElementById('boardAdminStats');
+      const boardAdminShowHiddenCheckbox = document.getElementById('boardAdminShowHiddenCheckbox');
+      const postModalTitleEl = document.getElementById('postModalTitle');
       const boardListingsGridEl = document.getElementById('boardListingsGrid');
 
       const postModalEl = document.getElementById('postModal');
@@ -1670,6 +1702,30 @@
       // ============================================================
       // 4. 輔助計算函式
       // ============================================================
+      function isAdminUser() {
+        return !!(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
+      }
+
+      function getListingActiveMs(item) {
+        return item.updatedAtMs || item.createdAt?.toMillis?.() || item.createdAtMs || 0;
+      }
+
+      function isListingStale(item) {
+        const ms = getListingActiveMs(item);
+        return item.status !== 'closed' && ms > 0 && Date.now() - ms > STALE_DAYS * 86400000;
+      }
+
+      function countMyOpenListings() {
+        if (!state.user) return 0;
+        return state.listings.filter(
+          (x) => x.authorUid === state.user.uid && x.status !== 'closed' && !isListingStale(x) && (x.reportCount || 0) < 3
+        ).length;
+      }
+
+      function listingDocRef(id) {
+        return doc(db, 'artifacts', APP_ID, 'public', 'data', 'listings', id);
+      }
+
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str)
@@ -2906,9 +2962,17 @@
        */
       function renderBoardListings() {
         const activeCount = state.listings.filter(
-          (item) => item.status !== 'closed' && (item.reportCount || 0) < 3
+          (item) => item.status !== 'closed' && (item.reportCount || 0) < 3 && !isListingStale(item)
         ).length;
         navBoardCountBadgeEl.textContent = String(activeCount);
+
+        const isAdmin = isAdminUser();
+        boardAdminBarEl.classList.toggle('hidden', !isAdmin);
+        if (isAdmin) {
+          const hiddenCount = state.listings.filter((x) => (x.reportCount || 0) >= 3).length;
+          const reportedCount = state.listings.filter((x) => (x.reportCount || 0) > 0).length;
+          boardAdminStatsEl.textContent = `｜被檢舉 ${reportedCount} 筆（其中 ${hiddenCount} 筆已自動隱藏）`;
+        }
 
         if (state.listingsLoading) {
           boardSummaryCountEl.textContent = '正在連線雲端資料庫...';
@@ -2934,8 +2998,10 @@
 
         // 在記憶體中進行條件篩選與排序
         let filtered = state.listings.filter((item) => {
-          if ((item.reportCount || 0) >= 3) return false;
+          const isMine = state.user && item.authorUid === state.user.uid;
+          if ((item.reportCount || 0) >= 3 && !(isAdmin && state.adminShowHidden)) return false;
           if (state.boardHideClosed && item.status === 'closed') return false;
+          if (state.boardHideStale && !isMine && isListingStale(item)) return false;
           if (state.boardTypeFilter !== 'all' && item.type !== state.boardTypeFilter) return false;
           if (state.boardAirlineFilter !== 'all' && item.airline !== state.boardAirlineFilter) return false;
           if (state.boardTradeFilter !== 'all') {
@@ -2950,8 +3016,8 @@
         });
 
         filtered.sort((a, b) => {
-          const timeA = a.createdAt?.toMillis?.() || a.createdAtMs || 0;
-          const timeB = b.createdAt?.toMillis?.() || b.createdAtMs || 0;
+          const timeA = getListingActiveMs(a);
+          const timeB = getListingActiveMs(b);
           if (state.boardSort === 'price_asc') return (a.unitPrice || 0) - (b.unitPrice || 0);
           if (state.boardSort === 'price_desc') return (b.unitPrice || 0) - (a.unitPrice || 0);
           if (state.boardSort === 'miles_desc') return (b.miles || 0) - (a.miles || 0);
@@ -2984,7 +3050,10 @@
             const tradeLabel = TRADE_METHOD_LABELS[item.tradeMethod] || '面交／轉帳';
             const splitLabel = SPLIT_LABELS[item.splitOption] || '可拆售';
             const nomineeLabel = NOMINEE_LABELS[item.nomineeStatus] || '';
-            const createdMs = item.createdAt?.toMillis?.() || item.createdAtMs || Date.now();
+            const createdMs = getListingActiveMs(item) || Date.now();
+            const isStale = isListingStale(item);
+            const reportCount = item.reportCount || 0;
+            const wasEdited = !!item.updatedAtMs;
             const alreadyReported =
               state.user && Array.isArray(item.reportedBy) && item.reportedBy.includes(state.user.uid);
 
@@ -3016,9 +3085,24 @@
                           ? 'px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold'
                           : 'text-slate-400'
                       }">
-                        ${isClosed ? '已結案' : formatRelativeTime(createdMs)}
+                        ${isClosed ? '已結案' : `${wasEdited ? '更新於 ' : ''}${formatRelativeTime(createdMs)}`}
                       </span>
                     </div>
+
+                    ${
+                      isStale
+                        ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                            ⏳ 超過 ${STALE_DAYS} 天未更新，可能已過期${isOwner ? '，若仍有效請按「編輯」更新' : ''}
+                          </div>`
+                        : ''
+                    }
+                    ${
+                      isAdmin && reportCount > 0
+                        ? `<div class="p-2.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-[11px] font-semibold">
+                            👑 被檢舉 ${reportCount} 次${reportCount >= 3 ? '（已對一般使用者隱藏）' : ''}
+                          </div>`
+                        : ''
+                    }
 
                     <!-- 異常低價紅色防詐警告條 -->
                     ${
@@ -3128,21 +3212,28 @@
                   ${
                     isOwner
                       ? `
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-3 gap-2">
+                          <button
+                            type="button"
+                            data-edit-id="${escapeHtml(item.id)}"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+                          >
+                            編輯
+                          </button>
                           <button
                             type="button"
                             data-toggle-status-id="${escapeHtml(item.id)}"
                             data-current-status="${isClosed ? 'closed' : 'open'}"
                             class="py-2 px-3 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
                           >
-                            ${isClosed ? '重新開放媒合' : '標記已結案'}
+                            ${isClosed ? '重新開放' : '標記結案'}
                           </button>
                           <button
                             type="button"
                             data-delete-id="${escapeHtml(item.id)}"
                             class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors"
                           >
-                            刪除貼文
+                            刪除
                           </button>
                         </div>
                       `
@@ -3165,6 +3256,33 @@
                           <span>查看聯絡方式（需防詐確認）</span>
                         </button>
                       `
+                  }
+                  ${
+                    isAdmin && !isOwner
+                      ? `
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                          <button
+                            type="button"
+                            data-admin-clear-id="${escapeHtml(item.id)}"
+                            ${reportCount > 0 ? '' : 'disabled'}
+                            class="py-2 px-3 rounded-xl text-xs font-semibold border ${
+                              reportCount > 0
+                                ? 'border-violet-300 bg-white text-violet-700 hover:bg-violet-50'
+                                : 'border-slate-200 bg-white text-slate-300 cursor-not-allowed'
+                            } transition-colors"
+                          >
+                            👑 清除檢舉
+                          </button>
+                          <button
+                            type="button"
+                            data-admin-delete-id="${escapeHtml(item.id)}"
+                            class="py-2 px-3 rounded-xl text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition-colors"
+                          >
+                            👑 站長刪除
+                          </button>
+                        </div>
+                      `
+                      : ''
                   }
                 </div>
               </article>
@@ -3244,6 +3362,20 @@
         state.boardOnlyMine = e.target.checked;
         renderBoardListings();
       });
+      boardHideStaleCheckbox.addEventListener('change', (e) => {
+        state.boardHideStale = e.target.checked;
+        renderBoardListings();
+      });
+      boardAdminShowHiddenCheckbox.addEventListener('change', (e) => {
+        state.adminShowHidden = e.target.checked;
+        renderBoardListings();
+      });
+
+      function setPostModalMode(editItem) {
+        state.editingListingId = editItem ? editItem.id : null;
+        postModalTitleEl.textContent = editItem ? '編輯媒合貼文' : '刊登哩程轉讓 / 徵求';
+        submitPostBtn.textContent = editItem ? '儲存變更' : '確認發布刊登';
+      }
 
       // 開啟刊登表單視窗（需先 Google 登入）
       openPostModalBtn.addEventListener('click', async () => {
@@ -3256,6 +3388,11 @@
           }
         }
         if (!state.user) return;
+        if (!isAdminUser() && countMyOpenListings() >= MAX_OPEN_POSTS) {
+          showToast(`每位會員最多同時保留 ${MAX_OPEN_POSTS} 筆進行中貼文，請先結案或刪除舊貼文`);
+          return;
+        }
+        setPostModalMode(null);
         postListingForm.reset();
         postPriceFeedbackEl.textContent = '市場常見行情約 NT$ 0.38 ～ 0.55 / 哩';
         postPriceFeedbackEl.className = 'text-[11px] text-slate-400';
@@ -3264,6 +3401,7 @@
 
       function closePostModal() {
         postModalEl.classList.add('hidden');
+        setPostModalMode(null);
       }
       closePostModalBtn.addEventListener('click', closePostModal);
       cancelPostModalBtn.addEventListener('click', closePostModal);
@@ -3310,8 +3448,41 @@
           return;
         }
 
+        const editingId = state.editingListingId;
+        if (!editingId && !isAdminUser() && countMyOpenListings() >= MAX_OPEN_POSTS) {
+          showToast(`每位會員最多同時保留 ${MAX_OPEN_POSTS} 筆進行中貼文，請先結案或刪除舊貼文`);
+          return;
+        }
+
         submitPostBtn.disabled = true;
-        submitPostBtn.textContent = '發布中...';
+        submitPostBtn.textContent = editingId ? '儲存中...' : '發布中...';
+
+        const fields = {
+          type: postTypeInput.value,
+          airline: postAirlineInput.value,
+          miles,
+          unitPrice: Number(unitPrice.toFixed(2)),
+          expiryMonth: postExpiryInput.value || '',
+          splitOption: postSplitInput.value,
+          tradeMethod: postTradeMethodInput.value,
+          nomineeStatus: postNomineeInput.value,
+          contact,
+          note: postNoteInput.value.trim(),
+        };
+
+        if (editingId) {
+          try {
+            await updateDoc(listingDocRef(editingId), { ...fields, updatedAtMs: Date.now() });
+            closePostModal();
+            showToast('貼文已更新！');
+          } catch (err) {
+            showToast('更新失敗，請確認登入狀態後再試');
+          } finally {
+            submitPostBtn.disabled = false;
+            submitPostBtn.textContent = state.editingListingId ? '儲存變更' : '確認發布刊登';
+          }
+          return;
+        }
 
         try {
           await addDoc(listingsCollectionRef, {
@@ -3344,7 +3515,7 @@
           }
         } finally {
           submitPostBtn.disabled = false;
-          submitPostBtn.textContent = '確認發布刊登';
+          submitPostBtn.textContent = state.editingListingId ? '儲存變更' : '確認發布刊登';
         }
       });
 
@@ -3380,12 +3551,72 @@
           return;
         }
 
+        // 1.5) 作者編輯貼文
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) {
+          if (!state.user) return;
+          const item = state.listings.find((x) => x.id === editBtn.dataset.editId);
+          if (!item || item.authorUid !== state.user.uid) return;
+          postListingForm.reset();
+          postTypeInput.value = item.type || 'sell';
+          postAirlineInput.value = item.airline || 'eva';
+          postMilesInput.value = item.miles || '';
+          postUnitPriceInput.value = item.unitPrice || '';
+          postExpiryInput.value = item.expiryMonth || '';
+          postSplitInput.value = item.splitOption || 'flexible';
+          postTradeMethodInput.value = item.tradeMethod || 'meetup_any';
+          postNomineeInput.value = item.nomineeStatus || 'available';
+          postContactInput.value = item.contact || '';
+          postNoteInput.value = item.note || '';
+          if (postAgreeTermsCheckbox) postAgreeTermsCheckbox.checked = true;
+          postUnitPriceInput.dispatchEvent(new Event('input'));
+          setPostModalMode(item);
+          postModalEl.classList.remove('hidden');
+          return;
+        }
+
+        // 1.6) 站長清除檢舉
+        const adminClearBtn = e.target.closest('[data-admin-clear-id]');
+        if (adminClearBtn) {
+          if (!isAdminUser()) return;
+          const id = adminClearBtn.dataset.adminClearId;
+          openConfirmActionModal('清除這則貼文的檢舉紀錄？', '確認為誤報後清除，貼文將重新對所有人顯示。', async () => {
+            try {
+              await updateDoc(listingDocRef(id), { reportCount: 0, reportedBy: [] });
+              showToast('已清除檢舉紀錄');
+            } catch (err) {
+              showToast('操作失敗，請確認 Firebase 安全規則已加入站長權限');
+            }
+          });
+          return;
+        }
+
+        // 1.7) 站長強制刪除
+        const adminDeleteBtn = e.target.closest('[data-admin-delete-id]');
+        if (adminDeleteBtn) {
+          if (!isAdminUser()) return;
+          const id = adminDeleteBtn.dataset.adminDeleteId;
+          openConfirmActionModal('以站長身分刪除這則貼文？', '將從雲端資料庫永久移除，無法復原。', async () => {
+            try {
+              await deleteDoc(listingDocRef(id));
+              showToast('已由站長刪除貼文');
+            } catch (err) {
+              showToast('刪除失敗，請確認 Firebase 安全規則已加入站長權限');
+            }
+          });
+          return;
+        }
+
         // 2) 作者切換「已結案 / 重新開放」
         const statusBtn = e.target.closest('[data-toggle-status-id]');
         if (statusBtn) {
           if (!state.user) return;
           const id = statusBtn.dataset.toggleStatusId;
           const nextStatus = statusBtn.dataset.currentStatus === 'closed' ? 'open' : 'closed';
+          if (nextStatus === 'open' && !isAdminUser() && countMyOpenListings() >= MAX_OPEN_POSTS) {
+            showToast(`每位會員最多同時保留 ${MAX_OPEN_POSTS} 筆進行中貼文`);
+            return;
+          }
           try {
             await updateDoc(doc(db, 'artifacts', APP_ID, 'public', 'data', 'listings', id), {
               status: nextStatus,
