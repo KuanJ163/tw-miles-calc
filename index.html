@@ -570,7 +570,6 @@
             <p id="earnedMilesHint" class="text-[11px] text-slate-400">
               依「日本／韓國」來回標準飛行距離約 2,700 哩 × 100% 估算（現金票升等仍可累積原購艙等哩程）
             </p>
-            <div id="upgradeInlineResult"></div>
           </div>
 
           <!-- 欄位 E：「還要刷多少錢？」信用卡累積試算 -->
@@ -2035,15 +2034,28 @@
         return 'none'; // 優惠／超值票價不適用哩程升等
       }
 
-      function getUpgradeMiles(region, airlineId, upgradePath, multiplier) {
+      // 回傳 { miles, warn }：miles 為全體所需升等哩程；warn 為票價限制提醒（仍提供估算數字）
+      function getUpgradeMilesInfo(region, airlineId, upgradePath, multiplier) {
         const pair = region.upgradeMiles?.[airlineId]?.[upgradePath];
         if (!pair) return null;
         const tier = getUpgradeFareTier();
-        if (tier === 'none') return 'fare_ineligible';
-        const perSegment = tier === 'flex' ? pair[0] : pair[1];
-        if (perSegment === null || perSegment === undefined) return 'fare_ineligible';
-        return Math.round(perSegment * 2 * multiplier);
+        let perSegment = tier === 'flex' ? pair[0] : pair[1];
+        let warn = '';
+        if (tier === 'none') {
+          warn = '此原購票艙等一般不開放哩程升等，以下以可升等的標準票價估算，購票前請改買可升等票價。';
+        }
+        if (perSegment === null || perSegment === undefined) {
+          perSegment = pair[0];
+          warn = '此航線經濟艙升商務艙只開放靈活／全額票價，以下以該票價標準估算。';
+        }
+        return { miles: Math.round(perSegment * 2 * multiplier), warn };
       }
+
+      function getUpgradeMiles(region, airlineId, upgradePath, multiplier) {
+        const info = getUpgradeMilesInfo(region, airlineId, upgradePath, multiplier);
+        return info ? info.miles : null;
+      }
+
 
       /**
        * 取得目前升等路徑對應的原購票參考現金價
@@ -2486,7 +2498,7 @@
         const baseDist = Math.round(region.rtDistance * getTripMultiplier());
         const tripText = (state.trip === 'roundtrip' ? '來回' : '單程') + (state.pax > 1 ? `・${state.pax} 人合計` : '');
         earnedMilesBadgeEl.textContent = `+${formatNumber(earnedMiles)} 哩`;
-        earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）｜升等哩程依此艙等套用：${({flex:'尊寵／靈活票價標準',std:'經典／標準票價標準',none:'此票價不適用哩程升等'})[getUpgradeFareTier()]}`;
+        earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）｜升等哩程依此艙等套用：${({flex:'尊寵／靈活票價標準',std:'經典／標準票價標準',none:'此票價一般不開放升等，以標準票價估算'})[getUpgradeFareTier()]}`;
 
         // 更新信用卡累哩試算控制項狀態
         clearOwnedMilesBtn.classList.toggle(
@@ -2661,103 +2673,63 @@
         if (!hasUpgradeCash) return '';
 
         const multiplier = getTripMultiplier();
-        const reqUpgradeMiles = getUpgradeMiles(region, airlineId, state.upgradePath, multiplier);
+        const info = getUpgradeMilesInfo(region, airlineId, state.upgradePath, multiplier);
         const pathLabel = UPGRADE_PATH_LABELS[state.upgradePath];
+        const targetCabinLabel = state.upgradePath === 'eco_to_pe' ? '豪華經濟艙' : '商務艙';
 
-        if (reqUpgradeMiles === 'fare_ineligible') {
+        if (!info) {
           return `
             <div class="mt-4 pt-3.5 border-t border-slate-100">
               <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400">
-                現金升等（${pathLabel}）：目前選擇的原購票艙等不適用哩程升等，請改選較高票價艙等。
+                現金升等（${pathLabel}）：此航線未提供這種升等。
               </div>
             </div>
           `;
         }
 
-        if (reqUpgradeMiles === null) {
-          return `
-            <div class="mt-4 pt-3.5 border-t border-slate-100">
-              <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400">
-                現金升等（${pathLabel}）：此航線未提供該路徑升等。
-              </div>
-            </div>
-          `;
-        }
-
+        const reqUpgradeMiles = info.miles;
         const earnedMiles = getEarnedMiles();
-        const netMiles = Math.max(0, reqUpgradeMiles - earnedMiles);
+        const row = (label, value, cls = 'text-slate-600', valCls = 'text-slate-800') => `
+          <div class="flex items-start justify-between gap-2 text-xs ${cls}">
+            <span>${label}</span>
+            <span class="font-semibold tabular-nums shrink-0 text-right ${valCls}">${value}</span>
+          </div>`;
 
-        let costDetailHtml = '';
+        let costHtml = '';
         if (buyPrice) {
           const upgradeMilesCost = Math.round(reqUpgradeMiles * buyPrice);
           const earnedMilesValue = Math.round(earnedMiles * buyPrice);
-          const grossTotal = upgradeCashVal + upgradeMilesCost;
-          const netTotal = Math.max(0, grossTotal - earnedMilesValue);
-
-          let vsCashHtml = '';
+          const netTotal = Math.max(0, upgradeCashVal + upgradeMilesCost - earnedMilesValue);
+          let vsHtml = '';
           if (hasValidCash) {
             const diff = cashValue - netTotal;
-            if (diff > 0) {
-              vsCashHtml = `
-                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[11px] font-semibold">
-                  計入回饋後比直接買現金票省 NT$ ${formatNumber(diff)}
-                </div>
-              `;
-            } else if (diff < 0) {
-              vsCashHtml = `
-                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-orange-50 border border-orange-200/90 text-orange-800 text-[11px] font-semibold">
-                  計入回饋後比現金票貴 NT$ ${formatNumber(Math.abs(diff))}
-                </div>
-              `;
-            }
+            vsHtml = `
+              ${row(`直接買${targetCabinLabel}現金票`, `NT$ ${formatNumber(cashValue)}`)}
+              <div class="mt-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${
+                diff >= 0 ? 'bg-emerald-50 border border-emerald-200/90 text-emerald-800' : 'bg-orange-50 border border-orange-200/90 text-orange-800'
+              }">
+                ${diff >= 0 ? `升等方案比直接買${targetCabinLabel}省 NT$ ${formatNumber(diff)}` : `升等方案比直接買${targetCabinLabel}貴 NT$ ${formatNumber(-diff)}`}
+              </div>`;
+          } else {
+            vsHtml = `<p class="text-[11px] text-indigo-700/80">在上方「目前現金票價」填入${targetCabinLabel}現金價，即可比較哪個划算。</p>`;
           }
-
-          costDetailHtml = `
-            <div class="pt-2 mt-2 border-t border-indigo-200/60 space-y-1.5">
-              <div class="flex items-start justify-between gap-2 text-xs text-slate-600">
-                <div>
-                  <div>原機票 ＋ 買升等哩程</div>
-                  <div class="text-[11px] text-slate-500 tabular-nums mt-0.5">
-                    NT$ ${formatNumber(upgradeCashVal)} ＋ NT$ ${formatNumber(upgradeMilesCost)}
-                  </div>
-                </div>
-                <span class="font-semibold tabular-nums text-slate-800 shrink-0">NT$ ${formatNumber(grossTotal)}</span>
-              </div>
-              <div class="flex items-center justify-between text-xs text-emerald-700">
-                <span>搭機回饋哩程折抵</span>
-                <span class="font-medium tabular-nums">-NT$ ${formatNumber(earnedMilesValue)}</span>
-              </div>
+          costHtml = `
+            <div class="pt-2 mt-1 border-t border-indigo-200/60 space-y-1.5">
+              ${row('① 原機票成本', `NT$ ${formatNumber(upgradeCashVal)}`)}
+              ${row(`② 升等哩程成本（${formatNumber(reqUpgradeMiles)} 哩 × ${buyPrice.toFixed(2)}）`, `+ NT$ ${formatNumber(upgradeMilesCost)}`)}
+              ${row(`③ 扣除搭機回饋（${formatNumber(earnedMiles)} 哩 × ${buyPrice.toFixed(2)}）`, `− NT$ ${formatNumber(earnedMilesValue)}`, 'text-emerald-700', 'text-emerald-700')}
               <div class="pt-1 border-t border-indigo-200/50 flex items-baseline justify-between">
-                <span class="text-xs font-semibold text-indigo-900">扣除回饋後淨成本</span>
+                <span class="text-xs font-semibold text-indigo-900">升等方案實際成本</span>
                 <span class="text-sm font-bold tabular-nums text-indigo-900">NT$ ${formatNumber(netTotal)}</span>
               </div>
-              ${vsCashHtml}
-            </div>
-          `;
+              ${vsHtml}
+            </div>`;
         } else {
-          // 未填購買哩程單價時，顯示總花費組合；若有現金票價則計算升等每哩價值
-          let upgradeValueHtml = '';
-          if (hasValidCash && netMiles > 0) {
-            const priceDiff = cashValue - upgradeCashVal;
-            const upgradeValPerMile = priceDiff / netMiles;
-            upgradeValueHtml = `
-              <div class="pt-1.5 mt-1 border-t border-indigo-200/50 flex items-baseline justify-between text-xs">
-                <span class="text-indigo-800 font-medium">升等每哩價值（淨消耗）</span>
-                <span class="font-bold tabular-nums text-indigo-900">NT$ ${upgradeValPerMile.toFixed(2)} / 哩</span>
-              </div>
-            `;
-          }
-          costDetailHtml = `
-            <div class="pt-2 mt-2 border-t border-indigo-200/60 space-y-1">
-              <div class="flex items-start justify-between gap-2 text-xs text-slate-600">
-                <span>總花費組合</span>
-                <span class="font-semibold tabular-nums text-indigo-900 text-right">
-                  NT$ ${formatNumber(upgradeCashVal)} ＋ ${formatNumber(netMiles)} 哩
-                </span>
-              </div>
-              ${upgradeValueHtml}
-            </div>
-          `;
+          costHtml = `
+            <div class="pt-2 mt-1 border-t border-indigo-200/60 space-y-1.5">
+              ${row('原機票成本', `NT$ ${formatNumber(upgradeCashVal)}`)}
+              <p class="text-[11px] text-indigo-700/80">在本卡「此航空買哩單價」或上方「購買哩程單價」填入每哩成本，即可算出升等哩程成本並與現金票比較。</p>
+            </div>`;
         }
 
         return `
@@ -2765,89 +2737,23 @@
             <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-indigo-900">現金買票＋升等試算</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/80 text-indigo-700 border border-indigo-200/70">
-                  ${pathLabel}
-                </span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/80 text-indigo-700 border border-indigo-200/70">${pathLabel}</span>
               </div>
-              <div class="flex items-center justify-between text-xs text-slate-600">
-                <span>升等所需哩程</span>
-                <span class="font-medium tabular-nums text-slate-800">${formatNumber(reqUpgradeMiles)} 哩</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs text-slate-600">升等所需哩程</span>
+                <span class="text-lg font-bold tabular-nums text-indigo-900">${formatNumber(reqUpgradeMiles)} <span class="text-xs font-medium">哩</span></span>
               </div>
-              <div class="flex items-center justify-between text-xs text-emerald-700">
-                <span>搭機可獲回饋哩程</span>
-                <span class="font-semibold tabular-nums">+${formatNumber(earnedMiles)} 哩</span>
-              </div>
-              <div class="flex items-center justify-between text-xs text-indigo-900 font-semibold">
-                <span>實際淨消耗哩程</span>
-                <span class="tabular-nums">${formatNumber(netMiles)} 哩</span>
-              </div>
-              ${costDetailHtml}
+              ${row('搭機可獲回饋哩程', `+${formatNumber(earnedMiles)} 哩`, 'text-emerald-700', 'text-emerald-700')}
+              ${info.warn ? `<p class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">⚠ ${info.warn}</p>` : ''}
+              ${costHtml}
             </div>
           </div>
         `;
       }
 
-      // 升等試算：直接在輸入欄位下方顯示三家結果
-      function renderUpgradeInline() {
-        const box = document.getElementById('upgradeInlineResult');
-        if (!box) return;
-        const upCash = Number(state.upgradeCashPrice);
-        if (state.upgradeCashPrice === '' || !(upCash > 0)) {
-          box.innerHTML = '';
-          return;
-        }
-        const region = getCurrentRegion();
-        const multiplier = getTripMultiplier();
-        const earned = getEarnedMiles();
-        const pathLabel = UPGRADE_PATH_LABELS[state.upgradePath];
-        const rows = AIRLINES.map((airline) => {
-          if (isRegionUnserved(region, airline.id)) {
-            return { airline, text: '此區無自營航班', muted: true };
-          }
-          const req = getUpgradeMiles(region, airline.id, state.upgradePath, multiplier);
-          if (req === null) return { airline, text: '此航線未提供這種升等', muted: true };
-          if (req === 'fare_ineligible') return { airline, text: '此票價艙等不適用哩程升等', muted: true };
-          const net = Math.max(0, req - earned);
-          const bp = parseBuyPrice(state.airlineBuyPrices[airline.id]);
-          if (bp !== null) {
-            const cost = Math.max(0, upCash + Math.round(req * bp) - Math.round(earned * bp));
-            return { airline, text: `需 ${formatNumber(req)} 哩（淨 ${formatNumber(net)} 哩）`, cost };
-          }
-          return { airline, text: `需 ${formatNumber(req)} 哩（扣回饋後淨 ${formatNumber(net)} 哩）`, combo: `NT$ ${formatNumber(upCash)} ＋ ${formatNumber(net)} 哩` };
-        });
-        const costs = rows.filter((r) => typeof r.cost === 'number').map((r) => r.cost);
-        const minCost = costs.length ? Math.min(...costs) : null;
-        box.innerHTML = `
-          <div class="mt-3 p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/80 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-indigo-900">升等試算結果・${pathLabel}</span>
-              <button type="button" id="scrollToCardsBtn" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline underline-offset-2">看三家詳細比較 ↓</button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              ${rows
-                .map(
-                  (r) => `
-                    <div class="p-2.5 rounded-lg bg-white/90 border ${r.cost !== undefined && r.cost === minCost ? 'border-emerald-300' : 'border-indigo-100'} text-xs space-y-0.5">
-                      <div class="font-semibold" style="color:${r.airline.accentHex || '#1e293b'}">${r.airline.name}${r.cost !== undefined && r.cost === minCost && costs.length > 1 ? ' <span class="text-emerald-700">・最省</span>' : ''}</div>
-                      <div class="${r.muted ? 'text-slate-400' : 'text-slate-700'}">${r.text}</div>
-                      ${r.cost !== undefined ? `<div class="font-bold tabular-nums text-indigo-900">淨成本 NT$ ${formatNumber(r.cost)}</div>` : ''}
-                      ${r.combo ? `<div class="font-semibold tabular-nums text-indigo-900">${r.combo}</div>` : ''}
-                    </div>
-                  `
-                )
-                .join('')}
-            </div>
-            ${costs.length === 0 && rows.some((r) => r.combo) ? '<p class="text-[11px] text-indigo-700/80">填入上方「購買哩程單價」即可換算成台幣淨成本。</p>' : ''}
-          </div>
-        `;
-        document.getElementById('scrollToCardsBtn')?.addEventListener('click', () => {
-          document.getElementById('comparisonHeading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
 
       // 🏆 最划算方案一鍵總結
       function renderBestSummary() {
-        renderUpgradeInline();
         const box = document.getElementById('bestSummaryBox');
         if (!box) return;
         const region = getCurrentRegion();
