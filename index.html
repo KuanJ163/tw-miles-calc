@@ -280,6 +280,15 @@
                   單程 (50%)
                 </button>
               </div>
+              <div class="flex items-center gap-2.5 pt-1">
+                <span class="text-xs font-medium text-slate-600 shrink-0">同行人數</span>
+                <div id="paxBtns" class="flex-1 grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="radiogroup" aria-label="同行人數">
+                  <button type="button" data-pax="1" class="pax-btn py-1.5 rounded-lg text-xs font-medium transition-all">1 人</button>
+                  <button type="button" data-pax="2" class="pax-btn py-1.5 rounded-lg text-xs font-medium transition-all">2 人</button>
+                  <button type="button" data-pax="3" class="pax-btn py-1.5 rounded-lg text-xs font-medium transition-all">3 人</button>
+                  <button type="button" data-pax="4" class="pax-btn py-1.5 rounded-lg text-xs font-medium transition-all">4 人</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -289,7 +298,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
                 <label for="cashPriceInput" class="text-xs font-medium text-slate-600">
-                  目前現金票價 (NT$)
+                  目前現金票價 (NT$)<span data-pax-label class="hidden"></span>
                 </label>
                 <div class="flex items-center gap-1.5">
                   <button
@@ -329,7 +338,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-1">
                 <label for="taxInput" class="text-xs font-medium text-slate-600">
-                  預估稅金與燃油費 (NT$)
+                  預估稅金與燃油費 (NT$)<span data-pax-label class="hidden"></span>
                 </label>
                 <button
                   type="button"
@@ -571,6 +580,7 @@
 
         <!-- 區塊 2：三家航空比較卡片區 -->
         <section class="space-y-4">
+          <div id="bestSummaryBox"></div>
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h2 id="comparisonHeading" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
               日本／韓國・商務艙・來回比較
@@ -1575,6 +1585,7 @@
         regionId: 'jpkr',
         cabin: 'biz',
         trip: 'roundtrip', // 'roundtrip' | 'oneway'
+        pax: 1, // 同行人數 1～4
         calTier: 0, // 0: 充足, 1: 有限, 2: 稀少
         cashPrice: '',
         tax: 3800,
@@ -1776,8 +1787,14 @@
         return REGIONS.find((r) => r.id === state.regionId) || REGIONS[1];
       }
 
-      function getTripMultiplier() {
+      // 單人行程倍率（來回 1、單程 0.5）
+      function getTripOnlyMultiplier() {
         return state.trip === 'oneway' ? 0.5 : 1;
+      }
+
+      // 全體倍率＝行程 × 人數（所需哩程、稅金、參考票價、回饋哩程皆為全體合計）
+      function getTripMultiplier() {
+        return getTripOnlyMultiplier() * (state.pax || 1);
       }
 
       function getDefaultTaxForCurrentSelection() {
@@ -1934,6 +1951,7 @@
         params.set('r', state.regionId);
         params.set('c', state.cabin);
         params.set('t', state.trip);
+        if (state.pax > 1) params.set('pax', String(state.pax));
         if (state.calTier !== 0) params.set('cal', String(state.calTier));
         if (state.cashPrice !== '') params.set('cash', state.cashPrice);
         if (state.isCustomTax) params.set('tax', String(state.tax));
@@ -1968,7 +1986,7 @@
         const cardRate = parseBuyPrice(state.cardSpendRate);
 
         const lines = [
-          `✈️ 台灣航空哩程兌換試算｜${region.name}・${cabinLabel}（${tripLabel}）`,
+          `✈️ 台灣航空哩程兌換試算｜${region.name}・${cabinLabel}（${tripLabel}${state.pax > 1 ? `・${state.pax} 人合計` : ''}）`,
         ];
 
         if (hasValidCash) {
@@ -2054,6 +2072,9 @@
 
           const t = params.get('t');
           if (t && ['roundtrip', 'oneway'].includes(t)) state.trip = t;
+
+          const pax = params.get('pax');
+          if (pax && ['1', '2', '3', '4'].includes(pax)) state.pax = Number(pax);
 
           const cal = params.get('cal');
           if (cal !== null && ['0', '1', '2'].includes(cal)) state.calTier = Number(cal);
@@ -2247,6 +2268,18 @@
             : 'trip-btn py-2.5 px-3 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400';
         });
 
+        document.querySelectorAll('.pax-btn').forEach((btn) => {
+          const isActive = Number(btn.dataset.pax) === state.pax;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'pax-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all'
+            : 'pax-btn py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+        });
+        document.querySelectorAll('[data-pax-label]').forEach((el) => {
+          el.textContent = state.pax > 1 ? `・${state.pax} 人合計` : '';
+          el.classList.toggle('hidden', state.pax <= 1);
+        });
+
         // 更新參考票價按鈕文字提示
         const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
         fillSamplePriceBtn.textContent = `帶入參考票價（NT$ ${formatNumber(samplePrice)}）`;
@@ -2275,7 +2308,7 @@
 
         const earnedMiles = getEarnedMiles();
         const baseDist = Math.round(region.rtDistance * getTripMultiplier());
-        const tripText = state.trip === 'roundtrip' ? '來回' : '單程';
+        const tripText = (state.trip === 'roundtrip' ? '來回' : '單程') + (state.pax > 1 ? `・${state.pax} 人合計` : '');
         earnedMilesBadgeEl.textContent = `+${formatNumber(earnedMiles)} 哩`;
         earnedMilesHintEl.textContent = `依「${region.name}」${tripText}標準飛行距離約 ${formatNumber(baseDist)} 哩 × ${Math.round(state.earnRate * 100)}% 估算（現金票升等仍可累積原購艙等哩程）｜升等哩程依此艙等套用：${({flex:'尊寵／靈活票價標準',std:'經典／標準票價標準',none:'此票價不適用哩程升等'})[getUpgradeFareTier()]}`;
 
@@ -2578,14 +2611,113 @@
         `;
       }
 
+      // 🏆 最划算方案一鍵總結
+      function renderBestSummary() {
+        const box = document.getElementById('bestSummaryBox');
+        if (!box) return;
+        const region = getCurrentRegion();
+        const multiplier = getTripMultiplier();
+        const cashValue = Number(state.cashPrice);
+        const hasValidCash = state.cashPrice !== '' && !Number.isNaN(cashValue) && cashValue > 0;
+        const taxValue = Math.max(0, Number(state.tax) || 0);
+        const owned = Number(state.ownedMiles) || 0;
+        const cabinLabel = CABIN_LABELS[state.cabin];
+
+        const options = [];
+        if (hasValidCash) {
+          options.push({ label: `直接買${cabinLabel}現金票`, cost: cashValue, detail: '不花哩程' });
+        }
+        AIRLINES.forEach((airline) => {
+          const miles = getAirlineMiles(region, airline.id, state.cabin, multiplier, state.calTier);
+          if (miles === null) return;
+          const bp = parseBuyPrice(state.airlineBuyPrices[airline.id]);
+          if (owned >= miles) {
+            options.push({
+              label: `${airline.name}：用手邊哩程換票`,
+              cost: taxValue,
+              detail: `扣 ${formatNumber(miles)} 哩＋稅金`,
+              usesOwned: true,
+            });
+          } else if (bp !== null) {
+            const need = Math.max(0, miles - owned);
+            options.push({
+              label: `${airline.name}：${owned > 0 ? '補買不足哩程' : '買哩程'}換票`,
+              cost: Math.round(need * bp) + taxValue,
+              detail: `${owned > 0 ? `補買 ${formatNumber(need)} 哩` : `買 ${formatNumber(miles)} 哩`} × NT$ ${bp.toFixed(2)}＋稅金`,
+            });
+          }
+          // 現金票＋買哩升等（需填升等票價與買哩單價）
+          const upCash = Number(state.upgradeCashPrice);
+          if (state.upgradeCashPrice !== '' && upCash > 0 && bp !== null && state.cabin !== 'eco') {
+            const req = getUpgradeMiles(region, airline.id, state.upgradePath, multiplier);
+            const targetCabin = state.upgradePath === 'eco_to_pe' ? 'pe' : 'biz';
+            if (typeof req === 'number' && targetCabin === state.cabin) {
+              const earned = getEarnedMiles();
+              const net = Math.max(0, upCash + Math.round(req * bp) - Math.round(earned * bp));
+              options.push({
+                label: `${airline.name}：現金票＋買哩升等`,
+                cost: net,
+                detail: `${UPGRADE_PATH_LABELS[state.upgradePath]}，已扣搭機回饋`,
+              });
+            }
+          }
+        });
+
+        if (options.length < 2) {
+          box.innerHTML = `
+            <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-white/70 text-xs text-slate-500">
+              🏆 <b class="text-slate-700">最划算方案一鍵總結</b>：填入上方「目前現金票價」與「購買哩程單價」（或手邊現有哩程），就會自動比較現金票、買哩換票、升等等方案，直接告訴你哪個最省。
+            </div>
+          `;
+          return;
+        }
+
+        options.sort((a, b) => a.cost - b.cost);
+        const best = options[0];
+        const cashOpt = options.find((o) => o.label.startsWith('直接買'));
+        let saveText = '';
+        if (cashOpt && best !== cashOpt) {
+          const diff = cashOpt.cost - best.cost;
+          saveText = diff > 0 ? `，比直接買現金票省 <b>NT$ ${formatNumber(diff)}</b>` : '';
+        } else if (cashOpt && best === cashOpt && options[1]) {
+          saveText = `，比次佳方案省 NT$ ${formatNumber(options[1].cost - best.cost)}，這趟不建議用哩程`;
+        }
+        const paxText = state.pax > 1 ? `（${state.pax} 人合計）` : '';
+
+        box.innerHTML = `
+          <div class="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 sm:p-6 shadow-sm space-y-3">
+            <div class="text-xs font-semibold text-amber-700">🏆 最划算方案一鍵總結${paxText}</div>
+            <div class="text-base sm:text-lg font-bold text-slate-900">
+              ${escapeHtml(best.label)} — NT$ ${formatNumber(best.cost)}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(best.detail)}${saveText}${best.usesOwned ? '（手邊哩程的機會成本未計入）' : ''}</p>
+            <div class="pt-3 border-t border-amber-200/70 grid gap-1.5">
+              ${options
+                .slice(0, 5)
+                .map(
+                  (o, i) => `
+                    <div class="flex items-center justify-between gap-3 text-xs ${i === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'}">
+                      <span>${i + 1}. ${escapeHtml(o.label)} <span class="text-slate-400 font-normal">｜${escapeHtml(o.detail)}</span></span>
+                      <span class="tabular-nums shrink-0">NT$ ${formatNumber(o.cost)}</span>
+                    </div>
+                  `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
       // 渲染三家航空比較卡片
       function renderAirlineCards() {
+        renderBestSummary();
         const region = getCurrentRegion();
         const multiplier = getTripMultiplier();
         const tripLabel = state.trip === 'roundtrip' ? '來回' : '單程';
         const cabinLabel = CABIN_LABELS[state.cabin];
 
-        comparisonHeadingEl.textContent = `${region.name}・${cabinLabel}・${tripLabel}比較`;
+        const paxLabel = state.pax > 1 ? `・${state.pax} 人合計` : '';
+        comparisonHeadingEl.textContent = `${region.name}・${cabinLabel}・${tripLabel}${paxLabel}比較`;
 
         const cashValue = Number(state.cashPrice);
         const hasValidCash = state.cashPrice !== '' && !Number.isNaN(cashValue) && cashValue > 0;
@@ -2782,7 +2914,7 @@
                       <span class="text-sm font-semibold text-slate-500">哩</span>
                     </div>
                     <p class="text-xs text-slate-400 mt-0.5">
-                      ${region.name}・${cabinLabel}・${tripLabel}標準兌換
+                      ${region.name}・${cabinLabel}・${tripLabel}${state.pax > 1 ? `・${state.pax} 人合計（每人 ${formatNumber(Math.round(miles / state.pax))} 哩）` : '標準兌換'}
                     </p>
                   </div>
 
@@ -2842,6 +2974,7 @@
        * 僅更新各卡片內的買哩總成本、升等明細與「買哩最省錢」徽章，避免輸入時失去焦點
        */
       function updateBuyCostDisplaysOnly() {
+        renderBestSummary();
         const region = getCurrentRegion();
         const multiplier = getTripMultiplier();
         const cashValue = Number(state.cashPrice);
@@ -2890,11 +3023,11 @@
 
       // 渲染底部全部 7 區標準兌換表總覽
       function renderOverviewTable() {
-        const multiplier = getTripMultiplier();
+        const multiplier = getTripOnlyMultiplier();
         const tripLabel = state.trip === 'roundtrip' ? '來回' : '單程';
         const cabinLabel = CABIN_LABELS[state.cabin];
 
-        tableSubtitleEl.textContent = `顯示全部 ${REGIONS.length} 個區域的${cabinLabel}・${tripLabel}標準哩程（點擊列可快速切換區域）`;
+        tableSubtitleEl.textContent = `顯示全部 ${REGIONS.length} 個區域的${cabinLabel}・${tripLabel}每人標準哩程（點擊列可快速切換區域）`;
 
         overviewTableBodyEl.innerHTML = REGIONS.map((region) => {
           const isCurrent = region.id === state.regionId;
@@ -3763,6 +3896,19 @@
       });
 
       // 切換行程（來回／單程）
+      document.getElementById('paxBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pax]');
+        if (!btn) return;
+        const nextPax = Number(btn.dataset.pax);
+        if (!nextPax || nextPax === state.pax) return;
+        state.pax = nextPax;
+        if (!state.isCustomTax) {
+          state.tax = getDefaultTaxForCurrentSelection();
+          taxInput.value = state.tax;
+        }
+        renderAll();
+      });
+
       tripBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const nextTrip = btn.dataset.trip;
