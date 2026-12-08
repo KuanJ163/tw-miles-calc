@@ -429,11 +429,11 @@
                   inputmode="numeric"
                   min="0"
                   step="100"
-                  value="3800"
+                  value="3700"
                   class="w-full pl-12 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-medium tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15 focus:border-slate-400 transition-all"
                 />
               </div>
-              <p class="text-[11px] text-slate-400">
+              <p id="taxHint" class="text-[11px] text-slate-400">
                 依航線區域自動帶入參考值，可依實際開票金額微調
               </p>
             </div>
@@ -624,6 +624,24 @@
                   </label>
                   <span class="text-[11px] text-slate-400">常用比率快捷鍵</span>
                 </div>
+                <select id="coBrandCardSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400">
+                  <option value="">選擇常見航空聯名卡（一般消費），自動帶入比率…</option>
+                  <optgroup label="長榮｜國泰世華長榮航空聯名卡">
+                    <option value="20">極致無限卡・NT$20 / 哩</option>
+                    <option value="22">無限卡・NT$22 / 哩</option>
+                    <option value="30">極致御璽卡・NT$30 / 哩</option>
+                    <option value="30">御璽卡・NT$30 / 哩</option>
+                  </optgroup>
+                  <optgroup label="華航｜中國信託中華航空聯名卡">
+                    <option value="18">鼎尊無限卡・NT$18 / 哩</option>
+                    <option value="20">璀璨無限卡・NT$20 / 哩</option>
+                    <option value="30">商務御璽卡・NT$30 / 哩</option>
+                  </optgroup>
+                  <optgroup label="星宇｜玉山星宇航空聯名卡">
+                    <option value="28">鈦金卡・國內 NT$28 / 哩</option>
+                    <option value="20">鈦金卡・國外 NT$20 / 哩</option>
+                  </optgroup>
+                </select>
                 <div class="relative">
                   <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-400 select-none">NT$</span>
                   <input
@@ -646,6 +664,7 @@
                   <button type="button" data-card-rate="25" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors tabular-nums">25元/哩</button>
                   <button type="button" data-card-rate="clear" class="card-rate-preset-btn px-2 py-0.5 rounded-md text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">清空</button>
                 </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">聯名卡比率為 2026 年一般消費基本回饋（國內），指定通路、海外或生日月可能更優；整理日 2026/12/08，實際以各銀行官網公告為準。</p>
               </div>
             </div>
           </div>
@@ -928,6 +947,72 @@
             </div>
           </div>
         </section>
+
+
+        <!-- 三家哩程轉讓規則對照 -->
+        <details class="group bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+          <summary class="list-none cursor-pointer px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-slate-900">📋 交易前必讀：三家航空哩程轉讓官方規則對照</div>
+              <div class="text-xs text-slate-500 mt-0.5">不同航空的轉讓方式、限制與違規後果都不一樣，點開查看（查核日 2026/12/08）</div>
+            </div>
+            <span class="text-slate-400 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">＋</span>
+          </summary>
+          <div class="border-t border-slate-100">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[720px] text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500">
+                  <tr>
+                    <th class="text-left font-semibold px-5 py-3 w-28">項目</th>
+                    <th class="text-left font-semibold px-4 py-3" style="color:#006633">長榮航空</th>
+                    <th class="text-left font-semibold px-4 py-3" style="color:#1B365D">中華航空</th>
+                    <th class="text-left font-semibold px-4 py-3" style="color:#8C6D46">星宇航空</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700 align-top leading-relaxed">
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-slate-600">轉讓方式</td>
+                    <td class="px-4 py-3">先「新增受讓人」，再把哩程轉給受讓人；網路新增約 24 小時後生效</td>
+                    <td class="px-4 py-3">開通網路權限後新增受讓人並轉讓；受讓哩程可與自有哩程合併、也可再轉讓</td>
+                    <td class="px-4 py-3">會員條款未提供會員間轉讓；酬賓機票、升等只限會員本人或<b>家庭帳戶</b>成員使用</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-slate-600">數量限制</td>
+                    <td class="px-4 py-3">每年可新增受讓人：綠卡／銀卡／金卡 6 人、鑽石卡 9 人；名單建立後不能更改</td>
+                    <td class="px-4 py-3">每筆至少 10,000 哩、以 1,000 哩為單位；每人每日轉出上限 16 萬哩</td>
+                    <td class="px-4 py-3">家庭帳戶：1 位主會員＋最多 5 位子會員（配偶或 2～未滿 18 歲子女）</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-slate-600">安全驗證／費用</td>
+                    <td class="px-4 py-3">新增受讓人與轉讓需手機一次性密碼驗證</td>
+                    <td class="px-4 py-3">網路轉讓免費；人工辦理每次收 6,000 哩手續費；轉讓後不可撤回</td>
+                    <td class="px-4 py-3">新增或移除家庭成員約需 14 個工作天</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3 font-semibold text-slate-600">購買哩程</td>
+                    <td class="px-4 py-3">購買哩程<b>禁止出售予他人</b>，也不得與他人轉讓的哩程合併使用</td>
+                    <td class="px-4 py-3">透過 Points.com 購買的哩程<b>不得轉讓</b></td>
+                    <td class="px-4 py-3">—</td>
+                  </tr>
+                  <tr class="bg-rose-50/50">
+                    <td class="px-5 py-3 font-semibold text-rose-700">違規風險</td>
+                    <td class="px-4 py-3">違反會員條款，長榮有權終止會員權益、收回哩程並求償</td>
+                    <td class="px-4 py-3">請詳閱華夏會員條款；轉讓一經完成即無法取消</td>
+                    <td class="px-4 py-3">條款明訂<b>出售哩程或酬賓獎項</b>可取消會員資格與哩程，已兌換部分須賠償等值金額</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="px-5 sm:px-6 py-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed space-y-1">
+              <p>⚠ 以金錢買賣哩程可能違反航空公司會員條款，帳戶與哩程有被取消的風險，交易前請自行評估並詳閱官網規定。本表僅整理官網公開資訊，不構成法律意見。</p>
+              <p>來源：
+                <a href="https://www.evaair.com/zh-tw/infinity-mileagelands/mileage-award-program/transfer-return-miles/" target="_blank" rel="noopener" class="underline hover:text-slate-700">長榮哩程轉讓</a>、
+                <a href="https://www.china-airlines.com/tw/zh/member/miles/redeem/mileage-transfer" target="_blank" rel="noopener" class="underline hover:text-slate-700">華航哩程轉讓</a>、
+                <a href="https://webassets2.starlux-airlines.com/zh-TW/Images/COSMILE%20Manual(zh-TW)_661_tcm5-16085.pdf" target="_blank" rel="noopener" class="underline hover:text-slate-700">星宇 COSMILE 會員方案</a>
+              </p>
+            </div>
+          </div>
+        </details>
 
         <!-- 站長管理工具列（僅站長登入可見） -->
         <section id="boardAdminBar" class="hidden rounded-2xl border border-violet-200 bg-violet-50/70 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1530,6 +1615,7 @@
     const APP_ID = 'tw-miles-calc';
     const ADMIN_EMAIL = 'michaelliu19980106@gmail.com'; // 須與 Firestore 安全規則 isAdmin() 相同
     const STALE_DAYS = 30; // 超過幾天未更新視為可能已過期
+    const DATA_VERIFIED_DATE = '2026/12/08'; // 兌換表、升等、卡籍資料最後查核日
     const MAX_OPEN_POSTS = 3; // 一般會員同時進行中的貼文上限
     const CONTACT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScCC_xCYp_w1Mr0aiMywY3ooKAKThHjUAULrdasqY2ppB9lcw/viewform'; // 聯絡站長連結（Google 表單、Threads、IG 或 mailto:），留空則不顯示按鈕
     const firebaseApp = initializeApp(firebaseConfig);
@@ -1544,9 +1630,10 @@
     const REGIONS = [
         {
           id: 'hkmo',
+          haul: 'short', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 650, // 目的地機場稅費（來回概估）
           name: '港澳',
           cities: '香港、澳門',
-          defaultRoundTripTax: 2600,
           rtDistance: 1000,
           sampleCash: { eco: 6500, pe: 11000, biz: 18000 },
           sampleUpgradeCash: { eco: 9500, pe: 13500 },
@@ -1564,9 +1651,10 @@
         },
         {
           id: 'jpkr',
+          haul: 'short', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 900, // 目的地機場稅費（來回概估）
           name: '日本／韓國',
           cities: '東京、大阪、北海道、首爾',
-          defaultRoundTripTax: 3800,
           rtDistance: 2700,
           sampleCash: { eco: 14500, pe: 24000, biz: 42000 },
           sampleUpgradeCash: { eco: 21000, pe: 28000 },
@@ -1584,9 +1672,10 @@
         },
         {
           id: 'sea',
+          haul: 'short', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 800, // 目的地機場稅費（來回概估）
           name: '東南亞',
           cities: '曼谷、新加坡、峇里島',
-          defaultRoundTripTax: 3600,
           rtDistance: 3100,
           sampleCash: { eco: 12000, pe: 22000, biz: 38000 },
           sampleUpgradeCash: { eco: 18000, pe: 26000 },
@@ -1604,9 +1693,10 @@
         },
         {
           id: 'oceania',
+          haul: 'long', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 2800, // 目的地機場稅費（來回概估）
           name: '紐澳',
           cities: '雪梨、布里斯本、奧克蘭',
-          defaultRoundTripTax: 7200,
           rtDistance: 8400,
           sampleCash: { eco: 32000, pe: 58000, biz: 125000 },
           sampleUpgradeCash: { eco: 45000, pe: 65000 },
@@ -1624,9 +1714,10 @@
         },
         {
           id: 'uswest',
+          haul: 'long', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 1800, // 目的地機場稅費（來回概估）
           name: '美西／溫哥華',
           cities: '洛杉磯、舊金山、西雅圖',
-          defaultRoundTripTax: 8500,
           rtDistance: 13000,
           sampleCash: { eco: 34000, pe: 62000, biz: 145000 },
           sampleUpgradeCash: { eco: 48000, pe: 72000 },
@@ -1644,9 +1735,10 @@
         },
         {
           id: 'useast',
+          haul: 'long', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 1800, // 目的地機場稅費（來回概估）
           name: '美東／芝加哥',
           cities: '紐約、芝加哥、多倫多',
-          defaultRoundTripTax: 9000,
           rtDistance: 15600,
           sampleCash: { eco: 38000, pe: 68000, biz: 165000 },
           sampleUpgradeCash: { eco: 54000, pe: 78000 },
@@ -1664,9 +1756,10 @@
         },
         {
           id: 'europe',
+          haul: 'long', // 燃油附加費級別：short 短程／long 長程
+          localTaxRT: 2300, // 目的地機場稅費（來回概估）
           name: '歐洲',
           cities: '倫敦、巴黎、維也納、布拉格',
-          defaultRoundTripTax: 10500,
           rtDistance: 11800,
           sampleCash: { eco: 36000, pe: 65000, biz: 148000 },
           sampleUpgradeCash: { eco: 50000, pe: 74000 },
@@ -1695,6 +1788,8 @@
           badgeBg: 'bg-emerald-50 text-[#006633] border-emerald-200',
           barColor: 'bg-[#006633]',
           note: '採固定兌換表，門檻透明且規則明確；長程商務艙與皇璽桂冠艙向來是高價值熱門目標。',
+          sourceLabel: '長榮航空官網・酬賓機票兌換標準',
+          sourceUrl: 'https://www.evaair.com/zh-tw/infinity-mileagelands/mileage-award-program/mileage-redemption/award-ticket/eva-uni-air/',
         },
         {
           id: 'cal',
@@ -1705,6 +1800,8 @@
           badgeBg: 'bg-blue-50 text-[#1B365D] border-blue-200',
           barColor: 'bg-[#1B365D]',
           note: '2026/9 起視機位供需分為三級；短程如沖繩、福岡、新加坡屬「亞洲二」，所需門檻更低。',
+          sourceLabel: '中華航空官網・酬賓機票',
+          sourceUrl: 'https://www.china-airlines.com/tw/zh/member/miles/redeem/reward-ticket',
         },
         {
           id: 'jx',
@@ -1715,6 +1812,8 @@
           badgeBg: 'bg-amber-50/80 text-[#8C6D46] border-amber-200/90',
           barColor: 'bg-[#8C6D46]',
           note: '採固定兌換表，港澳商務艙與北美航線具亮點；2026/8 起新增布拉格（歐洲），紐澳、美東目前尚無自營航班。',
+          sourceLabel: '星宇航空官網・兌換酬賓機票',
+          sourceUrl: 'https://www.starlux-airlines.com/zh-TW/redeem-award-ticket/index',
         },
       ];
 
@@ -1763,7 +1862,7 @@
         pax: 1, // 同行人數 1～4
         calTier: 0, // 0: 充足, 1: 有限, 2: 稀少
         cashPrice: '',
-        tax: 3800,
+        tax: 3700,
         isCustomTax: false,
         globalBuyPrice: '',
         airlineBuyPrices: { eva: '', cal: '', jx: '' },
@@ -1888,6 +1987,21 @@
       // ============================================================
       // 4. 輔助計算函式
       // ============================================================
+      function buildSourceFooterHtml(airline) {
+        return `
+          <div class="mt-3 flex flex-col gap-2">
+            <a href="${airline.sourceUrl}" target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors hover:opacity-90"
+              style="color:${airline.accentHex};border-color:${airline.accentHex}55;background:${airline.accentHex}0d">
+              🔎 前往${airline.name}官網查酬賓機位 ↗
+            </a>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              資料來源：<a href="${airline.sourceUrl}" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-slate-600">${airline.sourceLabel}</a>
+              ・查核日 ${DATA_VERIFIED_DATE}，實際以官網開票當下為準
+            </p>
+          </div>`;
+      }
+
       function isAdminUser() {
         return !!(state.user && state.user.email === ADMIN_EMAIL && state.user.emailVerified);
       }
@@ -1972,9 +2086,24 @@
         return getTripOnlyMultiplier() * (state.pax || 1);
       }
 
+      // 國籍航空燃油附加費（民航局機制，長榮、華航、星宇收取標準相同）
+      const FUEL_SURCHARGE = {
+        short: 32.5, // US$ / 每航段（短程，含港澳、亞洲）
+        long: 84.5, // US$ / 每航段（長程，美洲、歐洲、紐澳）
+        effective: '2026/12/7',
+        usdTwd: 31.6, // 換算匯率（概估）
+      };
+      const TW_AIRPORT_FEE = 750; // 台灣出境機場服務費（2026/9/1 起）
+
+      function getTaxBreakdown(region) {
+        const fuelRT = Math.round(FUEL_SURCHARGE[region.haul] * 2 * FUEL_SURCHARGE.usdTwd);
+        return { fuelRT, airport: TW_AIRPORT_FEE, local: region.localTaxRT, totalRT: fuelRT + TW_AIRPORT_FEE + region.localTaxRT };
+      }
+
       function getDefaultTaxForCurrentSelection() {
         const region = getCurrentRegion();
-        return Math.round(region.defaultRoundTripTax * getTripMultiplier());
+        const total = getTaxBreakdown(region).totalRT;
+        return Math.round((total * getTripMultiplier()) / 10) * 10;
       }
 
       function formatNumber(num) {
@@ -2468,6 +2597,14 @@
           el.classList.toggle('hidden', state.pax <= 1);
         });
 
+        // 稅金明細提示
+        const taxHintEl = document.getElementById('taxHint');
+        if (taxHintEl) {
+          const tb = getTaxBreakdown(region);
+          const segs = state.trip === 'oneway' ? 1 : 2;
+          taxHintEl.textContent = `含燃油附加費 US$${FUEL_SURCHARGE[region.haul]}×${segs} 段（${FUEL_SURCHARGE.effective} 起，三家相同）＋台灣機場服務費 NT$${TW_AIRPORT_FEE}＋當地稅費概估${state.pax > 1 ? `，×${state.pax} 人` : ''}；可依實際開票金額微調`;
+        }
+
         // 更新參考票價按鈕文字提示
         const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
         fillSamplePriceBtn.textContent = `帶入參考票價（NT$ ${formatNumber(samplePrice)}）`;
@@ -2943,6 +3080,7 @@
                   <p class="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
                     ${airline.note}
                   </p>
+                  ${buildSourceFooterHtml(airline)}
                 </div>
               </article>
             `;
@@ -3105,6 +3243,7 @@
                 <p class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
                   ${airline.note}
                 </p>
+                ${buildSourceFooterHtml(airline)}
               </div>
             </article>
           `;
@@ -4724,6 +4863,15 @@
         contactOwnerLinkEl.href = CONTACT_URL;
         contactOwnerLinkEl.classList.remove('hidden');
       }
+
+      // 聯名卡選單：帶入累哩比率
+      document.getElementById('coBrandCardSelect')?.addEventListener('change', (e) => {
+        const v = e.target.value;
+        if (!v) return;
+        const input = document.getElementById('cardSpendRateInput');
+        input.value = v;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
 
       // ============================================================
       // 7. 初始載入
