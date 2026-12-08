@@ -376,13 +376,6 @@
                 <div class="flex items-center gap-1.5">
                   <button
                     type="button"
-                    id="fillSamplePriceBtn"
-                    class="text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-2 py-0.5 rounded-md transition-colors"
-                  >
-                    帶入參考票價
-                  </button>
-                  <button
-                    type="button"
                     id="clearCashPriceBtn"
                     class="text-xs font-medium text-slate-400 hover:text-slate-600 px-1.5 py-0.5 rounded-md transition-colors hidden"
                   >
@@ -498,13 +491,6 @@
                     可升等票種現金價 (NT$)
                   </label>
                   <div class="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      id="fillUpgradeSampleBtn"
-                      class="text-xs font-medium text-indigo-600 hover:text-indigo-900 hover:bg-indigo-50 px-2 py-0.5 rounded-md transition-colors"
-                    >
-                      帶入參考票價
-                    </button>
                     <button
                       type="button"
                       id="clearUpgradeCashBtn"
@@ -1902,14 +1888,12 @@
       const cabinBtns = document.querySelectorAll('.cabin-btn');
       const tripBtns = document.querySelectorAll('.trip-btn');
       const cashPriceInput = document.getElementById('cashPriceInput');
-      const fillSamplePriceBtn = document.getElementById('fillSamplePriceBtn');
       const clearCashPriceBtn = document.getElementById('clearCashPriceBtn');
       const taxInput = document.getElementById('taxInput');
       const resetTaxBtn = document.getElementById('resetTaxBtn');
       const globalBuyPriceInput = document.getElementById('globalBuyPriceInput');
       const buyPresetBtns = document.querySelectorAll('.buy-preset-btn');
       const upgradeCashInput = document.getElementById('upgradeCashInput');
-      const fillUpgradeSampleBtn = document.getElementById('fillUpgradeSampleBtn');
       const clearUpgradeCashBtn = document.getElementById('clearUpgradeCashBtn');
       const upgradePathSelect = document.getElementById('upgradePathSelect');
       const earnRateSelect = document.getElementById('earnRateSelect');
@@ -2605,9 +2589,6 @@
           taxHintEl.textContent = `含燃油附加費 US$${FUEL_SURCHARGE[region.haul]}×${segs} 段（${FUEL_SURCHARGE.effective} 起，三家相同）＋台灣機場服務費 NT$${TW_AIRPORT_FEE}＋當地稅費概估${state.pax > 1 ? `，×${state.pax} 人` : ''}；可依實際開票金額微調`;
         }
 
-        // 更新參考票價按鈕文字提示
-        const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
-        fillSamplePriceBtn.textContent = `帶入參考票價（NT$ ${formatNumber(samplePrice)}）`;
 
         // 顯示/隱藏清除與恢復稅金按鈕
         clearCashPriceBtn.classList.toggle('hidden', state.cashPrice === '' || Number(state.cashPrice) <= 0);
@@ -2624,8 +2605,6 @@
         });
 
         // 更新現金買票升等欄位：參考票價按鈕與可獲得回饋哩程顯示
-        const sampleUpgradePrice = getSampleUpgradeCashPrice();
-        fillUpgradeSampleBtn.textContent = `帶入參考票價（NT$ ${formatNumber(sampleUpgradePrice)}）`;
         clearUpgradeCashBtn.classList.toggle(
           'hidden',
           state.upgradeCashPrice === '' || Number(state.upgradeCashPrice) <= 0
@@ -4209,15 +4188,6 @@
         renderAirlineCards();
       });
 
-      fillSamplePriceBtn.addEventListener('click', () => {
-        const region = getCurrentRegion();
-        const samplePrice = Math.round(region.sampleCash[state.cabin] * getTripMultiplier());
-        state.cashPrice = String(samplePrice);
-        cashPriceInput.value = state.cashPrice;
-        renderControlToggles();
-        renderAirlineCards();
-      });
-
       clearCashPriceBtn.addEventListener('click', () => {
         state.cashPrice = '';
         cashPriceInput.value = '';
@@ -4270,14 +4240,6 @@
       // 現金買票＋升等輸入與快捷按鈕
       upgradeCashInput.addEventListener('input', (e) => {
         state.upgradeCashPrice = e.target.value;
-        renderControlToggles();
-        renderAirlineCards();
-      });
-
-      fillUpgradeSampleBtn.addEventListener('click', () => {
-        const samplePrice = getSampleUpgradeCashPrice();
-        state.upgradeCashPrice = String(samplePrice);
-        upgradeCashInput.value = state.upgradeCashPrice;
         renderControlToggles();
         renderAirlineCards();
       });
